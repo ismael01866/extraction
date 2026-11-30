@@ -65,6 +65,6 @@
 @layer components {
   .ex-scroll-area-content {
     @apply pbe-[var(--scrollbar-size)] pe-[var(--scrollbar-size)];
-    @apply flex items-start;
+    @apply flex flex-1 flex-col;
   }
 }
