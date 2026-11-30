@@ -34,7 +34,7 @@
 
   .ex-app-layout-sidenav {
     @apply flex flex-col border-0 border-e;
-    @apply px-(--ex-px) py-(--ex-py) w-[var(--ex-width)];
+    @apply px-(--ex-px) py-(--ex-py) w-(--ex-width);
   }
 
   .ex-app-layout-main {
@@ -54,7 +54,7 @@
 
   .ex-app-layout-aside {
     @apply flex flex-col border-0 border-s;
-    @apply px-(--ex-px) py-(--ex-py) w-[var(--ex-width)];
+    @apply px-(--ex-px) py-(--ex-py) w-(--ex-width);
   }
 
   .ex-app-layout-footer {

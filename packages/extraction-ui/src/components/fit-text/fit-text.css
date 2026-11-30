@@ -3,7 +3,7 @@
 
 @layer components {
   .ex-fit-text {
-    @apply block h-auto w-full overflow-visible;
+    @apply block h-auto w-full overflow-visible leading-none;
   }
 
   .ex-fit-text-content {
@@ -11,6 +11,7 @@
   }
 
   .ex-fit-text-target {
-    @apply inline-block whitespace-nowrap;
+    @apply inline-block whitespace-nowrap text-[32rem];
+    white-space-collapse: preserve;
   }
 }

@@ -1,0 +1,11 @@
+@layer components {
+  :root {
+    --ex-in-view-progress-reduced-motion: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --ex-in-view-progress-reduced-motion: var(--ex-options-enable-reduced-motion, 1);
+    }
+  }
+}

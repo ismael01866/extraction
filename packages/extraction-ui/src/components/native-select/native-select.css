@@ -31,7 +31,7 @@
 
   .ex-native-select-field {
     @apply w-full appearance-none truncate;
-    @apply rounded-(--ex-radius) px-(--ex-px) h-[var(--ex-height)] [font-size:var(--ex-font-size)];
+    @apply rounded-(--ex-radius) px-(--ex-px) h-(--ex-height) [font-size:var(--ex-font-size)];
 
     option:not(:disabled) {
       @apply variant;

@@ -79,6 +79,9 @@ export * from './counter/counter.types';
 export { Description } from './description';
 export * from './description/description.types';
 
+export { DecorativePattern } from './decorative-pattern';
+export * from './decorative-pattern/decorative-pattern.types';
+
 export { DesignGrid } from './design-grid';
 export * from './design-grid/design-grid.types';
 
@@ -103,8 +106,8 @@ export * from './empty-state/empty-state.types';
 export { Field } from './field';
 export * from './field/field.types';
 
-// export { FitText } from './fit-text';
-// export * from './fit-text/fit-text.types';
+export { FitText } from './fit-text';
+export * from './fit-text/fit-text.types';
 
 export { Flex } from './flex';
 export * from './flex/flex.types';
@@ -127,6 +130,9 @@ export * from './highlight/highlight.types';
 export { HoverCard } from './hover-card';
 export * from './hover-card/hover-card.types';
 
+export { HoverPreview } from './hover-preview';
+export * from './hover-preview/hover-preview.types';
+
 export { HStack, Stack, VStack } from './stack';
 export * from './stack/stack.types';
 
@@ -147,6 +153,9 @@ export * from './input/input.types';
 
 export { InView } from './in-view';
 export * from './in-view/in-view.types';
+
+export { InViewProgress } from './in-view-progress';
+export * from './in-view-progress/in-view-progress.types';
 
 export { Kbd } from './kbd';
 export * from './kbd/kbd.types';

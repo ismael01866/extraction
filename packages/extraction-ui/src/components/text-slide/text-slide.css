@@ -3,9 +3,9 @@
 
 @layer components {
   .ex-text-slide {
-    --ex-transition-delay: var(--ex-text-slide-delay, 0s);
-    --ex-transition-ease: var(--ex-text-slide-ease, var(--ease-out));
-    --ex-transition-duration: var(--ex-text-slide-duration, 200ms);
+    --ex-delay: var(--ex-text-slide-delay, 0s);
+    --ex-ease: var(--ex-text-slide-ease, var(--ease-out));
+    --ex-duration: var(--ex-text-slide-duration, 200ms);
   }
 
   .ex-text-slide {
@@ -16,15 +16,11 @@
         @apply -translate-y-full;
       }
     }
-
-    &:where(:has(.ex-text-slide-item :where(svg))) {
-      @apply h-[1em];
-    }
   }
 
   .ex-text-slide-track {
     @apply flex flex-col transition-transform will-change-transform;
-    @apply delay-(--ex-transition-delay) duration-(--ex-transition-duration) ease-(--ex-transition-ease);
+    @apply delay-(--ex-delay) duration-(--ex-duration) ease-(--ex-ease);
   }
 
   .ex-text-slide-item {

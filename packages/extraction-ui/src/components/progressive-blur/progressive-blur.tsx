@@ -11,13 +11,13 @@ export const ProgressiveBlur = <T extends ElementType = 'div'>(props: Progressiv
   return (
     <Element
       as={as as ElementType<any>}
-      aria-hidden
       cssClassName="ex-progressive-blur"
       data-side={side}
       style={{
         ...(layers && { '--ex-layers': layers }),
         ...style,
       }}
+      aria-hidden
       {...rest}
     >
       {Array.from({ length: layers }, (_, i) => (

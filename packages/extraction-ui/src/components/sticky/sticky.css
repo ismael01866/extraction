@@ -3,7 +3,7 @@
 
 @layer components {
   .ex-sticky {
-    @apply z-1 sticky top-0;
+    @apply sticky top-0;
   }
 
   .ex-sticky-sentinel {

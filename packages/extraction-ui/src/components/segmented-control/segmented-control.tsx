@@ -240,12 +240,12 @@ export const SegmentedControlIndicator = <T extends ElementType = 'div'>(
       as={as as ElementType<any>}
       asChild={asChild}
       cssClassName="ex-segmented-control-indicator"
-      aria-hidden
       style={{
         ...indicator,
         ...(ready ? {} : { transition: 'none' }),
         ...style,
       }}
+      aria-hidden
       {...rest}
     />
   );

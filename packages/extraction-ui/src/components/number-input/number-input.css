@@ -38,7 +38,7 @@
 
   .ex-number-input-field {
     @apply variant inline-flex w-full;
-    @apply rounded-(--ex-radius) px-(--ex-px) h-[var(--ex-height)] [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
+    @apply rounded-(--ex-radius) px-(--ex-px) h-(--ex-height) [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
 
     &::placeholder {
       @apply opacity-(--ex-opacity) text-inherit;
@@ -58,7 +58,7 @@
     --ex-cursor: var(--ex-number-input-control-cursor, pointer);
 
     @apply border-s-1 z-1 absolute end-0 top-0 m-px flex h-[calc(100%_-_2px)] flex-col border-0;
-    @apply w-[var(--ex-width)];
+    @apply w-(--ex-width);
   }
 
   .ex-number-input-control > :not(:first-child) {

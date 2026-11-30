@@ -41,7 +41,7 @@
   }
 
   .ex-tooltip-arrow {
-    @apply m-[-1px] h-[var(--ex-height)] w-[var(--ex-width)] fill-[var(--background)] stroke-[var(--border)] dark:fill-[var(--background-dark)] dark:stroke-[var(--border-dark)];
+    @apply h-(--ex-height) w-(--ex-width) m-[-1px] fill-[var(--background)] stroke-[var(--border)] dark:fill-[var(--background-dark)] dark:stroke-[var(--border-dark)];
 
     stroke-dasharray: 2rem 2rem;
     stroke-dashoffset: 2rem;

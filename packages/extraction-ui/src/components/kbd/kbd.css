@@ -12,6 +12,6 @@
 
   .ex-kbd {
     @apply inline-flex select-none items-center justify-center;
-    @apply rounded-(--ex-radius) px-(--ex-px) h-[var(--ex-height)] shadow-[var(--ex-shadow)] [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
+    @apply rounded-(--ex-radius) px-(--ex-px) h-(--ex-height) shadow-[var(--ex-shadow)] [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
   }
 }

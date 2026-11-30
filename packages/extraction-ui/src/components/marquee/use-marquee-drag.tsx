@@ -1,6 +1,6 @@
 import { RefObject, useCallback } from 'react';
 
-import { useDragMomentum } from '../../hooks/use-drag-momentum';
+import { useDragMomentum } from '../../hooks';
 
 function wrapOffset(offset: number, loopSize: number) {
   return -(((-offset % loopSize) + loopSize) % loopSize);

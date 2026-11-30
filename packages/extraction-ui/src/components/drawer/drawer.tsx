@@ -133,7 +133,7 @@ export const DrawerClose = <T extends ElementType = 'div'>(props: DrawerClosePro
           {children}
         </Element>
       ) : (
-        <CloseButton cssClassName={'ex-drawer-close ex-drawer-close-native'} />
+        <CloseButton className={'ex-drawer-close ex-drawer-close-native'} />
       )}
     </Dialog.Close>
   );
