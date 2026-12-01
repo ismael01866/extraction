@@ -1,0 +1,72 @@
+import { DecorativePattern } from 'extraction-ui';
+import { LiaBarcodeSolid } from 'react-icons/lia';
+import { LuPlus, LuSlash } from 'react-icons/lu';
+
+import data from '../data.json';
+import { cfg } from './decorative-pattern';
+
+export const Component = <DecorativePattern className='size-40' />;
+
+export const ComponentCompound = (
+  <DecorativePattern className='size-40'>
+    <LiaBarcodeSolid />
+  </DecorativePattern>
+);
+
+export const Wrapper = ({ children }) => children;
+
+# Decorative Pattern
+
+{data['decorative-pattern'].description} 
+
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Custom Patterns
+
+By default a dot pattern is used, but you can override the children to apply any pattern you need.
+
+<Usage
+  components={{
+    usage: (
+      <DecorativePattern className='h-4 w-40'>
+        <LiaBarcodeSolid />
+      </DecorativePattern>
+    ),
+    wrapper: Wrapper,
+  }}
+/>
+
+<br />
+<Usage
+  components={{
+    usage: (
+      <DecorativePattern className='size-40 gap-4'>
+        <LuPlus className='size-3' />
+      </DecorativePattern>
+    ),
+    wrapper: Wrapper,
+  }}
+/>
+
+<br />
+<Usage
+  components={{
+    usage: (
+      <DecorativePattern className='size-40 gap-4'>
+        <svg width='1em' height='1em' viewBox='0 0 24 24' fill='currentColor'>
+          <path d='M12 2c.8 5.6 4.4 9.2 10 10-5.6.8-9.2 4.4-10 10-.8-5.6-4.4-9.2-10-10 5.6-.8 9.2-4.4 10-10Z' />
+        </svg>
+      </DecorativePattern>
+    ),
+    wrapper: Wrapper,
+  }}
+/>
+
+## API
+
+<Api config={cfg} />

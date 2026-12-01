@@ -47,4 +47,7 @@ export default {
   stack: {
     title: 'Stack',
   },
+  sticky: {
+    title: 'Sticky',
+  },
 };

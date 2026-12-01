@@ -1,0 +1,72 @@
+import { StickyExample } from './examples/sticky-example';
+
+import data from '../data.json';
+import { cfg } from './sticky';
+
+export const Wrapper = ({ children }) => children;
+
+# Sticky
+
+{data.sticky.description} 
+
+<Usage
+  components={{
+    usage: <StickyExample />,
+    wrapper: Wrapper,
+  }}
+  serializedCode={`<div>
+    <Sticky>
+      <DecorativeBox className='w-full' />
+      <p>Scroll down. Each box sticks to the top.</p>
+    </Sticky>
+    <Sticky>
+      <DecorativeBox className='palette-primary w-full' />
+    </Sticky>
+    <Sticky>
+      <DecorativeBox className='palette-success w-full' />
+    </Sticky>
+  </div>`}
+/>
+
+## Stuck state
+
+The `Sticky` root receives a `data-stuck` attribute that reports whether it is currently held in place. The attribute is `"false"` initially and changes to `"true"` when the element reaches its sticky position.
+
+Use the `data-[stuck=true]` variant to style the element while it is stuck:
+
+```tsx
+<Sticky className='data-[stuck=false]:bg-blue-500 data-[stuck=true]:bg-red-500' />
+```
+
+## Using inside a scroll container
+
+By default, `Sticky` detects its stuck state relative to the browser viewport. When using it inside a nested scroll container, you must provide the scroll container as the `root` prop.
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+
+import { ScrollArea, Sticky } from 'extraction-ui';
+
+export const StickyScrollExample = () => {
+  const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
+
+  return (
+    <ScrollArea>
+      <ScrollArea.Viewport ref={setViewport}>
+        <ScrollArea.Content>
+          <Sticky root={viewport} />
+        </ScrollArea.Content>
+      </ScrollArea.Viewport>
+      <ScrollArea.Scrollbar>
+        <ScrollArea.Thumb />
+      </ScrollArea.Scrollbar>
+    </ScrollArea>
+  );
+};
+```
+
+## API
+
+<Api config={cfg} />

@@ -99,6 +99,10 @@
     "category": "data-display",
     "description": "An effect component that displays numerical values with animated transitions during value changes."
   },
+  "decorative-pattern": {
+    "category": "decorative",
+    "description": "A decorative component that renders visual patterns or textures."
+  },
   "description": {
     "category": "typography",
     "description": "A typography component designed for secondary or descriptive prose with standard spacing and hierarchy."
@@ -131,6 +135,10 @@
     "category": "forms",
     "description": "A form component that encapsulates a form input alongside its associated label, description, and validation errors."
   },
+  "fit-text": {
+    "category": "typography",
+    "description": "A typography component that automatically adjusts its font size to fit its content within the available space of its container."
+  },
   "flex": {
     "category": "layout",
     "description": "A layout primitive based on CSS Flexbox for distributing space and aligning item rows or columns."
@@ -157,7 +165,11 @@
   },
   "hover-card": {
     "category": "overlay",
-    "description": "An overlay component that reveals rich preview content when a pointer hovers over a target element."
+    "description": "An overlay component that reveals preview content when a pointer hovers over a target element."
+  },
+  "hover-preview": {
+    "category": "overlay",
+    "description": "An overlay component that displays a contextual preview of rich content when a user hovers over a target element."
   },
   "hstack": {
     "category": "layout",
@@ -236,7 +248,7 @@
     "description": "A navigation component that presents structural site hierarchies via drop-down panels or links."
   },
   "noise-overlay": {
-    "category": "fx",
+    "category": "decorative",
     "description": "An overlay component that creates a visual noise effect pattern."
   },
   "number-input": {
@@ -264,7 +276,7 @@
     "description": "A data display component that maps numerical completeness percentages across a tracking bar."
   },
   "progressive-blur": {
-    "category": "fx",
+    "category": "decorative",
     "description": "An overlay component that applies a progressive blur effect to an edge of an element."
   },
   "prose": {
@@ -322,6 +334,10 @@
   "status": {
     "category": "feedback",
     "description": "A feedback component that renders a color-coded node representing systemic status states."
+  },
+  "sticky": {
+    "category": "layout",
+    "description": "A layout component that keeps an element pinned to the top of its scroll container while scrolling."
   },
   "switch": {
     "category": "forms",

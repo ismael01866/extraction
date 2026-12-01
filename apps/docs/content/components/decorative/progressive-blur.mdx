@@ -1,10 +1,10 @@
-import { ProgressiveBlur, Prose, ScrollArea } from 'extraction-ui';
+import { Image, ProgressiveBlur, Prose, ScrollArea } from 'extraction-ui';
 
 import data from '../data.json';
 import { cfg } from './progressive-blur';
 
 export const Component = (
-  <ScrollArea className='h-40 max-h-80 w-full' type='always'>
+  <ScrollArea className='h-56 max-h-72 w-full' type='always'>
     <ScrollArea.Viewport>
       <ScrollArea.Content>
         <Prose className='mb-8'>
@@ -13,12 +13,8 @@ export const Component = (
             Good design is rarely about adding more. It is about understanding what matters,
             removing what does not, and creating enough space for the right ideas to stand out.
           </p>
-          <blockquote>The best interfaces do not ask for attention. They earn it.</blockquote>
-          <h3>What we focus on</h3>
-          <ul>
-            <li>Interfaces that feel natural across every screen size.</li>
-          </ul>
         </Prose>
+        <Image src='/images/assets/sample-1.webp' />
       </ScrollArea.Content>
       <ProgressiveBlur className='absolute' />
     </ScrollArea.Viewport>

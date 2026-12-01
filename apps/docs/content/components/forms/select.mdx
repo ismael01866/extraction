@@ -154,12 +154,12 @@ export const ComponentDisabledItem = (
 
 export const SizeComponent = ({ size }) => (
   <Select>
-    <Select.Trigger className={`w-64 select-trigger-${size} `} aria-label='Select an option'>
+    <Select.Trigger className={`w-64 select-trigger-${size}`} aria-label='Select an option'>
       <Select.Value placeholder='Select an option' />
       <Select.Icon />
     </Select.Trigger>
     <Select.Portal>
-      <Select.Content className={` select-content-${size} `}>
+      <Select.Content className={`select-content-${size}`}>
         <Select.Viewport>
           <Select.Section>
             <Select.Group>
@@ -356,6 +356,34 @@ Use the <code className='nextra-code'>`select-{slot}-{size}`</code> class to con
     usage: SizeComponent,
     wrapper: Wrapper,
   }}
+  serializedCode={({ size }) => `<Select>
+    <Select.Trigger
+      aria-label="Select an option"
+      className="w-64 select-trigger-${size}"
+    >
+      <Select.Value placeholder="Select an option" />
+      <Select.Icon />
+    </Select.Trigger>
+    <Select.Portal>
+      <Select.Content className="select-content-${size}">
+        <Select.Viewport>
+          <Select.Section>
+            <Select.Group>
+              <Select.Label>Group 1</Select.Label>
+              <Select.Item value="opt-1">
+                <Select.ItemText>Option 1</Select.ItemText>
+                <Select.ItemIndicator />
+              </Select.Item>
+              <Select.Item value="opt-2">
+                <Select.ItemText>Option 2</Select.ItemText>
+                <Select.ItemIndicator />
+              </Select.Item>
+            </Select.Group>
+          </Select.Section>
+        </Select.Viewport>
+      </Select.Content>
+    </Select.Portal>
+  </Select>`}
 />
 
 ## Variants
@@ -366,6 +394,34 @@ Use the <code className='nextra-code'>`select-{slot}-{size}`</code> class to con
     usage: VariantComponent,
     wrapper: Wrapper,
   }}
+  serializedCode={({ color, variant }) => `<Select>
+    <Select.Trigger
+      aria-label="Select an option"
+      className="w-64 palette-${color} variant-${variant}"
+    >
+      <Select.Value placeholder="Select an option" />
+      <Select.Icon />
+    </Select.Trigger>
+    <Select.Portal>
+      <Select.Content>
+        <Select.Viewport>
+          <Select.Section>
+            <Select.Group>
+              <Select.Label>Group 1</Select.Label>
+              <Select.Item value="opt-1">
+                <Select.ItemText>Option 1</Select.ItemText>
+                <Select.ItemIndicator />
+              </Select.Item>
+              <Select.Item value="opt-2">
+                <Select.ItemText>Option 2</Select.ItemText>
+                <Select.ItemIndicator />
+              </Select.Item>
+            </Select.Group>
+          </Select.Section>
+        </Select.Viewport>
+      </Select.Content>
+    </Select.Portal>
+  </Select>`}
 />
 
 ## Customizing

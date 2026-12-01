@@ -1,0 +1,51 @@
+import { FitText } from 'extraction-ui';
+
+import data from '../data.json';
+import { fitTextCfg, fitTextContentCfg, fitTextTargetCfg } from './fit-text';
+
+export const Component = <FitText>The quick brown fox jumps over the lazy dog</FitText>;
+
+export const ComponentCompound = (
+  <FitText>
+    <FitText.Content>
+      <FitText.Target>The quick brown fox jumps over the lazy dog</FitText.Target>
+    </FitText.Content>
+  </FitText>
+);
+
+export const Wrapper = ({ children }) => children;
+
+# Fit Text
+
+{data['fit-text'].description} 
+
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Compound Version
+
+<Usage
+  components={{
+    usage: ComponentCompound,
+    wrapper: Wrapper,
+  }}
+  compound
+/>
+
+## API
+
+### FitText
+
+<Api config={fitTextCfg} />
+
+### FitText.Content
+
+<Api config={fitTextContentCfg} />
+
+### FitText.Target
+
+<Api config={fitTextTargetCfg} />

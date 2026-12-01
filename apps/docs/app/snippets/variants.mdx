@@ -13,13 +13,17 @@ export const applyToChildren = ({ children, className }) => {
     return children.map((child, i) =>
       React.cloneElement(child, {
         key: i,
-        className: `${child.props.className ?? ''} ${className}`.trim(),
+        ...(className && {
+          className: `${child.props.className ?? ''} ${className}`.trim(),
+        }),
       })
     );
   }
 
   return React.cloneElement(children, {
-    className: `${children.props.className ?? ''} ${className}`.trim(),
+    ...(className && {
+      className: `${children.props.className ?? ''} ${className}`.trim(),
+    }),
   });
 };
 
@@ -47,7 +51,9 @@ Color palettes can include { props.config?.colorPalette?.map((color, index) => <
             const usage = props.components.usage;
             const rendered = typeof usage === 'function' ? usage({ color, variant }) : usage;
             const unwrapped = unwrap(rendered);
-            const className = buildVariantClassName({ config: props.config, color, variant });
+            const className = props.skipParentClassName
+              ? null
+              : buildVariantClassName({ config: props.config, color, variant });
 
             return <props.components.wrapper key={`${variant}-${variantIndex}`}>
                 {applyToChildren({ children: unwrapped, className })}
@@ -64,7 +70,9 @@ Color palettes can include { props.config?.colorPalette?.map((color, index) => <
               const usage = props.components.usage;
               const rendered = typeof usage === 'function' ? usage({ color, variant }) : usage;
               const unwrapped = unwrap(rendered);
-              const className = buildVariantClassName({ config: props.config, color, variant });
+              const className = props.skipParentClassName
+                ? null
+                : buildVariantClassName({ config: props.config, color, variant });
 
               return props.serializedCode && props.serializedCode({ color, variant}) ||
               `${reactElementToJSXString(

@@ -29,7 +29,4 @@ export default {
   table: {
     title: 'Table',
   },
-  text: {
-    title: 'Text',
-  },
 };
