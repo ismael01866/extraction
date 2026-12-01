@@ -1,0 +1,69 @@
+import { Center, HoverPreview, Image } from 'extraction-ui';
+
+import data from '../data.json';
+import { hoverPreviewCfg, hoverPreviewContentCfg } from './hover-preview';
+
+export const Component = (
+  <HoverPreview className='h-40 w-full rounded-md border border-dashed'>
+    <Center>
+      <p>Hover mouse over</p>
+    </Center>
+    <HoverPreview.Content className='w-80'>
+      <Image src='/images/assets/sample-1.webp' />
+    </HoverPreview.Content>
+  </HoverPreview>
+);
+
+export const Wrapper = ({ children }) => children;
+
+# Hover Preview
+
+{data['hover-preview'].description} 
+
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Follow
+
+Use the `follow` props to control whether the preview follows the pointer on both axes, on a single axis, or stays centered. Possible values are `true`, `false`, `'x'`, and `'y'`.
+
+```jsx
+<HoverPreview follow='x' />
+```
+
+## Offset and smoothing
+
+Use `offset` to shift the preview away from the pointer, in pixels. Positive `x` moves it right and positive `y` moves it down.
+
+Prop `smooth` controls how closely the preview follows the cursor. At `0` (the default) it stays locked to the pointer. Higher values make it lag behind and glide into place, like it's floating. Values between `0.1` and `0.3` give a light trail, and values above `0.5` feel very loose. Keep it below `1`.
+
+```jsx
+<HoverPreview offset={{ x: 100, y: 100 }} smooth={0.2} />
+```
+
+## Customizing
+
+```sass filename="globals.css"
+:root {
+  --ex-hover-preview-delay: 0s;
+  --ex-hover-preview-ease: var(--ease-out);
+  --ex-hover-preview-duration: 200ms;
+
+  --ex-hover-preview-width: max-content;
+  --ex-hover-preview-z-index: var(--ex-options-z-hover-preview);
+}
+```
+
+## API
+
+### Hover Preview
+
+<Api config={hoverPreviewCfg} />
+
+### Hover Preview Content
+
+<Api config={hoverPreviewContentCfg} />

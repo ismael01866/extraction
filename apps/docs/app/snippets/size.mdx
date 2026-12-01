@@ -13,13 +13,17 @@ export const applyToChildren = ({ children, className }) => {
     return children.map((child, i) =>
       React.cloneElement(child, {
         key: i,
-        className: `${child.props.className ?? ''} ${className}`.trim(),
+        ...(className && {
+          className: `${child.props.className ?? ''} ${className}`.trim(),
+        }),
       })
     );
   }
 
   return React.cloneElement(children, {
-    className: `${children.props.className ?? ''} ${className}`.trim(),
+    ...(className && {
+      className: `${children.props.className ?? ''} ${className}`.trim(),
+    }),
   });
 };
 

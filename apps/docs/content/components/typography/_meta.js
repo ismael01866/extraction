@@ -11,4 +11,10 @@ export default {
   description: {
     title: 'Description',
   },
+  text: {
+    title: 'Text',
+  },
+  'fit-text': {
+    title: 'Fit Text',
+  },
 };

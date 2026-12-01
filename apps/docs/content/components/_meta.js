@@ -32,6 +32,9 @@ export default {
   overlay: {
     title: 'Overlay',
   },
+  decorative: {
+    title: 'Decorative',
+  },
   fx: {
     title: 'Fx',
   },

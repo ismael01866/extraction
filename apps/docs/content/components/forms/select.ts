@@ -16,7 +16,7 @@ export const selectCfg = {
     },
     defaultValue: {
       type: 'string',
-      default: 'false',
+      default: '',
     },
     disabled: {
       type: 'boolean',
@@ -270,7 +270,7 @@ export const selectItemTextCfg = {
   api: {
     as: {
       type: 'ElementType',
-      default: 'div',
+      default: 'span',
     },
     asChild: {
       type: 'boolean',

@@ -29,6 +29,7 @@ export const getDisplayName = (element) => {
     'ViewportAnchor',
     'Root',
     'Item',
+    'Target',
     'Header',
     'Trigger',
     'Content',

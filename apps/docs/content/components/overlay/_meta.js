@@ -17,6 +17,9 @@ export default {
   'hover-card': {
     title: 'Hover Card',
   },
+  'hover-preview': {
+    title: 'Hover Preview',
+  },
   overlay: {
     title: 'Overlay',
   },
