@@ -89,12 +89,18 @@
     @apply px-(--ex-px) py-(--ex-py) gap-y-(--ex-gap-y) gap-x-(--ex-gap-x);
   }
 
+  .ex-drawer-close {
+    svg {
+      @apply size-[1em];
+    }
+  }
+
   .ex-drawer-close-native {
     @apply absolute end-1.5 top-1.5;
     @apply palette-inherit variant-inherit border-none;
 
-    .ex-close-icon {
-      @apply size-[1em] fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round];
+    svg {
+      @apply fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round];
     }
   }
 

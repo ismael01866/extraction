@@ -28,8 +28,8 @@
   .ex-dialog-content {
     --ex-z-index: var(--ex-dialog-z-index, var(--ex-options-z-dialog));
 
-    @apply fixed left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 border-transparent will-change-[transform,opacity];
-    @apply rounded-(--ex-radius) z-[var(--ex-z-index)] w-[var(--ex-width)] shadow-[var(--ex-shadow)];
+    @apply fixed left-1/2 top-1/2 flex max-w-full -translate-x-1/2 -translate-y-1/2 border-transparent will-change-[transform,opacity];
+    @apply rounded-(--ex-radius) w-(--ex-width) z-[var(--ex-z-index)] shadow-[var(--ex-shadow)];
 
     &:where([data-state='open']) {
       @apply animate-in fade-in scale-in-75;
@@ -53,12 +53,18 @@
     @apply px-(--ex-px) py-(--ex-py) gap-y-(--ex-gap-y) gap-x-(--ex-gap-x);
   }
 
+  .ex-dialog-close {
+    svg {
+      @apply size-[1em];
+    }
+  }
+
   .ex-dialog-close-native {
     @apply absolute end-1.5 top-1.5;
     @apply palette-inherit variant-inherit border-none;
 
-    .ex-close-icon {
-      @apply size-[1em] fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round];
+    svg {
+      @apply fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round];
     }
   }
 

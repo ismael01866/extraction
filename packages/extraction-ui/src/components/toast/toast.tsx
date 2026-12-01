@@ -187,7 +187,7 @@ export const ToastClose = <T extends ElementType = 'div'>(props: ToastCloseProps
           {children}
         </Element>
       ) : (
-        <CloseButton cssClassName={'ex-toast-close ex-toast-close-native'} />
+        <CloseButton className={'ex-toast-close ex-toast-close-native'} />
       )}
     </Toast.Close>
   );

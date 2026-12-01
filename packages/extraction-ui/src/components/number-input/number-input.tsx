@@ -206,11 +206,7 @@ export const NumberInputIncrementButton = <T extends ElementType = 'button'>(
       {...rest}
     >
       {children ?? (
-        <svg
-          className="ex-number-input-increment-button-svg"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
+        <svg className="ex-number-input-increment-button-svg" viewBox="0 0 24 24" aria-hidden>
           <path d="m12.354 8.854 5.792 5.792a.5.5 0 0 1-.353.854H6.207a.5.5 0 0 1-.353-.854l5.792-5.792a.5.5 0 0 1 .708 0Z" />
         </svg>
       )}
@@ -250,11 +246,7 @@ export const NumberInputDecrementButton = <T extends ElementType = 'button'>(
       {...rest}
     >
       {children ?? (
-        <svg
-          className="ex-number-input-decrement-button-svg"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
+        <svg className="ex-number-input-decrement-button-svg" viewBox="0 0 24 24" aria-hidden>
           <path d="M11.646 15.146 5.854 9.354a.5.5 0 0 1 .353-.854h11.586a.5.5 0 0 1 .353.854l-5.793 5.792a.5.5 0 0 1-.707 0Z" />
         </svg>
       )}

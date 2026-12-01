@@ -9,12 +9,12 @@ import { useStuck } from './sticky.hooks';
 import { StickyProps } from './sticky.types';
 
 export const Sticky = <T extends ElementType = 'div'>(props: StickyProps<T>) => {
-  const { as = 'div', children, onStuckChange, ...rest } = props;
-  const { elRef, sentinelRef } = useStuck<HTMLElement>(onStuckChange);
+  const { as = 'div', children, onStuckChange, root, ...rest } = props;
+  const { elRef, sentinelRef } = useStuck(onStuckChange, root);
 
   return (
     <>
-      <div ref={sentinelRef} aria-hidden className="ex-sticky-sentinel" />
+      <div className="ex-sticky-sentinel" ref={sentinelRef} aria-hidden />
       <Element as={as as ElementType<any>} cssClassName="ex-sticky" ref={elRef} {...rest}>
         {children}
       </Element>

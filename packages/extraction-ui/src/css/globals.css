@@ -19,6 +19,12 @@
     --ex-colors-foreground: var(--ex-options-foreground-color);
   }
 
+  :root:where(.dark) {
+    --ex-colors-body: var(--ex-options-body-color-dark);
+    --ex-colors-panel-body: var(--ex-options-panel-body-color-dark);
+    --ex-colors-foreground: var(--ex-options-foreground-color-dark);
+  }
+
   @media (prefers-color-scheme: dark) {
     :root {
       --ex-colors-body: var(--ex-options-body-color-dark);

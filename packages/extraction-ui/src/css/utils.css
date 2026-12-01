@@ -1,13 +1,24 @@
 /**  Typography  */
 /** ──────────────────────────── */
 
+@utility text-4xs {
+  font-size: var(--text-4xs);
+  line-height: var(--text-4xs--line-height);
+}
+
+@utility text-3xs {
+  font-size: var(--text-3xs);
+  line-height: var(--text-3xs--line-height);
+}
+
 @utility text-2xs {
   font-size: var(--text-2xs);
   line-height: var(--text-2xs--line-height);
 }
 
 @utility text-fluid {
-  --ex-fluid-font-size: var(--ex-font-size);
+  --ex-fluid-viewport-cap: 12vw;
+  --ex-fluid-font-size: var(--ex-font-size, 1em);
 
   --ex-fluid-scale-floor: 0.5;
   --ex-fluid-anchor: 0.5;
@@ -19,12 +30,12 @@
     (var(--ex-fluid-font-size) * var(--ex-fluid-anchor)) + var(--ex-fluid-speed)
   );
 
-  font-size: clamp(var(--ex-fluid-min), var(--ex-fluid-engine), var(--ex-fluid-max));
-}
+  font-size: min(
+    var(--ex-fluid-viewport-cap),
+    clamp(var(--ex-fluid-min), var(--ex-fluid-engine), var(--ex-fluid-max))
+  );
 
-@utility text-fluid-2xs {
-  @apply text-fluid;
-  --ex-fluid-font-size: var(--text-2xs);
+  @apply wrap-break-word;
 }
 
 @utility text-fluid-xs {
@@ -376,10 +387,68 @@
   }
 }
 
+/**  Prose  */
+/** ──────────────────────────── */
+
+@utility prose-default {
+  --tw-prose-body: oklch(from var(--ex-colors-foreground) l c h / var(--ex-prose-opacity));
+  --tw-prose-headings: var(--color-neutral-900);
+  --tw-prose-lead: var(--color-neutral-700);
+  --tw-prose-links: var(--color-neutral-900);
+  --tw-prose-bold: var(--color-neutral-900);
+  --tw-prose-counters: var(--color-neutral-600);
+  --tw-prose-bullets: var(--color-neutral-400);
+  --tw-prose-hr: var(--color-neutral-300);
+  --tw-prose-quotes: var(--color-neutral-900);
+  --tw-prose-quote-borders: var(--color-neutral-300);
+  --tw-prose-captions: var(--color-neutral-700);
+  --tw-prose-code: var(--color-neutral-900);
+  --tw-prose-pre-code: var(--color-neutral-100);
+  --tw-prose-pre-bg: var(--color-neutral-900);
+  --tw-prose-th-borders: var(--color-neutral-300);
+  --tw-prose-td-borders: var(--color-neutral-200);
+
+  --tw-prose-invert-body: oklch(from var(--ex-colors-foreground) l c h / var(--ex-prose-opacity));
+  --tw-prose-invert-headings: var(--color-white);
+  --tw-prose-invert-lead: var(--color-neutral-300);
+  --tw-prose-invert-links: var(--color-white);
+  --tw-prose-invert-bold: var(--color-white);
+  --tw-prose-invert-counters: var(--color-neutral-400);
+  --tw-prose-invert-bullets: var(--color-neutral-600);
+  --tw-prose-invert-hr: var(--color-neutral-700);
+  --tw-prose-invert-quotes: var(--color-neutral-100);
+  --tw-prose-invert-quote-borders: var(--color-neutral-700);
+  --tw-prose-invert-captions: var(--color-neutral-400);
+  --tw-prose-invert-code: var(--color-white);
+  --tw-prose-invert-pre-code: var(--color-neutral-300);
+  --tw-prose-invert-pre-bg: rgb(0 0 0 / 50%);
+  --tw-prose-invert-th-borders: var(--color-neutral-600);
+  --tw-prose-invert-td-borders: var(--color-neutral-700);
+
+  @variant dark {
+    --tw-prose-body: var(--tw-prose-invert-body);
+    --tw-prose-headings: var(--tw-prose-invert-headings);
+    --tw-prose-lead: var(--tw-prose-invert-lead);
+    --tw-prose-links: var(--tw-prose-invert-links);
+    --tw-prose-bold: var(--tw-prose-invert-bold);
+    --tw-prose-counters: var(--tw-prose-invert-counters);
+    --tw-prose-bullets: var(--tw-prose-invert-bullets);
+    --tw-prose-hr: var(--tw-prose-invert-hr);
+    --tw-prose-quotes: var(--tw-prose-invert-quotes);
+    --tw-prose-quote-borders: var(--tw-prose-invert-quote-borders);
+    --tw-prose-captions: var(--tw-prose-invert-captions);
+    --tw-prose-code: var(--tw-prose-invert-code);
+    --tw-prose-pre-code: var(--tw-prose-invert-pre-code);
+    --tw-prose-pre-bg: var(--tw-prose-invert-pre-bg);
+    --tw-prose-th-borders: var(--tw-prose-invert-th-borders);
+    --tw-prose-td-borders: var(--tw-prose-invert-td-borders);
+  }
+}
+
 /**  Themes  */
 /** ──────────────────────────── */
 
-@utility white {
+@utility theme-white {
   --ex-colors-body: var(--color-white);
   --ex-colors-panel-body: var(--color-white);
   --ex-colors-foreground: var(--ex-options-foreground-color);
@@ -387,7 +456,7 @@
   @apply bg-body text-foreground outline-body;
 }
 
-@utility black {
+@utility theme-black {
   --ex-colors-body: var(--color-black);
   --ex-colors-panel-body: var(--color-black);
   --ex-colors-foreground: var(--ex-options-foreground-color-dark);
@@ -395,7 +464,7 @@
   @apply bg-body text-foreground outline-body;
 }
 
-@utility light {
+@utility theme-light {
   --ex-colors-body: var(--ex-options-body-color);
   --ex-colors-panel-body: var(--ex-options-panel-body-color);
   --ex-colors-foreground: var(--ex-options-foreground-color);
@@ -403,7 +472,7 @@
   @apply bg-body text-foreground outline-body;
 }
 
-@utility dark {
+@utility theme-dark {
   --ex-colors-body: var(--ex-options-body-color-dark);
   --ex-colors-panel-body: var(--ex-options-panel-body-color-dark);
   --ex-colors-foreground: var(--ex-options-foreground-color-dark);

@@ -134,7 +134,7 @@ export const PopoverClose = <T extends ElementType = 'div'>(props: PopoverCloseP
           {children}
         </Element>
       ) : (
-        <CloseButton cssClassName={'ex-popover-close ex-popover-close-native'} />
+        <CloseButton className={'ex-popover-close ex-popover-close-native'} />
       )}
     </Popover.Close>
   );

@@ -1,0 +1,29 @@
+@layer theme, base, components, utilities;
+@reference "../../styles.css";
+
+@layer components {
+  .ex-hover-preview {
+    @apply relative;
+  }
+
+  .ex-hover-preview-content {
+    --ex-delay: var(--ex-hover-preview-delay, 0s);
+    --ex-ease: var(--ex-hover-preview-ease, var(--ease-out));
+    --ex-duration: var(--ex-hover-preview-duration, 200ms);
+
+    --ex-width: var(--ex-hover-preview-width, max-content);
+    --ex-z-index: var(--ex-hover-preview-z-index, var(--ex-options-z-hover-preview));
+
+    @apply z-(--ex-z-index) delay-(--ex-delay) duration-(--ex-duration) ease-(--ex-ease) w-(--ex-width);
+  }
+
+  .ex-hover-preview-content {
+    @apply pointer-events-none absolute shadow-xl;
+    @apply left-(--ex-hover-x,50%) top-(--ex-hover-y,50%) -translate-x-1/2 -translate-y-1/2;
+    @apply isolate opacity-0 transition-[opacity,scale,filter] will-change-[opacity,transform,filter];
+  }
+
+  .ex-hover-preview:where([data-active]) .ex-hover-preview-content {
+    @apply opacity-100;
+  }
+}

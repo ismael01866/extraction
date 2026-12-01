@@ -12,7 +12,7 @@
 
   .ex-menubar {
     @apply z-1 relative flex items-center justify-center;
-    @apply rounded-(--ex-radius) px-(--ex-px) gap-x-(--ex-gap-x) h-[var(--ex-height)];
+    @apply rounded-(--ex-radius) px-(--ex-px) gap-x-(--ex-gap-x) h-(--ex-height);
 
     > div:is(:first-child) {
       @apply z-1;
@@ -26,7 +26,7 @@
 
   .ex-menubar-trigger {
     @apply inline-flex select-none items-center justify-center leading-none outline-none;
-    @apply rounded-(--ex-radius) px-(--ex-px) gap-x-(--ex-gap-x) h-[var(--ex-height)] [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
+    @apply rounded-(--ex-radius) px-(--ex-px) gap-x-(--ex-gap-x) h-(--ex-height) [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
   }
 
   .ex-menubar-content,
@@ -96,7 +96,7 @@
   }
 
   .ex-menubar-arrow {
-    @apply h-[var(--ex-height)] w-[var(--ex-width)] fill-[var(--background)] stroke-[var(--border)] dark:fill-[var(--background-dark)] dark:stroke-[var(--border-dark)];
+    @apply h-(--ex-height) w-(--ex-width) fill-[var(--background)] stroke-[var(--border)] dark:fill-[var(--background-dark)] dark:stroke-[var(--border-dark)];
 
     stroke-dasharray: 2rem 2rem;
     stroke-dashoffset: 2rem;

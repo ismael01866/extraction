@@ -6,7 +6,12 @@
     @apply pointer-events-none fixed inset-0 z-50 grid;
   }
 
+  .ex-design-grid {
+    @apply palette-neutral shade-100;
+    @apply border-(--shade-raised) dark:border-(--shade-raised-dark) border-l border-t;
+  }
+
   .ex-design-grid-cell {
-    @apply bg-rose-50/30 outline outline-rose-300;
+    @apply border-(--shade-raised) dark:border-(--shade-raised-dark) border-b border-r last:border-[inherit];
   }
 }

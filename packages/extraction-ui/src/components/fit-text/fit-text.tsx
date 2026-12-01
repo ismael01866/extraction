@@ -1,6 +1,6 @@
 'use client';
 
-import React, { ElementType, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { ElementType, useContext, useEffect, useRef, useState } from 'react';
 
 import './fit-text.css';
 
@@ -9,54 +9,40 @@ import { FitTextContext } from './fit-text.context';
 import { FitTextContentProps, FitTextProps, FitTextTargetProps } from './fit-text.types';
 
 export const FitTextRoot = <T extends ElementType = 'svg'>(props: FitTextProps<T>) => {
-  const { as = 'svg', children, ...rest } = props;
+  const { as = 'svg', children, style, ...rest } = props;
 
-  const textRef = useRef<HTMLDivElement | null>(null);
-
-  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
-  const [hasMeasured, setHasMeasured] = useState(false);
+  const textRef = useRef<HTMLElement | null>(null);
+  const [size, setSize] = useState<Record<string, any> | null>(null);
 
   const isCompound = React.Children.toArray(children).some(
     (child) => React.isValidElement(child) && child.type === FitTextContent,
   );
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const el = textRef.current;
-
     if (!el) return;
 
-    const width = el.scrollWidth;
-    const height = el.scrollHeight;
+    const observer = new ResizeObserver(([entry]) => {
+      const { inlineSize: width, blockSize: height } = entry.borderBoxSize[0];
+      if (!width || !height) return;
 
-    if (!width || !height) return;
-
-    setDimensions((prev) => {
-      if (prev.width === width && prev.height === height) return prev;
-      return { width, height };
+      setSize((prev) =>
+        prev?.width === width && prev?.height === height ? prev : { width, height },
+      );
     });
 
-    setHasMeasured(true);
-  }, [children]);
-
-  const viewBox = hasMeasured ? `0 0 ${dimensions.width} ${dimensions.height}` : '0 0 100 100';
-
-  const contextValue = useMemo(
-    () => ({
-      textRef,
-      dimensions,
-      hasMeasured,
-    }),
-    [textRef, dimensions, hasMeasured],
-  );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <FitTextContext.Provider value={contextValue}>
+    <FitTextContext.Provider value={textRef}>
       <Element
         as={as as ElementType<any>}
         cssClassName="ex-fit-text"
-        viewBox={viewBox}
-        style={{ opacity: hasMeasured ? 1 : 0, ...rest.style }}
         {...rest}
+        viewBox={size ? `0 0 ${size.width} ${size.height}` : '0 0 100 100'}
+        style={{ opacity: size ? 1 : 0, ...style }}
       >
         {isCompound ? (
           children
@@ -77,20 +63,12 @@ export const FitTextContent = <T extends ElementType = 'foreignObject'>(
 ) => {
   const { as = 'foreignObject', children, ...rest } = props;
 
-  const context = useContext(FitTextContext);
-  if (!context) throw new Error('FitText.Content must be used within FitText');
-
-  const { dimensions, hasMeasured } = context;
-
-  const width = hasMeasured ? dimensions.width : 5000;
-  const height = hasMeasured ? dimensions.height : 5000;
-
   return (
     <Element
       as={as as ElementType<any>}
       cssClassName="ex-fit-text-content"
-      width={width}
-      height={height}
+      width="100%"
+      height="100%"
       {...rest}
     >
       {children}
@@ -103,15 +81,11 @@ FitTextContent.displayName = 'FitText.Content';
 export const FitTextTarget = <T extends ElementType = 'div'>(props: FitTextTargetProps<T>) => {
   const { as = 'div', children, ...rest } = props;
 
-  const context = useContext(FitTextContext);
-  if (!context) throw new Error('FitText.Target must be used within FitText');
+  const textRef = useContext(FitTextContext);
+  if (!textRef) throw new Error('FitText.Target must be used within FitText');
+
   return (
-    <Element
-      as={as as ElementType<any>}
-      cssClassName="ex-fit-text-target"
-      ref={context.textRef}
-      {...rest}
-    >
+    <Element as={as as ElementType<any>} cssClassName="ex-fit-text-target" ref={textRef} {...rest}>
       {children}
     </Element>
   );

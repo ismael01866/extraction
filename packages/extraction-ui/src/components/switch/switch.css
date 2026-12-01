@@ -22,7 +22,7 @@
     --ex-cursor: var(--ex-switch-cursor, default);
 
     @apply inline-flex shrink-0 select-none items-center [transform:translateZ(0)];
-    @apply rounded-(--ex-radius) h-[var(--ex-height)] w-[var(--ex-width)] cursor-[var(--ex-cursor)];
+    @apply rounded-(--ex-radius) h-(--ex-height) w-(--ex-width) cursor-[var(--ex-cursor)];
   }
 }
 

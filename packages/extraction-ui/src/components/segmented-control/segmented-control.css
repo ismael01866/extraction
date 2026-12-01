@@ -15,7 +15,7 @@
   }
 
   .ex-segmented-control {
-    @apply relative isolate inline-flex;
+    @apply relative isolate inline-flex w-fit;
     @apply rounded-(--ex-radius);
 
     &:where(:not([data-orientation])),

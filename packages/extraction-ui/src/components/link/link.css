@@ -8,38 +8,10 @@
   }
 
   .ex-link {
-    @apply text-primary;
+    @apply text-primary variant-plain transition;
   }
 
   .ex-link {
-    @apply inline;
     @apply font-(--ex-font-weight) [font-family:var(--ex-font-family)];
-
-    @variant dark {
-      @apply brightness-150;
-    }
-  }
-}
-
-@layer utilities {
-  .ex-link {
-    &:where(
-      :not(
-        .disabled,
-        :disabled,
-        [disabled],
-        [data-disabled],
-        [aria-disabled='true'],
-        [data-loading]
-      )
-    ) {
-      &:where(:hover) {
-        @apply underline;
-      }
-
-      &:where(:focus-visible) {
-        @apply interactive-focus;
-      }
-    }
   }
 }

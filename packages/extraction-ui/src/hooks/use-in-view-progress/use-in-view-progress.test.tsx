@@ -1,0 +1,185 @@
+import type { RefObject } from 'react';
+
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { useInViewProgress } from './use-in-view-progress';
+
+import { act, renderHook } from '@testing-library/react';
+
+describe('useInViewProgress', () => {
+  let element: HTMLElement;
+  let top: number;
+  let observe: ReturnType<typeof vi.fn>;
+  let disconnect: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    element = document.createElement('div');
+    top = 768;
+    observe = vi.fn();
+    disconnect = vi.fn();
+    document.documentElement.style.removeProperty(
+      '--ex-in-view-progress-reduced-motion',
+    );
+
+    Object.defineProperty(window, 'innerHeight', {
+      configurable: true,
+      value: 768,
+    });
+
+    vi.spyOn(element, 'getBoundingClientRect').mockImplementation(
+      () =>
+        ({
+          top,
+          bottom: top + 100,
+          height: 100,
+        }) as DOMRect,
+    );
+
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = observe;
+        disconnect = disconnect;
+      },
+    );
+
+    vi.stubGlobal('requestAnimationFrame', vi.fn(() => 1));
+    vi.stubGlobal('cancelAnimationFrame', vi.fn());
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  const render = (options: Partial<Parameters<typeof useInViewProgress>[0]> = {}) => {
+    const ref = { current: element } as RefObject<HTMLElement | null>;
+
+    return renderHook(() =>
+      useInViewProgress({
+        ref,
+        onProgress: vi.fn(),
+        ...options,
+      }),
+    );
+  };
+
+  it('reports the initial progress', () => {
+    top = 718;
+    const onProgress = vi.fn();
+
+    render({ onProgress });
+
+    expect(onProgress).toHaveBeenCalledWith(expect.closeTo(50 / 868), element);
+  });
+
+  it('clamps progress below zero and above one', () => {
+    top = 900;
+    const onProgress = vi.fn();
+    const below = render({ onProgress });
+    below.unmount();
+
+    expect(onProgress).toHaveBeenLastCalledWith(0, element);
+
+    onProgress.mockClear();
+    top = -100;
+    render({ onProgress });
+
+    expect(onProgress).toHaveBeenLastCalledWith(1, element);
+  });
+
+  it('updates progress on scroll', () => {
+    top = 768;
+    const onProgress = vi.fn();
+    render({ onProgress });
+
+    act(() => {
+      top = 718;
+      window.dispatchEvent(new Event('scroll'));
+    });
+
+    expect(onProgress).toHaveBeenLastCalledWith(expect.closeTo(50 / 868), element);
+  });
+
+  it('fires enter, leave, enter-back, and leave-back callbacks', () => {
+    top = 768;
+    const onEnter = vi.fn();
+    const onLeave = vi.fn();
+    const onEnterBack = vi.fn();
+    const onLeaveBack = vi.fn();
+
+    render({ onEnter, onLeave, onEnterBack, onLeaveBack });
+
+    act(() => {
+      top = 718;
+      window.dispatchEvent(new Event('scroll'));
+    });
+    expect(onEnter).toHaveBeenCalledWith(element);
+
+    act(() => {
+      top = -100;
+      window.dispatchEvent(new Event('scroll'));
+    });
+    expect(onLeave).toHaveBeenCalledWith(element);
+
+    act(() => {
+      top = -50;
+      window.dispatchEvent(new Event('scroll'));
+    });
+    expect(onEnterBack).toHaveBeenCalledWith(element);
+
+    act(() => {
+      top = 768;
+      window.dispatchEvent(new Event('scroll'));
+    });
+    expect(onLeaveBack).toHaveBeenCalledWith(element);
+  });
+
+  it('uses custom start and end anchors', () => {
+    top = 334;
+    const onProgress = vi.fn();
+
+    render({
+      onProgress,
+      start: 'top top',
+      end: 'bottom bottom',
+    });
+
+    expect(onProgress).toHaveBeenCalledWith(0.5, element);
+  });
+
+  it('applies reduced-motion progress', () => {
+    top = 718;
+    document.documentElement.style.setProperty(
+      '--ex-in-view-progress-reduced-motion',
+      '1',
+    );
+    const onProgress = vi.fn();
+
+    render({ onProgress, reducedMotion: 0.25 });
+
+    expect(onProgress).toHaveBeenCalledWith(0.25, element);
+  });
+
+  it('jumps directly when disabled', () => {
+    top = 718;
+    const onProgress = vi.fn();
+
+    render({ enabled: false, onProgress });
+
+    expect(onProgress).toHaveBeenCalledWith(expect.closeTo(50 / 868), element);
+    expect(requestAnimationFrame).not.toHaveBeenCalled();
+  });
+
+  it('disconnects observers and listeners on unmount', () => {
+    const removeScroll = vi.spyOn(window, 'removeEventListener');
+    const removeResize = vi.spyOn(window, 'removeEventListener');
+    const { unmount } = render();
+
+    unmount();
+
+    expect(disconnect).toHaveBeenCalled();
+    expect(removeScroll).toHaveBeenCalledWith('scroll', expect.any(Function));
+    expect(removeResize).toHaveBeenCalledWith('resize', expect.any(Function));
+  });
+});

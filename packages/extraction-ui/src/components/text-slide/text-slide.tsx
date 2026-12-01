@@ -19,7 +19,7 @@ export const TextSlideRoot = <T extends ElementType = 'div'>(props: TextSlidePro
       ) : (
         <TextSlideTrack>
           <TextSlideItem>{children}</TextSlideItem>
-          <TextSlideItem aria-hidden="true">{children}</TextSlideItem>
+          <TextSlideItem aria-hidden>{children}</TextSlideItem>
         </TextSlideTrack>
       )}
     </Element>

@@ -157,7 +157,7 @@ export const SelectItem = <T extends ElementType = 'div'>(props: SelectItemProps
 SelectItem.displayName = 'Select.Item';
 
 export const SelectItemText = <T extends ElementType = 'div'>(props: SelectItemTextProps<T>) => {
-  const { as = 'div', asChild = false, children, ...rest } = props;
+  const { as = 'span', asChild = false, children, ...rest } = props;
 
   return (
     <Select.ItemText asChild {...rest}>

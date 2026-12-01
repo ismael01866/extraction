@@ -128,7 +128,7 @@ export const DialogClose = <T extends ElementType = 'div'>(props: DialogClosePro
           {children}
         </Element>
       ) : (
-        <CloseButton cssClassName={'ex-dialog-close ex-dialog-close-native'} />
+        <CloseButton className={'ex-dialog-close ex-dialog-close-native'} />
       )}
     </Dialog.Close>
   );

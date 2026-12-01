@@ -82,7 +82,7 @@
     --ex-font-weight: var(--ex-tabs-trigger-font-weight, var(--font-weight-normal));
 
     @apply relative inline-flex select-none items-center justify-center self-stretch leading-none outline-none;
-    @apply rounded-(--ex-radius) px-(--ex-px) gap-x-(--ex-gap-x) h-[var(--ex-height)] cursor-[var(--ex-cursor)] [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
+    @apply rounded-(--ex-radius) px-(--ex-px) gap-x-(--ex-gap-x) h-(--ex-height) cursor-[var(--ex-cursor)] [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
 
     :where(svg) {
       @apply relative size-[1em];

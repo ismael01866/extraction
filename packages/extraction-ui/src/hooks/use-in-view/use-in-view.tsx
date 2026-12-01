@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 
 import { UseInViewOptions } from './use-in-view.types';
 
-export const useInView = (options: UseInViewOptions) => {
+export const useInView = <T extends Element = HTMLElement>(options: UseInViewOptions) => {
   const { root, rootMargin, threshold, once = false, initialInView = false } = options;
 
-  const ref = useRef(null);
+  const ref = useRef<T>(null);
 
   const [isInView, setIsInView] = useState(initialInView);
   const [entry, setEntry] = useState<IntersectionObserverEntry | null>(null);

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { ElementType } from 'react';
+import React, { ElementType, TransitionEvent, useState } from 'react';
 
 import './in-view.css';
 
@@ -16,6 +16,8 @@ export const InView = <T extends ElementType = 'div'>(props: InViewProps<T>) => 
     className,
     activeClassName,
     inactiveClassName,
+    initialClassName,
+    onTransitionEnd,
     ...inViewOptions
   } = props;
 
@@ -36,12 +38,21 @@ export const InView = <T extends ElementType = 'div'>(props: InViewProps<T>) => 
     initialInView,
   });
 
-  const classes = cn(className, isInView ? activeClassName : inactiveClassName);
+  const [hasInitial, setHasInitial] = useState(Boolean(initialClassName));
 
-  const content =
-    typeof children === 'function'
-      ? (children as (props: { isInView: boolean }) => React.ReactNode)({ isInView })
-      : children;
+  const handleTransitionEnd = (event: TransitionEvent<any>) => {
+    onTransitionEnd?.(event);
+
+    if (event.target !== event.currentTarget) return;
+    if (hasInitial && isInView) setHasInitial(false);
+  };
+
+  const classes = cn(
+    className,
+    hasInitial && initialClassName,
+    isInView ? activeClassName : inactiveClassName,
+  );
+  const content = typeof children === 'function' ? children({ isInView }) : children;
 
   return (
     <Element
@@ -49,6 +60,7 @@ export const InView = <T extends ElementType = 'div'>(props: InViewProps<T>) => 
       as={as as ElementType<any>}
       className={classes}
       cssClassName="ex-in-view"
+      onTransitionEnd={handleTransitionEnd}
       {...rest}
     >
       {content}

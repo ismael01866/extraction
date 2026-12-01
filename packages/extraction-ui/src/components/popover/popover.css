@@ -43,19 +43,25 @@
   }
 
   .ex-popover-arrow {
-    @apply h-[var(--ex-height)] w-[var(--ex-width)] fill-[var(--background)] stroke-[var(--border)] dark:fill-[var(--background-dark)] dark:stroke-[var(--border-dark)];
+    @apply h-(--ex-height) w-(--ex-width) fill-[var(--background)] stroke-[var(--border)] dark:fill-[var(--background-dark)] dark:stroke-[var(--border-dark)];
 
     stroke-dasharray: 2rem 2rem;
     stroke-dashoffset: 2rem;
     stroke-width: 2px;
   }
 
+  .ex-popover-close {
+    svg {
+      @apply size-[1em];
+    }
+  }
+
   .ex-popover-close-native {
     @apply absolute end-1.5 top-1.5;
     @apply palette-inherit variant-inherit border-none;
 
-    .ex-close-icon {
-      @apply size-[1em] fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round];
+    svg {
+      @apply fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round];
     }
   }
 

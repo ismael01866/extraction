@@ -26,7 +26,7 @@
   }
 
   .ex-radio-card-content {
-    @apply flex flex-1 flex-col items-start text-start;
+    @apply flex flex-1 flex-col text-start;
     @apply gap-y-(--ex-gap-y) gap-x-(--ex-gap-x);
   }
 
