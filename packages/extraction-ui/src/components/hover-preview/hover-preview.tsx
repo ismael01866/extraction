@@ -112,7 +112,6 @@ export const HoverPreviewRoot = <T extends ElementType = 'div'>(props: HoverPrev
       onPointerEnter={handleEnter}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      data-disabled={disabled ? '' : undefined}
       aria-disabled={disabled || undefined}
       {...rest}
     >
