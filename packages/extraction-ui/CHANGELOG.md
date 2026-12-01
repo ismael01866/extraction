@@ -1,5 +1,17 @@
 # extraction-ui
 
+## 0.9.0
+
+### Minor Changes
+
+- proper version update
+
+## 0.8.10
+
+### Patch Changes
+
+- Added HoverPreview component. Added Sticky component. Added Decorative Pattern component. Fixes on some css properties.
+
 ## 0.8.9
 
 ### Patch Changes
