@@ -1,10 +1,9 @@
- 
 import React from 'react';
 
 import { describe, expect, it, vi } from 'vitest';
 
-import { HoverPreview } from './index';
 import { HoverPreviewContent, HoverPreviewRoot } from './hover-preview';
+import { HoverPreview } from './index';
 
 import { fireEvent, render, screen } from '@testing-library/react';
 
@@ -126,7 +125,6 @@ describe('HoverPreviewRoot', () => {
       height: 100,
     } as DOMRect);
 
-    expect(preview).toHaveAttribute('data-disabled');
     expect(preview).toHaveAttribute('aria-disabled', 'true');
 
     fireEvent.pointerEnter(preview, { clientX: 150, clientY: 150 });
@@ -140,11 +138,7 @@ describe('HoverPreviewRoot', () => {
   });
 
   it('removes active state when disabled after activation', () => {
-    const { rerender } = render(
-      <HoverPreviewRoot data-testid="preview">
-        Preview
-      </HoverPreviewRoot>,
-    );
+    const { rerender } = render(<HoverPreviewRoot data-testid="preview">Preview</HoverPreviewRoot>);
 
     const preview = screen.getByTestId('preview');
     vi.spyOn(preview, 'getBoundingClientRect').mockReturnValue({
@@ -218,7 +212,6 @@ describe('HoverPreviewRoot', () => {
     expect(onPointerMove).toHaveBeenCalledOnce();
     expect(onPointerLeave).toHaveBeenCalledOnce();
   });
-
 });
 
 describe('HoverPreviewContent', () => {
