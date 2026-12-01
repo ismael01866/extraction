@@ -7,6 +7,6 @@
   }
 
   .ex-sticky-sentinel {
-    @apply h-px;
+    @apply pointer-events-none relative -mb-px h-px;
   }
 }

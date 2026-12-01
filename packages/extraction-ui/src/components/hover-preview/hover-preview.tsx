@@ -11,6 +11,7 @@ export const HoverPreviewRoot = <T extends ElementType = 'div'>(props: HoverPrev
   const {
     as = 'div',
     children,
+    disabled = false,
     follow = true,
     offset,
     smooth = 0,
@@ -60,6 +61,8 @@ export const HoverPreviewRoot = <T extends ElementType = 'div'>(props: HoverPrev
   };
 
   const handleEnter = (event: React.PointerEvent<HTMLElement>) => {
+    if (disabled) return;
+
     onPointerEnter?.(event);
 
     element.current = event.currentTarget;
@@ -73,6 +76,8 @@ export const HoverPreviewRoot = <T extends ElementType = 'div'>(props: HoverPrev
   };
 
   const handleMove = (event: React.PointerEvent<HTMLElement>) => {
+    if (disabled) return;
+
     onPointerMove?.(event);
 
     locate(event);
@@ -82,9 +87,21 @@ export const HoverPreviewRoot = <T extends ElementType = 'div'>(props: HoverPrev
   };
 
   const handleLeave = (event: React.PointerEvent<HTMLElement>) => {
+    if (disabled) {
+      delete event.currentTarget.dataset.active;
+      return;
+    }
+
     onPointerLeave?.(event);
     delete event.currentTarget.dataset.active;
   };
+
+  useEffect(() => {
+    if (!disabled) return;
+
+    cancelAnimationFrame(frame.current);
+    if (element.current) delete element.current.dataset.active;
+  }, [disabled]);
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
@@ -95,6 +112,8 @@ export const HoverPreviewRoot = <T extends ElementType = 'div'>(props: HoverPrev
       onPointerEnter={handleEnter}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
+      data-disabled={disabled ? '' : undefined}
+      aria-disabled={disabled || undefined}
       {...rest}
     >
       {children}

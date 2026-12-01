@@ -13,12 +13,10 @@
 
   .ex-app-layout-header {
     --ex-min-height: var(--ex-app-layout-header-height, calc(var(--spacing) * 16));
-
-    @apply variant-outline palette-neutral;
   }
 
   .ex-app-layout-header {
-    @apply flex items-center border-0 border-b;
+    @apply flex items-center;
     @apply px-(--ex-px) min-h-[var(--ex-min-height)];
   }
 
@@ -28,12 +26,10 @@
 
   .ex-app-layout-sidenav {
     --ex-width: var(--ex-app-layout-sidenav-width, calc(var(--spacing) * 64));
-
-    @apply variant-outline palette-neutral;
   }
 
   .ex-app-layout-sidenav {
-    @apply flex flex-col border-0 border-e;
+    @apply flex flex-col;
     @apply px-(--ex-px) py-(--ex-py) w-(--ex-width);
   }
 
@@ -48,23 +44,19 @@
 
   .ex-app-layout-aside {
     --ex-width: var(--ex-app-layout-aside-width, calc(var(--spacing) * 64));
-
-    @apply variant-outline palette-neutral;
   }
 
   .ex-app-layout-aside {
-    @apply flex flex-col border-0 border-s;
+    @apply flex flex-col;
     @apply px-(--ex-px) py-(--ex-py) w-(--ex-width);
   }
 
   .ex-app-layout-footer {
     --ex-min-height: var(--ex-app-layout-footer-height, calc(var(--spacing) * 16));
-
-    @apply variant-outline palette-neutral;
   }
 
   .ex-app-layout-footer {
-    @apply flex items-center border-0 border-t;
+    @apply flex items-center;
     @apply px-(--ex-px) min-h-[var(--ex-min-height)];
   }
 }

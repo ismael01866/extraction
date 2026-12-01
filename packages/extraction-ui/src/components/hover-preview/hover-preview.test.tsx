@@ -103,6 +103,69 @@ describe('HoverPreviewRoot', () => {
     expect(preview.style.getPropertyValue('--ex-hover-y')).toBe('50px');
   });
 
+  it('does not activate or move when disabled', () => {
+    const onPointerEnter = vi.fn();
+    const onPointerMove = vi.fn();
+
+    render(
+      <HoverPreviewRoot
+        disabled
+        data-testid="preview"
+        onPointerEnter={onPointerEnter}
+        onPointerMove={onPointerMove}
+      >
+        Preview
+      </HoverPreviewRoot>,
+    );
+
+    const preview = screen.getByTestId('preview');
+    vi.spyOn(preview, 'getBoundingClientRect').mockReturnValue({
+      left: 100,
+      top: 100,
+      width: 200,
+      height: 100,
+    } as DOMRect);
+
+    expect(preview).toHaveAttribute('data-disabled');
+    expect(preview).toHaveAttribute('aria-disabled', 'true');
+
+    fireEvent.pointerEnter(preview, { clientX: 150, clientY: 150 });
+    fireEvent.pointerMove(preview, { clientX: 160, clientY: 160 });
+
+    expect(preview).not.toHaveAttribute('data-active');
+    expect(preview.style.getPropertyValue('--ex-hover-x')).toBe('');
+    expect(preview.style.getPropertyValue('--ex-hover-y')).toBe('');
+    expect(onPointerEnter).not.toHaveBeenCalled();
+    expect(onPointerMove).not.toHaveBeenCalled();
+  });
+
+  it('removes active state when disabled after activation', () => {
+    const { rerender } = render(
+      <HoverPreviewRoot data-testid="preview">
+        Preview
+      </HoverPreviewRoot>,
+    );
+
+    const preview = screen.getByTestId('preview');
+    vi.spyOn(preview, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      width: 100,
+      height: 100,
+    } as DOMRect);
+
+    fireEvent.pointerEnter(preview);
+    expect(preview).toHaveAttribute('data-active');
+
+    rerender(
+      <HoverPreviewRoot disabled data-testid="preview">
+        Preview
+      </HoverPreviewRoot>,
+    );
+
+    expect(preview).not.toHaveAttribute('data-active');
+  });
+
   it('applies pointer offsets', () => {
     render(
       <HoverPreviewRoot offset={{ x: 12, y: -8 }} data-testid="preview">

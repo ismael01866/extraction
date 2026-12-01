@@ -1,6 +1,5 @@
 @utility variant {
   @apply bg-(--background) text-(--text) outline-(--outline) dark:bg-(--background-dark) dark:text-(--text-dark) dark:outline-(--outline-dark) border outline-0;
-
   @apply border-b-(--border) dark:border-b-(--border-dark) border-x-(--edge,var(--border)) border-t-(--edge,var(--border)) dark:border-x-(--edge,var(--border-dark)) dark:border-t-(--edge,var(--border-dark));
 }
 
