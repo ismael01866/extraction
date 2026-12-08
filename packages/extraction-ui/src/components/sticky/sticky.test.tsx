@@ -4,7 +4,7 @@ import { vi } from 'vitest';
 
 import { Sticky } from './index';
 
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 describe('Sticky', () => {
@@ -14,25 +14,29 @@ describe('Sticky', () => {
   let unobserve: ReturnType<typeof vi.fn>;
   let disconnect: ReturnType<typeof vi.fn>;
 
-  let resizeObserve: ReturnType<typeof vi.fn>;
-  let resizeDisconnect: ReturnType<typeof vi.fn>;
-
   let callback: (entries: IntersectionObserverEntry[], observer: IntersectionObserver) => void;
-  let observerOptions: { root?: Element | Document | null; rootMargin?: string };
+  let observerOptions: {
+    root?: Element | Document | null;
+    rootMargin?: string;
+    threshold?: number | number[];
+  };
   let observerInstances: number;
 
+  // Defaults describe a stuck element: clipped by the 1px margin (ratio < 1) and pinned at the
+  // stick line (rootBounds.top is already shrunk by `top + 1`, so 1 when `top` is 0).
   const triggerIntersection = (overrides: Partial<IntersectionObserverEntry>) => {
     act(() => {
       callback(
         [
           {
-            isIntersecting: false,
+            isIntersecting: true,
+            intersectionRatio: 0.9,
             boundingClientRect: {
-              top: -10,
-              bottom: -9,
+              top: 0,
+              bottom: 50,
             } as DOMRectReadOnly,
             rootBounds: {
-              top: 0,
+              top: 1,
             } as DOMRectReadOnly,
             target: document.createElement('div'),
             ...overrides,
@@ -50,15 +54,16 @@ describe('Sticky', () => {
     unobserve = vi.fn();
     disconnect = vi.fn();
 
-    resizeObserve = vi.fn();
-    resizeDisconnect = vi.fn();
-
     observerInstances = 0;
 
     class MockIntersectionObserver {
       constructor(
         cb: (entries: IntersectionObserverEntry[], observer: IntersectionObserver) => void,
-        options?: { root?: Element | Document | null; rootMargin?: string },
+        options?: {
+          root?: Element | Document | null;
+          rootMargin?: string;
+          threshold?: number | number[];
+        },
       ) {
         callback = cb;
         observerOptions = options ?? {};
@@ -70,20 +75,12 @@ describe('Sticky', () => {
       disconnect = disconnect;
     }
 
-    class MockResizeObserver {
-      constructor(_cb: (entries: unknown[], observer: unknown) => void) {}
-
-      observe = resizeObserve;
-      unobserve = vi.fn();
-      disconnect = resizeDisconnect;
-    }
-
     vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
-    vi.stubGlobal('ResizeObserver', MockResizeObserver);
   });
 
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
   it('renders with default div element when no as prop is provided', () => {
@@ -151,10 +148,18 @@ describe('Sticky', () => {
     expect(Sticky.displayName).toBe('Sticky');
   });
 
-  it('observes the sentinel element on mount', () => {
+  it('renders a single element with no sentinel sibling', () => {
+    const { container } = render(<Sticky>Content</Sticky>);
+
+    expect(container.children).toHaveLength(1);
+    expect(container.querySelector('.ex-sticky-sentinel')).toBeNull();
+  });
+
+  it('observes the sticky element itself on mount', () => {
     render(<Sticky>Content</Sticky>);
 
     expect(observe).toHaveBeenCalledTimes(1);
+    expect(observe).toHaveBeenCalledWith(screen.getByText(/content/i));
   });
 
   it('sets data-stuck to false initially', () => {
@@ -163,46 +168,60 @@ describe('Sticky', () => {
     expect(screen.getByText(/content/i)).toHaveAttribute('data-stuck', 'false');
   });
 
-  it('does not mark as stuck when the sentinel has not reached the sticky boundary', () => {
+  it('does not mark as stuck while the element is fully visible', () => {
     render(<Sticky>Content</Sticky>);
 
     triggerIntersection({
-      isIntersecting: false,
+      intersectionRatio: 1,
       boundingClientRect: {
         top: 200,
-        bottom: 201,
+        bottom: 250,
       } as DOMRectReadOnly,
     });
 
     expect(screen.getByText(/content/i)).toHaveAttribute('data-stuck', 'false');
   });
 
-  it('marks as stuck when the sentinel crosses the viewport boundary', () => {
+  it('marks as stuck when the element is pinned at the sticky boundary', () => {
     render(<Sticky>Content</Sticky>);
 
     triggerIntersection({
-      isIntersecting: false,
+      intersectionRatio: 0.9,
       boundingClientRect: {
-        top: -10,
-        bottom: -9,
+        top: 0,
+        bottom: 50,
       } as DOMRectReadOnly,
     });
 
     expect(screen.getByText(/content/i)).toHaveAttribute('data-stuck', 'true');
   });
 
-  it('unsets stuck once the sentinel is back in view', () => {
+  it('does not mark as stuck when clipped by the bottom edge of the root', () => {
     render(<Sticky>Content</Sticky>);
 
     triggerIntersection({
-      isIntersecting: false,
+      intersectionRatio: 0.5,
+      boundingClientRect: {
+        top: 700,
+        bottom: 750,
+      } as DOMRectReadOnly,
     });
 
+    expect(screen.getByText(/content/i)).toHaveAttribute('data-stuck', 'false');
+  });
+
+  it('unsets stuck once the element is fully visible again', () => {
+    render(<Sticky>Content</Sticky>);
+
+    triggerIntersection({});
+
+    expect(screen.getByText(/content/i)).toHaveAttribute('data-stuck', 'true');
+
     triggerIntersection({
-      isIntersecting: true,
+      intersectionRatio: 1,
       boundingClientRect: {
-        top: 0,
-        bottom: 1,
+        top: 120,
+        bottom: 170,
       } as DOMRectReadOnly,
     });
 
@@ -214,9 +233,7 @@ describe('Sticky', () => {
 
     render(<Sticky onStuckChange={onStuckChange}>Content</Sticky>);
 
-    triggerIntersection({
-      isIntersecting: false,
-    });
+    triggerIntersection({});
 
     expect(onStuckChange).toHaveBeenCalledWith(true);
   });
@@ -241,49 +258,64 @@ describe('Sticky', () => {
     expect(observerOptions.root).toBe(root);
   });
 
-  it('uses the computed top offset for the intersection boundary', () => {
+  it('observes with a full-visibility threshold', () => {
+    render(<Sticky>Content</Sticky>);
+
+    expect(observerOptions.threshold).toEqual([1]);
+  });
+
+  it('shrinks the root by 1px when there is no top offset', () => {
+    render(<Sticky>Content</Sticky>);
+
+    expect(observerOptions.rootMargin).toBe('-1px 0px 0px 0px');
+  });
+
+  it('uses the computed top offset plus 1px for the intersection boundary', () => {
     render(<Sticky style={{ top: '40px' }}>Content</Sticky>);
 
-    expect(observerOptions.rootMargin).toBe('-40px 0px 0px 0px');
+    expect(observerOptions.rootMargin).toBe('-41px 0px 0px 0px');
   });
 
   it('marks as stuck relative to the configured sticky offset', () => {
     render(<Sticky style={{ top: '40px' }}>Content</Sticky>);
 
     triggerIntersection({
-      isIntersecting: false,
+      intersectionRatio: 0.9,
       rootBounds: {
-        top: 40,
+        top: 41,
       } as DOMRectReadOnly,
       boundingClientRect: {
-        top: 39,
-        bottom: 40,
+        top: 40,
+        bottom: 90,
       } as DOMRectReadOnly,
     });
 
     expect(screen.getByText(/content/i)).toHaveAttribute('data-stuck', 'true');
   });
 
-  it('recreates the observer when the computed top changes', async () => {
+  it('recreates the observer on window resize when the computed top changed', () => {
     render(<Sticky>Content</Sticky>);
-
-    const stickyElement = screen.getByText(/content/i);
 
     expect(observerInstances).toBe(1);
 
-    stickyElement.setAttribute('style', 'top: 40px');
+    screen.getByText(/content/i).setAttribute('style', 'top: 40px');
 
-    await waitFor(() => {
-      expect(observerInstances).toBe(2);
+    act(() => {
+      window.dispatchEvent(new Event('resize'));
     });
 
-    expect(observerOptions.rootMargin).toBe('-40px 0px 0px 0px');
+    expect(observerInstances).toBe(2);
+    expect(observerOptions.rootMargin).toBe('-41px 0px 0px 0px');
   });
 
-  it('observes the sticky element with ResizeObserver', () => {
+  it('keeps the observer on window resize when the computed top is unchanged', () => {
     render(<Sticky>Content</Sticky>);
 
-    expect(resizeObserve).toHaveBeenCalled();
+    act(() => {
+      window.dispatchEvent(new Event('resize'));
+    });
+
+    expect(observerInstances).toBe(1);
   });
 
   it('disconnects the intersection observer on unmount', () => {
@@ -294,11 +326,13 @@ describe('Sticky', () => {
     expect(disconnect).toHaveBeenCalled();
   });
 
-  it('disconnects the resize observer on unmount', () => {
+  it('removes the window resize listener on unmount', () => {
+    const removeSpy = vi.spyOn(window, 'removeEventListener');
+
     const { unmount } = render(<Sticky>Content</Sticky>);
 
     unmount();
 
-    expect(resizeDisconnect).toHaveBeenCalled();
+    expect(removeSpy).toHaveBeenCalledWith('resize', expect.any(Function));
   });
 });

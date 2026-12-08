@@ -1,0 +1,20 @@
+@layer theme, base, components, utilities;
+@reference "../../styles.css";
+
+@layer components {
+  .ex-decorations {
+    @apply pointer-events-none absolute inset-0 overflow-visible;
+  }
+
+  .ex-decorations-indicator {
+    @apply absolute flex;
+
+    > :where(*) {
+      @apply relative size-1;
+    }
+  }
+
+  .ex-decorations-indicator-svg {
+    @apply fill-current stroke-none;
+  }
+}

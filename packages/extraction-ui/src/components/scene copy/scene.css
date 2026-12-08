@@ -1,0 +1,12 @@
+@layer theme, base, components, utilities;
+@reference "../../styles.css";
+
+@layer components {
+  .ex-scene {
+    @apply relative isolate;
+  }
+
+  .ex-scene > canvas {
+    @apply -z-1 pointer-events-none absolute inset-0 size-full;
+  }
+}

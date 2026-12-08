@@ -5,20 +5,17 @@ import React, { ElementType } from 'react';
 import './sticky.css';
 
 import { Element } from '../element';
-import { useStuck } from './sticky.hooks';
+import { useStuck } from '../../hooks/use-stuck';
 import { StickyProps } from './sticky.types';
 
 export const Sticky = <T extends ElementType = 'div'>(props: StickyProps<T>) => {
   const { as = 'div', children, onStuckChange, root, ...rest } = props;
-  const { elRef, sentinelRef } = useStuck(onStuckChange, root);
+  const { elRef } = useStuck(onStuckChange, root);
 
   return (
-    <>
-      <div className="ex-sticky-sentinel" ref={sentinelRef} aria-hidden />
-      <Element as={as as ElementType<any>} cssClassName="ex-sticky" ref={elRef} {...rest}>
-        {children}
-      </Element>
-    </>
+    <Element as={as as ElementType<any>} cssClassName="ex-sticky" ref={elRef} {...rest}>
+      {children}
+    </Element>
   );
 };
 

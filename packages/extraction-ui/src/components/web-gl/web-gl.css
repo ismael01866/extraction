@@ -1,0 +1,16 @@
+@layer theme, base, components, utilities;
+@reference "../../styles.css";
+
+@layer components {
+  .ex-web-gl {
+    @apply relative overflow-hidden;
+  }
+
+  .ex-web-gl-canvas {
+    @apply z-1 pointer-events-none absolute inset-0 h-full w-full;
+  }
+
+  .ex-web-gl [data-web-gl-state='ready'] {
+    @apply invisible;
+  }
+}

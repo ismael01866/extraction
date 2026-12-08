@@ -1,0 +1,1 @@
+export type UseStuckCallback = (stuck: boolean) => void;
