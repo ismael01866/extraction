@@ -6,10 +6,15 @@ import type { effects } from './effects';
 
 type EffectRegistry = typeof effects;
 
+type EffectOptions<K extends keyof EffectRegistry> = K extends 'dither'
+  ? Omit<
+      Partial<Record<keyof EffectRegistry[K]['defaults'], number>>,
+      'packedColor'
+    > & { color?: string }
+  : Partial<Record<keyof EffectRegistry[K]['defaults'], number>>;
+
 export type WebGlEffectConfig = {
-  [K in keyof EffectRegistry]: { type: K } & Partial<
-    Record<keyof EffectRegistry[K]['defaults'], number>
-  >;
+  [K in keyof EffectRegistry]: { type: K } & EffectOptions<K>;
 }[keyof EffectRegistry];
 
 export type WebGlRootProps<T extends ElementType = 'div'> = ElementProps<T>;

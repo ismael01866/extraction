@@ -2,6 +2,16 @@ import { effects } from '../effects';
 import type { WebGlEffectConfig } from '../web-gl.types';
 import type { MediaLayout, ResolvedEffect } from './engine.types';
 
+function parseHexColor(color: string): number | null {
+  const hex = color.trim().replace(/^#/, '');
+  const normalized =
+    hex.length === 3 ? [...hex].map((channel) => channel.repeat(2)).join('') : hex;
+
+  if (!/^[\da-f]{6}$/i.test(normalized)) return null;
+
+  return Number.parseInt(normalized, 16);
+}
+
 export function resolveEffects(configs: WebGlEffectConfig[]): ResolvedEffect[] {
   return configs.map((config) => {
     const definition = effects[config.type];
@@ -16,6 +26,12 @@ export function resolveEffects(configs: WebGlEffectConfig[]): ResolvedEffect[] {
         options[name] = value;
       }
     });
+
+    if (config.type === 'dither' && typeof config.color === 'string') {
+      const color = parseHexColor(config.color);
+
+      if (color !== null) options.packedColor = color;
+    }
 
     return { id: config.type, definition, options };
   });

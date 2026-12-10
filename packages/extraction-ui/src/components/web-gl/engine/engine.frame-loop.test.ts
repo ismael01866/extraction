@@ -50,7 +50,7 @@ describe('createFrameLoop', () => {
     vi.unstubAllGlobals();
   });
 
-  it('records smoothed pointer positions and ages them into a trail', () => {
+  it('records sampled trail positions and clears the path on pointer re-entry', () => {
     const frameCallbacks: TestFrameCallback[] = [];
     let frameId = 0;
     let now = 0;
@@ -79,6 +79,8 @@ describe('createFrameLoop', () => {
     });
 
     frameLoop.setSize(400, 200);
+    frameLoop.setPointerTrailEnabled(true);
+    frameLoop.setSampledTrailEnabled(true);
     container.dispatchEvent(new MouseEvent('pointermove', { clientX: 200, clientY: 100 }));
     advanceFrame(16);
 
@@ -89,11 +91,17 @@ describe('createFrameLoop', () => {
     expect(uniforms.u_pointerTrail.value[0]).toBeGreaterThan(uniforms.u_pointerTrail.value[4]);
     expect(uniforms.u_pointerTrail.value[2]).toBeGreaterThan(0);
     expect(uniforms.u_pointerTrail.value[6]).toBeGreaterThan(0);
+    expect(uniforms.u_sampledTrail.value[0]).toBe(100);
 
     container.dispatchEvent(new Event('pointerleave'));
     advanceFrame(64);
 
     expect(uniforms.u_pointerTrail.value[2]).toBeGreaterThan(0);
+
+    container.dispatchEvent(new MouseEvent('pointermove', { clientX: 400, clientY: 100 }));
+    advanceFrame(80);
+
+    expect(uniforms.u_sampledTrail.value[3]).toBe(0);
 
     frameLoop.destroy();
 

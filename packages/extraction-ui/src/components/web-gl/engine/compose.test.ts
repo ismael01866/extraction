@@ -54,4 +54,16 @@ describe('composeProgram', () => {
     expect(program.fragment.match(/texture2D\(t_map/g)).toHaveLength(1);
     expect(program.uniforms.u_fx0_decayRate.value).toBe(4);
   });
+
+  it('resolves the dither color to its packed color uniform', () => {
+    const effects = resolveEffects([{ type: 'dither', color: '#123456', inversion: 0.5 }]);
+    const program = composeProgram(effects);
+
+    expect(program.fragment).toContain('uniform vec4 u_sampledTrail[12];');
+    expect(program.fragment).toContain(
+      'float trailFade = exp2(trailDecay * max(trailPoint.z, 0.0));',
+    );
+    expect(program.uniforms.u_fx0_packedColor.value).toBe(0x123456);
+    expect(program.uniforms.u_fx0_inversion.value).toBe(0.5);
+  });
 });

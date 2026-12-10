@@ -34,6 +34,7 @@ export function createFrameLoop({
   let height = 0;
   let trailAnchor = { x: 0, y: 0, initialized: false };
   let previousMouse = { x: 0, y: 0 };
+  let previousSampledPointer = { x: 0, y: 0 };
   let sampledTrailElapsed = SAMPLED_TRAIL_SAMPLE_INTERVAL;
   let sampledTrailDistance = 0;
   let continuousAnimation = false;
@@ -88,14 +89,18 @@ export function createFrameLoop({
     previousMouse.y = mouse[1];
 
     if (sampledTrailEnabled && pointer.target > 0) {
+      const sampledMovement = Math.hypot(
+        pointer.x - previousSampledPointer.x,
+        pointer.y - previousSampledPointer.y,
+      );
       sampledTrailElapsed += deltaTime;
-      sampledTrailDistance += movement;
+      sampledTrailDistance += sampledMovement;
 
       if (sampledTrailElapsed >= SAMPLED_TRAIL_SAMPLE_INTERVAL) {
         if (sampledTrailDistance >= 0.1) {
           sampledTrailPoints.unshift({
-            x: mouse[0],
-            y: mouse[1],
+            x: pointer.x,
+            y: pointer.y,
             age: 0,
           });
           if (sampledTrailPoints.length > SAMPLED_TRAIL_POINT_COUNT) {
@@ -107,6 +112,8 @@ export function createFrameLoop({
         sampledTrailElapsed %= SAMPLED_TRAIL_SAMPLE_INTERVAL;
       }
     }
+    previousSampledPointer.x = pointer.x;
+    previousSampledPointer.y = pointer.y;
 
     if (pointerTrailEnabled && pointer.target > 0 && trailAnchor.initialized) {
       let spawnDistance = Math.hypot(mouse[0] - trailAnchor.x, mouse[1] - trailAnchor.y);
@@ -220,6 +227,7 @@ export function createFrameLoop({
     pointer.y = -(event.clientY - rect.top - container.clientTop - height / 2);
 
     if (!pointer.seen || pointer.target === 0) {
+      sampledTrailPoints.length = 0;
       uniforms.u_mouse.value[0] = pointer.x;
       uniforms.u_mouse.value[1] = pointer.y;
       trailAnchor.x = pointer.x;
@@ -227,6 +235,8 @@ export function createFrameLoop({
       trailAnchor.initialized = true;
       previousMouse.x = pointer.x;
       previousMouse.y = pointer.y;
+      previousSampledPointer.x = pointer.x;
+      previousSampledPointer.y = pointer.y;
       sampledTrailElapsed = SAMPLED_TRAIL_SAMPLE_INTERVAL;
       sampledTrailDistance = 0;
       pointer.seen = true;
