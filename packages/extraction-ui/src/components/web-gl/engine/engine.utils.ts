@@ -1,8 +1,31 @@
-export function isWithin(element: HTMLElement, image: HTMLImageElement) {
-  return element === image || element.contains(image);
+import { effects } from '../effects';
+import type { WebGlEffectConfig } from '../web-gl.types';
+import type { MediaLayout, ResolvedEffect } from './engine.types';
+
+export function resolveEffects(configs: WebGlEffectConfig[]): ResolvedEffect[] {
+  return configs.map((config) => {
+    const definition = effects[config.type];
+    const options: Record<string, number> = { ...definition.defaults };
+
+    Object.entries(config).forEach(([name, value]) => {
+      if (
+        name !== 'type' &&
+        typeof value === 'number' &&
+        Object.prototype.hasOwnProperty.call(options, name)
+      ) {
+        options[name] = value;
+      }
+    });
+
+    return { id: config.type, definition, options };
+  });
 }
 
-function getImageFitLayout(
+export function uniformName(index: number, option: string) {
+  return `u_fx${index}_${option}`;
+}
+
+export function getImageFitLayout(
   fit: string,
   width: number,
   height: number,
@@ -49,7 +72,7 @@ function getImageFitLayout(
   return fillLayout;
 }
 
-export function getImageLayout(image: HTMLImageElement, element: HTMLElement) {
+export function getImageLayout(image: HTMLImageElement, element: HTMLElement): MediaLayout | null {
   const imageRect = image.getBoundingClientRect();
   const elementRect = element.getBoundingClientRect();
 
@@ -62,13 +85,49 @@ export function getImageLayout(image: HTMLImageElement, element: HTMLElement) {
 
   const style = getComputedStyle(image);
   const fitLayout = getImageFitLayout(style.objectFit, width, height, naturalWidth, naturalHeight);
-  const positionX = imageRect.left - elementRect.left + width / 2 - element.clientWidth / 2;
-  const positionY = -(imageRect.top - elementRect.top + height / 2 - element.clientHeight / 2);
 
   return {
     ...fitLayout,
-    positionX,
-    positionY,
+    ...getPositionLayout(imageRect, elementRect, element),
+    ...getStyleLayout(style),
+  };
+}
+
+export function getTextLayout(element: HTMLElement, container: HTMLElement): MediaLayout | null {
+  const elementRect = element.getBoundingClientRect();
+  const containerRect = container.getBoundingClientRect();
+  const width = elementRect.width;
+  const height = elementRect.height;
+
+  if (!width || !height) return null;
+
+  const style = getComputedStyle(element);
+
+  return {
+    width,
+    height,
+    uvScaleX: 1,
+    uvScaleY: 1,
+    ...getPositionLayout(elementRect, containerRect, container),
+    ...getStyleLayout(style),
+  };
+}
+
+function getPositionLayout(elementRect: DOMRect, containerRect: DOMRect, container: HTMLElement) {
+  return {
+    positionX:
+      elementRect.left - containerRect.left + elementRect.width / 2 - container.clientWidth / 2,
+    positionY: -(
+      elementRect.top -
+      containerRect.top +
+      elementRect.height / 2 -
+      container.clientHeight / 2
+    ),
+  };
+}
+
+function getStyleLayout(style: CSSStyleDeclaration) {
+  return {
     opacity: Number.parseFloat(style.opacity) || 0,
     radius: Math.max(0, Number.parseFloat(style.borderRadius) || 0),
   };

@@ -1,10 +1,12 @@
 import type { createWebGlEngine } from './engine/engine';
+import type { MediaType } from './engine/engine.types';
 import type { WebGlEffectConfig } from './web-gl.types';
 
 type Engine = ReturnType<typeof createWebGlEngine>;
 
 type Entry = {
   effect: WebGlEffectConfig[];
+  target: MediaType;
   unregister?: () => void;
   update?: (effect: WebGlEffectConfig[]) => void;
 };
@@ -14,12 +16,12 @@ export function createWebGlRegistry() {
   const entries = new Map<HTMLElement, Entry>();
 
   return {
-    register(element: HTMLElement, effect: WebGlEffectConfig[]) {
-      const entry: Entry = { effect };
+    register(element: HTMLElement, effect: WebGlEffectConfig[], target: MediaType) {
+      const entry: Entry = { effect, target };
       entries.set(element, entry);
 
       if (engine) {
-        const handle = engine.register(element, effect);
+        const handle = engine.register(element, effect, target);
         entry.unregister = handle.unregister;
         entry.update = handle.update;
       }
@@ -40,7 +42,7 @@ export function createWebGlRegistry() {
     attach(next: Engine) {
       engine = next;
       entries.forEach((entry, element) => {
-        const handle = next.register(element, entry.effect);
+        const handle = next.register(element, entry.effect, entry.target);
         entry.unregister = handle.unregister;
         entry.update = handle.update;
       });

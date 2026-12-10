@@ -1,0 +1,107 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import {
+  POINTER_TRAIL_POINT_COUNT,
+  SAMPLED_TRAIL_POINT_COUNT,
+} from './engine.constants';
+import { createFrameLoop } from './engine.frame-loop';
+import type { SharedUniforms } from './engine.types';
+
+type TestIntersectionCallback = (
+  entries: IntersectionObserverEntry[],
+  observer: IntersectionObserver,
+) => void;
+type TestFrameCallback = (timestamp: number) => void;
+
+class TestIntersectionObserver implements IntersectionObserver {
+  readonly root: Element | null = null;
+  readonly rootMargin = '0px';
+  readonly thresholds: ReadonlyArray<number> = [];
+
+  constructor(private readonly callback: TestIntersectionCallback) {}
+
+  observe(target: Element) {
+    const rect = target.getBoundingClientRect();
+    const entry: IntersectionObserverEntry = {
+      boundingClientRect: rect,
+      intersectionRatio: 1,
+      intersectionRect: rect,
+      isIntersecting: true,
+      rootBounds: null,
+      target,
+      time: 0,
+    };
+
+    this.callback([entry], this);
+  }
+
+  unobserve() {}
+
+  disconnect() {}
+
+  takeRecords() {
+    return [];
+  }
+}
+
+describe('createFrameLoop', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('records smoothed pointer positions and ages them into a trail', () => {
+    const frameCallbacks: TestFrameCallback[] = [];
+    let frameId = 0;
+    let now = 0;
+
+    vi.spyOn(performance, 'now').mockImplementation(() => now);
+    vi.stubGlobal('requestAnimationFrame', (callback: TestFrameCallback) => {
+      frameCallbacks.push(callback);
+      frameId += 1;
+      return frameId;
+    });
+    vi.stubGlobal('cancelAnimationFrame', vi.fn());
+    vi.stubGlobal('IntersectionObserver', TestIntersectionObserver);
+
+    const uniforms: SharedUniforms = {
+      u_time: { value: 0 },
+      u_mouse: { value: [0, 0] },
+      u_presence: { value: 0 },
+      u_pointerTrail: { value: Array(POINTER_TRAIL_POINT_COUNT * 4).fill(0) },
+      u_sampledTrail: { value: Array(SAMPLED_TRAIL_POINT_COUNT * 4).fill(0) },
+    };
+    const container = document.createElement('div');
+    const frameLoop = createFrameLoop({
+      container,
+      uniforms,
+      render: vi.fn(),
+    });
+
+    frameLoop.setSize(400, 200);
+    container.dispatchEvent(new MouseEvent('pointermove', { clientX: 200, clientY: 100 }));
+    advanceFrame(16);
+
+    container.dispatchEvent(new MouseEvent('pointermove', { clientX: 300, clientY: 100 }));
+    advanceFrame(32);
+    advanceFrame(48);
+
+    expect(uniforms.u_pointerTrail.value[0]).toBeGreaterThan(uniforms.u_pointerTrail.value[4]);
+    expect(uniforms.u_pointerTrail.value[2]).toBeGreaterThan(0);
+    expect(uniforms.u_pointerTrail.value[6]).toBeGreaterThan(0);
+
+    container.dispatchEvent(new Event('pointerleave'));
+    advanceFrame(64);
+
+    expect(uniforms.u_pointerTrail.value[2]).toBeGreaterThan(0);
+
+    frameLoop.destroy();
+
+    function advanceFrame(timestamp: number) {
+      now = timestamp;
+      const callback = frameCallbacks.shift();
+      expect(callback).toBeDefined();
+      callback?.(timestamp);
+    }
+  });
+});

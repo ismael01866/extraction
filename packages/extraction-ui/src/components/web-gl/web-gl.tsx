@@ -1,28 +1,32 @@
 'use client';
 
-import React, { ElementType, useContext, useEffect, useRef } from 'react';
+import React, { ElementType, useCallback, useContext, useMemo, useRef } from 'react';
 
 import './web-gl.css';
 
+import { mergeRefs } from '../../utils';
 import { Element } from '../element';
+import { Image } from '../image';
 import { WebGlContext } from './web-gl.context';
-import { useWebGl } from './web-gl.hooks';
-import { WebGlEffectProps, WebGlRootProps } from './web-gl.types';
-
-import * as Slot from '@radix-ui/react-slot';
+import { useWebGl, useWebGlMedia } from './web-gl.hooks';
+import type {
+  WebGlCanvasProps,
+  WebGlImageProps,
+  WebGlRootProps,
+  WebGlTextProps,
+} from './web-gl.types';
 
 export const WebGlRoot = <T extends ElementType = 'div'>(props: WebGlRootProps<T>) => {
-  const { as = 'div', children, ...rest } = props;
+  const { as = 'div', children, ref: forwardedRef, ...rest } = props;
 
-  const canvasRef = useRef(null);
   const containerRef = useRef(null);
+  const mergedRef = useMemo(() => mergeRefs(containerRef, forwardedRef), [forwardedRef]);
 
-  const webGl = useWebGl(containerRef, canvasRef);
+  const webGl = useWebGl(containerRef);
 
   return (
     <WebGlContext value={webGl}>
-      <Element as={as as ElementType<any>} ref={containerRef} cssClassName="ex-web-gl" {...rest}>
-        <canvas ref={canvasRef} className="ex-web-gl-canvas" aria-hidden="true" />
+      <Element as={as as ElementType<any>} ref={mergedRef} cssClassName="ex-web-gl" {...rest}>
         {children}
       </Element>
     </WebGlContext>
@@ -31,35 +35,70 @@ export const WebGlRoot = <T extends ElementType = 'div'>(props: WebGlRootProps<T
 
 WebGlRoot.displayName = 'WebGl';
 
-export const WebGlEffect = ({ effect, children }: WebGlEffectProps) => {
+export const WebGlCanvas = <T extends ElementType = 'canvas'>(
+  props: WebGlCanvasProps & { as?: T },
+) => {
   const webGl = useContext(WebGlContext);
 
   if (!webGl) {
-    throw new Error('WebGl.Effect must be rendered inside WebGl');
+    throw new Error('WebGl.Canvas must be rendered inside WebGl');
   }
 
-  const effectKey = JSON.stringify(effect);
+  const { as = 'canvas', ref: forwardedRef, ...rest } = props;
 
-  const ref = useRef<HTMLElement>(null);
-  const latestEffect = useRef(effect);
+  const setCanvasRef = useCallback(
+    (canvas: HTMLCanvasElement | null) => {
+      webGl.canvasRef.current = canvas;
+      webGl.setCanvas(canvas);
 
-  latestEffect.current = effect;
+      if (typeof forwardedRef === 'function') {
+        forwardedRef(canvas);
+      } else if (forwardedRef) {
+        forwardedRef.current = canvas;
+      }
+    },
+    [forwardedRef, webGl.canvasRef, webGl.setCanvas],
+  );
 
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    webGl.register(element, latestEffect.current);
-    return () => webGl.unregister(element);
-  }, [webGl]);
-
-  useEffect(() => {
-    if (ref.current) {
-      webGl.update(ref.current, latestEffect.current);
-    }
-  }, [webGl, effectKey]);
-
-  return <Slot.Root ref={ref}>{children}</Slot.Root>;
+  return (
+    <Element
+      as={as as ElementType<any>}
+      ref={setCanvasRef}
+      cssClassName="ex-web-gl-canvas"
+      aria-hidden
+      {...rest}
+    />
+  );
 };
 
-WebGlEffect.displayName = 'WebGl.Effect';
+WebGlCanvas.displayName = 'WebGl.Canvas';
+
+export const WebGlImage = (props: WebGlImageProps) => {
+  const { effect, ref: forwardedRef, ...imageProps } = props;
+
+  const containerRef = useRef<HTMLImageElement>(null);
+  const mergedRef = useMemo(() => mergeRefs(containerRef, forwardedRef), [forwardedRef]);
+
+  useWebGlMedia(containerRef, effect, 'image', 'WebGl.Image');
+
+  return <Image ref={mergedRef} {...imageProps} />;
+};
+
+WebGlImage.displayName = 'WebGl.Image';
+
+export const WebGlText = <T extends ElementType = 'div'>(props: WebGlTextProps<T>) => {
+  const { as = 'div', children, effect, ref: forwardedRef, ...elementProps } = props;
+
+  const containerRef = useRef<HTMLElement>(null);
+  const mergedRef = useMemo(() => mergeRefs(containerRef, forwardedRef), [forwardedRef]);
+
+  useWebGlMedia(containerRef, effect, 'text', 'WebGl.Text');
+
+  return (
+    <Element as={as as ElementType<any>} ref={mergedRef} {...elementProps}>
+      {children}
+    </Element>
+  );
+};
+
+WebGlText.displayName = 'WebGl.Text';

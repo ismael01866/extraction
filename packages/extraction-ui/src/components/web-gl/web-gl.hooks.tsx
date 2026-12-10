@@ -1,17 +1,18 @@
 'use client';
 
-import { type RefObject, useEffect, useState } from 'react';
+import { type RefObject, useContext, useEffect, useRef, useState } from 'react';
 
+import { MediaType } from './engine/engine.types';
+import { WebGlContext } from './web-gl.context';
 import { createWebGlRegistry } from './web-gl.registry';
+import { WebGlEffectConfig } from './web-gl.types';
 
-export function useWebGl(
-  containerRef: RefObject<HTMLElement | null>,
-  canvasRef: RefObject<HTMLCanvasElement | null>,
-) {
+export function useWebGl(containerRef: RefObject<HTMLElement | null>) {
   const [registry] = useState(createWebGlRegistry);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
     const container = containerRef.current;
 
     if (!container || !canvas) return;
@@ -53,7 +54,41 @@ export function useWebGl(
       registry.detach();
       engine?.destroy();
     };
-  }, [containerRef, canvasRef, registry]);
+  }, [containerRef, canvas, registry]);
 
-  return registry;
+  return { ...registry, canvasRef, setCanvas };
+}
+
+export function useWebGlMedia(
+  ref: { current: HTMLElement | null },
+  effect: WebGlEffectConfig[],
+  target: MediaType,
+  name: string,
+) {
+  const webGl = useContext(WebGlContext);
+
+  if (!webGl) {
+    throw new Error(`${name} must be rendered inside WebGl`);
+  }
+
+  const effectKey = JSON.stringify(effect);
+  const latestEffect = useRef(effect);
+
+  latestEffect.current = effect;
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    webGl.register(element, latestEffect.current, target);
+    return () => webGl.unregister(element);
+  }, [webGl, target]);
+
+  useEffect(() => {
+    const element = ref.current;
+
+    if (element) {
+      webGl.update(element, latestEffect.current);
+    }
+  }, [webGl, effectKey, target]);
 }

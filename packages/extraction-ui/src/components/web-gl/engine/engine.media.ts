@@ -1,38 +1,40 @@
 import { Mesh, Plane, Program, Texture } from 'ogl';
 import type { Renderer, Transform } from 'ogl';
 
-import { composeProgram, uniformName } from './compose';
-import type { ResolvedEffect } from './compose';
-import type { SharedUniforms } from './engine.frame-loop';
-import { getImageLayout } from './engine.utils';
+import { composeProgram } from './compose';
+import type { MediaLayer, MediaLayout, ResolvedEffect, SharedUniforms } from './engine.types';
+import { getImageLayout, uniformName } from './engine.utils';
 
 const STATE_ATTRIBUTE = 'data-web-gl-state';
 
-export type MediaLayer = {
-  source: string;
-  updateLayout(): void;
-  updateEffects(effects: ResolvedEffect[]): void;
-  dispose(): void;
-};
+function createEffectUniforms(uniforms: Record<string, { value: number }>) {
+  return Object.fromEntries(
+    Object.entries(uniforms).map(([name, uniform]) => [name, { value: uniform.value }]),
+  );
+}
 
-export function createMediaLayer({
-  container,
+export function createTextureMediaLayer({
   effects,
-  image,
+  element,
+  getLayout,
+  refreshTexture,
   renderer,
   scene,
   shared,
+  textureSource,
   source,
 }: {
-  container: HTMLElement;
   effects: ResolvedEffect[];
-  image: HTMLImageElement;
+  element: HTMLElement;
+  getLayout: () => MediaLayout | null;
+  refreshTexture?: () => void;
   renderer: Renderer;
   scene: Transform;
   shared: SharedUniforms;
+  textureSource: HTMLImageElement | HTMLCanvasElement;
   source: string;
 }): MediaLayer | null {
-  const layout = getImageLayout(image, container);
+  const layout = getLayout();
   if (!layout) return null;
 
   const gl = renderer.gl;
@@ -51,12 +53,12 @@ export function createMediaLayer({
     geometry?.remove();
     program?.remove();
     if (texture) gl.deleteTexture(texture.texture);
-    image.removeAttribute(STATE_ATTRIBUTE);
+    element.removeAttribute(STATE_ATTRIBUTE);
   };
 
   try {
     const mediaTexture = new Texture(gl, {
-      image,
+      image: textureSource,
       generateMipmaps: false,
       minFilter: gl.LINEAR,
       magFilter: gl.LINEAR,
@@ -64,9 +66,6 @@ export function createMediaLayer({
     texture = mediaTexture;
 
     const { vertex, fragment, uniforms: effectUniforms } = composeProgram(effects);
-    const effectValues = Object.fromEntries(
-      Object.entries(effectUniforms).map(([name, uniform]) => [name, { value: uniform.value }]),
-    );
     const mediaProgram = new Program(gl, {
       vertex,
       fragment,
@@ -78,7 +77,7 @@ export function createMediaLayer({
         u_uvScale: { value: [layout.uvScaleX, layout.uvScaleY] },
         u_opacity: { value: layout.opacity },
         u_radius: { value: layout.radius },
-        ...effectValues,
+        ...createEffectUniforms(effectUniforms),
       },
       transparent: true,
       depthTest: false,
@@ -95,33 +94,69 @@ export function createMediaLayer({
     mediaMesh.position.set(layout.positionX, layout.positionY, 0);
     mediaMesh.setParent(scene);
 
+    const updateLayout = () => {
+      refreshTexture?.();
+      if (refreshTexture) mediaTexture.needsUpdate = true;
+
+      const nextLayout = getLayout();
+      if (!nextLayout) return;
+
+      mediaMesh.scale.set(nextLayout.width, nextLayout.height, 1);
+      mediaMesh.position.set(nextLayout.positionX, nextLayout.positionY, 0);
+      const currentUniforms = mediaProgram.uniforms;
+      currentUniforms.u_origin.value = [nextLayout.positionX, nextLayout.positionY];
+      currentUniforms.u_size.value = [nextLayout.width, nextLayout.height];
+      currentUniforms.u_uvScale.value = [nextLayout.uvScaleX, nextLayout.uvScaleY];
+      currentUniforms.u_opacity.value = nextLayout.opacity;
+      currentUniforms.u_radius.value = nextLayout.radius;
+    };
+
+    const updateEffects = (nextEffects: ResolvedEffect[]) => {
+      nextEffects.forEach((effect, index) => {
+        Object.entries(effect.options).forEach(([name, value]) => {
+          const uniform = mediaProgram.uniforms[uniformName(index, name)];
+          if (uniform) uniform.value = value;
+        });
+      });
+    };
+
     return {
       source,
-      updateLayout() {
-        const nextLayout = getImageLayout(image, container);
-        if (!nextLayout) return;
-
-        mediaMesh.scale.set(nextLayout.width, nextLayout.height, 1);
-        mediaMesh.position.set(nextLayout.positionX, nextLayout.positionY, 0);
-        const currentUniforms = mediaProgram.uniforms;
-        currentUniforms.u_origin.value = [nextLayout.positionX, nextLayout.positionY];
-        currentUniforms.u_size.value = [nextLayout.width, nextLayout.height];
-        currentUniforms.u_uvScale.value = [nextLayout.uvScaleX, nextLayout.uvScaleY];
-        currentUniforms.u_opacity.value = nextLayout.opacity;
-        currentUniforms.u_radius.value = nextLayout.radius;
-      },
-      updateEffects(nextEffects) {
-        nextEffects.forEach((effect, index) => {
-          Object.entries(effect.options).forEach(([name, value]) => {
-            const uniform = mediaProgram.uniforms[uniformName(index, name)];
-            if (uniform) uniform.value = value;
-          });
-        });
-      },
+      updateLayout,
+      updateEffects,
       dispose,
     };
   } catch (error) {
     dispose();
     throw error;
   }
+}
+
+export function createImageMediaLayer({
+  container,
+  effects,
+  image,
+  renderer,
+  scene,
+  shared,
+  source,
+}: {
+  container: HTMLElement;
+  effects: ResolvedEffect[];
+  image: HTMLImageElement;
+  renderer: Renderer;
+  scene: Transform;
+  shared: SharedUniforms;
+  source: string;
+}): MediaLayer | null {
+  return createTextureMediaLayer({
+    effects,
+    element: image,
+    getLayout: () => getImageLayout(image, container),
+    renderer,
+    scene,
+    shared,
+    source,
+    textureSource: image,
+  });
 }

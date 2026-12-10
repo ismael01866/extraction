@@ -1,11 +1,12 @@
 import { defineWebGlEffect } from './define-effect';
 
 export const liquid = defineWebGlEffect({
+  animated: true,
   defaults: {
-    radius: 100,
-    strength: 18,
-    frequency: 0.045,
-    speed: 2.4,
+    radius: 200,
+    strength: 12,
+    frequency: 0.05,
+    speed: 1,
   },
   glsl: /* glsl */ `
     vec2 delta = (uv - pointer) * size;

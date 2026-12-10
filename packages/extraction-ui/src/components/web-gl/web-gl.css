@@ -7,7 +7,7 @@
   }
 
   .ex-web-gl-canvas {
-    @apply z-1 pointer-events-none absolute inset-0 h-full w-full;
+    @apply z-1 pointer-events-none absolute inset-0 size-full;
   }
 
   .ex-web-gl [data-web-gl-state='ready'] {

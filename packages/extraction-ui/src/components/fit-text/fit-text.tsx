@@ -1,9 +1,10 @@
 'use client';
 
-import React, { ElementType, useContext, useEffect, useRef, useState } from 'react';
+import React, { ElementType, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
 import './fit-text.css';
 
+import { mergeRefs } from '../../utils';
 import { Element } from '../element';
 import { FitTextContext } from './fit-text.context';
 import { FitTextContentProps, FitTextProps, FitTextTargetProps } from './fit-text.types';
@@ -79,13 +80,20 @@ export const FitTextContent = <T extends ElementType = 'foreignObject'>(
 FitTextContent.displayName = 'FitText.Content';
 
 export const FitTextTarget = <T extends ElementType = 'div'>(props: FitTextTargetProps<T>) => {
-  const { as = 'div', children, ...rest } = props;
+  const { as = 'div', children, ref: forwardedRef, ...rest } = props;
 
   const textRef = useContext(FitTextContext);
   if (!textRef) throw new Error('FitText.Target must be used within FitText');
 
+  const mergedRef = useMemo(() => mergeRefs(textRef, forwardedRef), [forwardedRef, textRef]);
+
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-fit-text-target" ref={textRef} {...rest}>
+    <Element
+      as={as as ElementType<any>}
+      cssClassName="ex-fit-text-target"
+      ref={mergedRef}
+      {...rest}
+    >
       {children}
     </Element>
   );

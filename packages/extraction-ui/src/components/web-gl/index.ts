@@ -1,5 +1,7 @@
-import { WebGlEffect, WebGlRoot } from './web-gl';
+import { WebGlCanvas, WebGlImage, WebGlRoot, WebGlText } from './web-gl';
 
 export const WebGl = Object.assign(WebGlRoot, {
-  Effect: WebGlEffect,
+  Canvas: WebGlCanvas,
+  Image: WebGlImage,
+  Text: WebGlText,
 });

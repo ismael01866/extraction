@@ -1,18 +1,20 @@
 'use client';
 
-import React, { ElementType, useLayoutEffect, useRef, useState } from 'react';
+import React, { ElementType, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import './decorative-pattern.css';
 
+import { mergeRefs } from '../../utils';
 import { Element } from '../element';
 import { DecorativePatternProps } from './decorative-pattern.types';
 
 export const DecorativePattern = <T extends ElementType = 'div'>(
   props: DecorativePatternProps<T>,
 ) => {
-  const { as = 'div', children, ...rest } = props;
+  const { as = 'div', children, ref: forwardedRef, ...rest } = props;
 
   const ref = useRef<HTMLDivElement>(null);
+  const mergedRef = useMemo(() => mergeRefs(ref, forwardedRef), [forwardedRef]);
   const [count, setCount] = useState(1);
 
   useLayoutEffect(() => {
@@ -47,7 +49,7 @@ export const DecorativePattern = <T extends ElementType = 'div'>(
     <Element
       as={as as ElementType<any>}
       cssClassName="ex-decorative-pattern"
-      ref={ref}
+      ref={mergedRef}
       aria-hidden
       {...rest}
     >

@@ -1,176 +1,289 @@
 import type { Renderer, Transform } from 'ogl';
 
 import type { WebGlEffectConfig } from '../web-gl.types';
-import { resolveEffects } from './compose';
-import type { ResolvedEffect } from './compose';
-import type { SharedUniforms } from './engine.frame-loop';
-import { createMediaLayer } from './engine.media';
-import type { MediaLayer } from './engine.media';
-import { isWithin } from './engine.utils';
+import { createImageMediaLayer } from './engine.media';
+import { createTextMediaLayer } from './engine.text';
+import type {
+  EffectLayer,
+  MediaLayer,
+  MediaType,
+  ResolvedEffect,
+  SharedUniforms,
+} from './engine.types';
+import { resolveEffects } from './engine.utils';
 
-type EffectLayer = {
-  element: HTMLElement;
-  effects: ResolvedEffect[];
-  images: Map<HTMLImageElement, MediaLayer>;
-  pending: Set<HTMLImageElement>;
-  mutationObserver: MutationObserver;
-  resizeObserver: ResizeObserver;
-  disposed: boolean;
-};
+const STATE_ATTRIBUTE = 'data-web-gl-state';
+const TARGET_ATTRIBUTE = 'data-web-gl-target';
 
 export function createLayerManager({
   container,
+  dpr,
   invalidate,
   renderNow,
   renderer,
   scene,
+  setContinuousAnimation,
+  setSampledTrailEnabled,
+  setPointerTrailEnabled,
   shared,
 }: {
   container: HTMLElement;
+  dpr: number;
   invalidate: () => void;
   renderNow: () => void;
   renderer: Renderer;
   scene: Transform;
+  setContinuousAnimation: (enabled: boolean) => void;
+  setSampledTrailEnabled: (enabled: boolean) => void;
+  setPointerTrailEnabled: (enabled: boolean) => void;
   shared: SharedUniforms;
 }) {
   const layers = new Set<EffectLayer>();
   let destroyed = false;
 
+  const syncEffectRequirements = () => {
+    let hasContinuousAnimation = false;
+    let needsPointerTrail = false;
+    let needsSampledTrail = false;
+
+    layers.forEach((layer) => {
+      layer.effects.forEach((effect) => {
+        hasContinuousAnimation ||= Boolean(effect.definition.animated);
+        needsPointerTrail ||= Boolean(effect.definition.usesPointerTrail);
+        needsSampledTrail ||= Boolean(effect.definition.usesSampledTrail);
+      });
+    });
+
+    setContinuousAnimation(hasContinuousAnimation);
+    setSampledTrailEnabled(needsSampledTrail);
+    setPointerTrailEnabled(needsPointerTrail);
+  };
+
   const removeLayer = (layer: EffectLayer) => {
     if (layer.disposed) return;
+
     layer.disposed = true;
-    layer.mutationObserver.disconnect();
+
     layer.resizeObserver.disconnect();
-    layer.images.forEach((media) => media.dispose());
-    layer.images.clear();
-    layer.pending.clear();
+    layer.mutationObserver.disconnect();
+    layer.media?.dispose();
+    layer.media = null;
+
+    if (layer.target === 'text') {
+      layer.element.removeAttribute(TARGET_ATTRIBUTE);
+    }
+
     layers.delete(layer);
+    syncEffectRequirements();
     invalidate();
   };
 
-  const addMedia = async (layer: EffectLayer, image: HTMLImageElement) => {
-    if (layer.images.has(image) || layer.pending.has(image)) return;
-    layer.pending.add(image);
-    const source = image.currentSrc || image.src;
-    let media: MediaLayer | null = null;
+  const getMediaSource = (target: MediaType, element: HTMLElement) => {
+    if (target === 'text') {
+      return element.textContent?.trim() ?? '';
+    }
 
-    try {
-      await image.decode().catch(() => undefined);
-      if (
-        destroyed ||
-        layer.disposed ||
-        !layers.has(layer) ||
-        !isWithin(layer.element, image) ||
-        !image.naturalWidth ||
-        source !== (image.currentSrc || image.src)
-      ) {
-        return;
-      }
+    if (!(element instanceof HTMLImageElement)) {
+      return '';
+    }
 
-      media = createMediaLayer({
+    return element.currentSrc || element.src;
+  };
+
+  const waitForMediaSource = async (target: MediaType, element: HTMLElement) => {
+    if (target === 'text') {
+      await document.fonts?.ready;
+      return;
+    }
+
+    if (!(element instanceof HTMLImageElement)) {
+      return;
+    }
+
+    await element.decode().catch(() => undefined);
+  };
+
+  const isMediaRequestCurrent = (layer: EffectLayer, source: string) => {
+    const { element, target } = layer;
+
+    if (!element.isConnected) {
+      return false;
+    }
+
+    if (destroyed || layer.disposed) {
+      return false;
+    }
+
+    if (
+      target === 'image' &&
+      (!(element instanceof HTMLImageElement) || element.naturalWidth === 0)
+    ) {
+      return false;
+    }
+
+    return source === getMediaSource(target, element);
+  };
+
+  const createMediaLayer = (layer: EffectLayer, source: string): MediaLayer | null => {
+    const { element, target, effects } = layer;
+
+    if (target === 'text') {
+      return createTextMediaLayer({
         container,
-        effects: layer.effects,
-        image,
+        dpr,
+        effects,
+        element,
         renderer,
         scene,
         shared,
         source,
       });
+    }
+
+    if (!(element instanceof HTMLImageElement)) {
+      return null;
+    }
+
+    return createImageMediaLayer({
+      container,
+      effects,
+      image: element,
+      renderer,
+      scene,
+      shared,
+      source,
+    });
+  };
+
+  const addMedia = async (layer: EffectLayer) => {
+    if (layer.media || layer.pending) return;
+
+    const { element, target } = layer;
+
+    const source = getMediaSource(target, element);
+    if (!source) return;
+
+    layer.pending = true;
+    let media: MediaLayer | null = null;
+
+    try {
+      await waitForMediaSource(target, element);
+      if (!isMediaRequestCurrent(layer, source)) return;
+
+      media = createMediaLayer(layer, source);
       if (!media) return;
 
       renderNow();
-      layer.images.set(image, media);
-      image.setAttribute('data-web-gl-state', 'ready');
+      layer.media = media;
+      element.setAttribute(STATE_ATTRIBUTE, 'ready');
     } catch (error) {
       media?.dispose();
       // eslint-disable-next-line no-console
-      console.warn('[WebGl] Could not render this image; leaving it in the DOM.', error);
+      console.warn(`[WebGl] Could not render this ${target} source; leaving it in the DOM.`, error);
     } finally {
-      layer.pending.delete(image);
-      if (
-        !destroyed &&
-        !layer.disposed &&
-        isWithin(layer.element, image) &&
-        image.naturalWidth > 0 &&
-        source !== (image.currentSrc || image.src)
-      ) {
-        void addMedia(layer, image);
+      layer.pending = false;
+      if (!destroyed && !layer.disposed && source !== getMediaSource(target, element)) {
+        refreshMedia(layer);
       }
     }
   };
 
-  const refreshImages = (layer: EffectLayer) => {
+  const refreshMedia = (layer: EffectLayer) => {
     if (layer.disposed) return;
-    const images = new Set<HTMLImageElement>();
-    if (layer.element instanceof HTMLImageElement) images.add(layer.element);
-    layer.element.querySelectorAll('img').forEach((image) => images.add(image));
 
-    layer.images.forEach((media, image) => {
-      if (!images.has(image) || media.source !== (image.currentSrc || image.src)) {
-        media.dispose();
-        layer.images.delete(image);
-      } else {
-        media.updateLayout();
-      }
-    });
+    const source = getMediaSource(layer.target, layer.element);
 
-    images.forEach((image) => void addMedia(layer, image));
+    if (layer.media && layer.media.source !== source) {
+      layer.media.dispose();
+      layer.media = null;
+    }
+
+    layer.media?.updateLayout();
+
+    if (!layer.media && source) {
+      void addMedia(layer);
+    }
+
     invalidate();
   };
 
-  const createLayer = (element: HTMLElement, effects: ResolvedEffect[]) => {
+  const onFontsLoaded = () => {
+    layers.forEach((layer) => {
+      if (layer.target === 'text') refreshMedia(layer);
+    });
+  };
+
+  const createLayer = (element: HTMLElement, effects: ResolvedEffect[], target: MediaType) => {
     const layer: EffectLayer = {
       element,
+      target,
       effects,
-      images: new Map(),
-      pending: new Set(),
-      mutationObserver: new MutationObserver(() => refreshImages(layer)),
-      resizeObserver: new ResizeObserver(() => refreshImages(layer)),
+      media: null,
+      pending: false,
+      mutationObserver: new MutationObserver(() => refreshMedia(layer)),
+      resizeObserver: new ResizeObserver(() => refreshMedia(layer)),
       disposed: false,
     };
+
+    if (target === 'text') {
+      element.setAttribute(TARGET_ATTRIBUTE, 'text');
+    }
+
     layer.mutationObserver.observe(element, {
       subtree: true,
       childList: true,
+      characterData: true,
       attributes: true,
       attributeFilter: ['class', 'style', 'src', 'srcset', 'sizes'],
     });
+
     layer.resizeObserver.observe(element);
     layers.add(layer);
-    refreshImages(layer);
+    syncEffectRequirements();
+
+    refreshMedia(layer);
+
     return layer;
   };
 
   const updateLayer = (layer: EffectLayer, configs: WebGlEffectConfig[]) => {
     const nextEffects = resolveEffects(configs);
-    const changed =
+    const effectsChanged =
       nextEffects.length !== layer.effects.length ||
       nextEffects.some((effect, index) => effect.id !== layer.effects[index]?.id);
+
     layer.effects = nextEffects;
-    if (changed) {
-      layer.images.forEach((media) => media.dispose());
-      layer.images.clear();
-      refreshImages(layer);
+    syncEffectRequirements();
+
+    if (effectsChanged) {
+      layer.media?.dispose();
+      layer.media = null;
+      refreshMedia(layer);
+
       return;
     }
 
-    layer.images.forEach((media) => media.updateEffects(nextEffects));
+    layer.media?.updateEffects(nextEffects);
     invalidate();
   };
 
+  document.fonts?.addEventListener('loadingdone', onFontsLoaded);
+
   return {
-    register(element: HTMLElement, configs: WebGlEffectConfig[]) {
-      const layer = createLayer(element, resolveEffects(configs));
+    register(element: HTMLElement, configs: WebGlEffectConfig[], target: MediaType) {
+      const layer = createLayer(element, resolveEffects(configs), target);
       return {
         update: (next: WebGlEffectConfig[]) => updateLayer(layer, next),
         unregister: () => removeLayer(layer),
       };
     },
     resize() {
-      layers.forEach((layer) => layer.images.forEach((media) => media.updateLayout()));
+      layers.forEach((layer) => layer.media?.updateLayout());
     },
     destroy() {
       if (destroyed) return;
       destroyed = true;
+      document.fonts?.removeEventListener('loadingdone', onFontsLoaded);
       [...layers].forEach(removeLayer);
     },
   };
