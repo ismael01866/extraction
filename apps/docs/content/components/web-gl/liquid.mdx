@@ -1,0 +1,31 @@
+import { WebGl } from 'extraction-ui';
+
+import { cfg } from './liquid';
+
+export const Component = (
+  <WebGl>
+    <WebGl.Canvas />
+    <WebGl.Image
+      src='/images/assets/sample-2.webp'
+      alt='sample-2'
+      effect={[{ type: 'liquid' }]}
+      className='aspect-video'
+    />
+  </WebGl>
+);
+
+export const Wrapper = ({ children }) => children;
+
+# Liquid
+
+<br />
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## API
+
+<Api config={cfg} />

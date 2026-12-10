@@ -38,4 +38,7 @@ export default {
   fx: {
     title: 'Fx',
   },
+  'web-gl': {
+    title: 'WebGl',
+  },
 };

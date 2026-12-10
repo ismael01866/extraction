@@ -99,10 +99,15 @@
     "category": "data-display",
     "description": "An effect component that displays numerical values with animated transitions during value changes."
   },
+  "decorations": {
+    "category": "decorative",
+    "description": "A decorative component that positions visual markers around a container."
+  },
   "decorative-pattern": {
     "category": "decorative",
     "description": "A decorative component that renders visual patterns or textures."
   },
+
   "description": {
     "category": "typography",
     "description": "A typography component designed for secondary or descriptive prose with standard spacing and hierarchy."
@@ -386,5 +391,9 @@
   "vstack": {
     "category": "layout",
     "description": "A layout primitive that strictly chains its layout elements into automated vertical tracks with distinct gap metrics."
+  },
+  "web-gl": {
+    "category": "fx",
+    "description": "A component that applies interactive WebGL-powered visual effects to its children."
   }
 }

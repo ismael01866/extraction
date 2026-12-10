@@ -1,0 +1,42 @@
+import { WebGl } from 'extraction-ui';
+
+import { cfg } from './dither';
+
+export const Component = (
+  <WebGl>
+    <WebGl.Canvas />
+    <WebGl.Image
+      src='/images/assets/sample-2.webp'
+      alt='sample-2'
+      effect={[
+        {
+          type: 'dither',
+          pixelSize: 10,
+          intensity: 1,
+          packedColor: '#fff',
+          inversion: 0.5,
+          force: 1.5,
+          radius: 0.08,
+          decay: 0.9,
+        },
+      ]}
+      className='aspect-video'
+    />
+  </WebGl>
+);
+
+export const Wrapper = ({ children }) => children;
+
+# Dither
+
+<br />
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## API
+
+<Api config={cfg} />

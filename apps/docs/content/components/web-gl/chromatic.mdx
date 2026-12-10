@@ -1,0 +1,31 @@
+import { WebGl } from 'extraction-ui';
+
+import { cfg } from './chromatic';
+
+export const Component = (
+  <WebGl>
+    <WebGl.Canvas />
+    <WebGl.Image
+      src='/images/assets/sample-2.webp'
+      alt='sample-2'
+      effect={[{ type: 'chromatic' }]}
+      className='aspect-video'
+    />
+  </WebGl>
+);
+
+export const Wrapper = ({ children }) => children;
+
+# Chromatic
+
+<br />
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## API
+
+<Api config={cfg} />

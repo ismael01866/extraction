@@ -1,0 +1,42 @@
+import { WebGl } from 'extraction-ui';
+
+import data from '../data.json';
+import { webGlCanvasCfg, webGlCfg, webGlImageCfg, webGlTextCfg } from './web-gl';
+
+export const Component = (
+  <WebGl>
+    <WebGl.Canvas />
+    <WebGl.Image src='/images/assets/sample-2.webp' effect={[{ type: 'liquid' }]} />
+  </WebGl>
+);
+
+export const Wrapper = ({ children }) => children;
+
+# WebGl
+
+{data['web-gl'].description} 
+
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## API
+
+### WebGl
+
+<Api config={webGlCfg} />
+
+### WebGl.Canvas
+
+<Api config={webGlCanvasCfg} />
+
+### WebGl.Image
+
+<Api config={webGlImageCfg} />
+
+### WebGl.Text
+
+<Api config={webGlTextCfg} />

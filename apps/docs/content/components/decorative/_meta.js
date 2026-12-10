@@ -1,4 +1,7 @@
 export default {
+  decorations: {
+    title: 'Decorations',
+  },
   'decorative-pattern': {
     title: 'Decorative Pattern',
   },
