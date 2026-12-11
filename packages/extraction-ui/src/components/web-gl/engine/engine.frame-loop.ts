@@ -8,7 +8,7 @@ import {
   SAMPLED_TRAIL_POINT_COUNT,
   SAMPLED_TRAIL_SAMPLE_INTERVAL,
 } from './engine.constants';
-import type { SharedUniforms } from './engine.types';
+import type { FramePointer, SharedUniforms } from './engine.types';
 
 const MAX_FRAME_DELTA = 0.05;
 const MOUSE_DECAY = 0.001;
@@ -19,16 +19,19 @@ export function createFrameLoop({
   container,
   uniforms,
   render,
+  updateFrame,
 }: {
   container: HTMLElement;
   uniforms: SharedUniforms;
   render: () => void;
+  updateFrame?: (deltaTime: number, pointer: FramePointer) => boolean;
 }) {
   const pointer = { x: 0, y: 0, target: 0, presence: 0, seen: false };
   const trailPoints: { x: number; y: number; age: number; velocity: number }[] = [];
   const sampledTrailPoints: { x: number; y: number; age: number }[] = [];
   const trailData = uniforms.u_pointerTrail.value;
   const sampledTrailData = uniforms.u_sampledTrail.value;
+  const framePointer: FramePointer = { x: 0, y: 0, active: false };
 
   let width = 0;
   let height = 0;
@@ -45,6 +48,7 @@ export function createFrameLoop({
   let dirty = true;
   let visible = false;
   let destroyed = false;
+  let mediaAnimationActive = false;
 
   for (let index = 2; index < trailData.length; index += 4) {
     trailData[index] = POINTER_TRAIL_LIFETIME + 1;
@@ -197,7 +201,8 @@ export function createFrameLoop({
     isPresenceChanging() ||
     (continuousAnimation && pointer.presence > PRESENCE_THRESHOLD) ||
     (pointerTrailEnabled && trailPoints.length > 0) ||
-    (sampledTrailEnabled && sampledTrailPoints.length > 0);
+    (sampledTrailEnabled && sampledTrailPoints.length > 0) ||
+    mediaAnimationActive;
 
   const tick = (now: number) => {
     frame = 0;
@@ -206,6 +211,10 @@ export function createFrameLoop({
     const deltaTime = Math.min((now - lastFrameTime) / 1000, MAX_FRAME_DELTA);
     lastFrameTime = now;
     updateUniforms(deltaTime);
+    framePointer.x = pointer.x;
+    framePointer.y = pointer.y;
+    framePointer.active = pointer.target > 0;
+    mediaAnimationActive = updateFrame?.(deltaTime, framePointer) ?? false;
 
     if (dirty || hasActiveAnimation()) renderNow();
     if (hasActiveAnimation()) requestFrame();

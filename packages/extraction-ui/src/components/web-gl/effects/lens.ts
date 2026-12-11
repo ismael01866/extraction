@@ -1,9 +1,9 @@
 import { defineWebGlEffect } from './define-effect';
 
 const DEFAULTS = {
-  radius: 200,
   magnification: 1.5,
-  softness: 2,
+  radius: 200,
+  softness: 1,
 } as const;
 
 const SHADER_COORDINATES = /* glsl */ `
@@ -16,7 +16,7 @@ const SHADER_COORDINATES = /* glsl */ `
 
 const SHADER_FALLOFF = /* glsl */ `
   float radius = max(u_radius, 1.0);
-  float softness = max(u_softness, 0.05);
+  float softness = max(u_softness * 2.0, 0.05);
 
   float normalizedDistance = distanceToPointer / radius;
   float falloff = exp(

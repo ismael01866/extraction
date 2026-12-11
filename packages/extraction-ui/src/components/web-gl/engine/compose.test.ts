@@ -40,19 +40,28 @@ describe('composeProgram', () => {
     expect(program.uniforms.u_fx0_magnification.value).toBe(2);
   });
 
+  it('composes pixel displacement from its motion grid', () => {
+    const effects = resolveEffects([{ type: 'pixel' }]);
+    const program = composeProgram(effects);
+
+    expect(program.fragment).toContain('uniform sampler2D u_pixelGrid;');
+    expect(program.fragment).toContain('texture2D(u_pixelGrid, gridUv).rg');
+    expect(program.fragment).not.toContain('u_sampledTrail[i]');
+  });
+
   it('composes ripple splats from the pointer history', () => {
-    const effects = resolveEffects([{ type: 'ripple', decayRate: 4 }]);
+    const effects = resolveEffects([{ type: 'ripple', decay: 4 }]);
     const program = composeProgram(effects);
 
     expect(program.fragment).toContain('uniform vec4 u_pointerTrail[8];');
     expect(program.fragment).toContain('vec4 trailPoint = u_pointerTrail[pointIndex];');
     expect(program.fragment).toContain('float age = trailPoint.z;');
     expect(program.fragment).toContain(
-      'float ageFade = pow(max(1.0 - age / 0.55, 0.0), u_fx0_decayRate);',
+      'float decayExponent = log2(clamp(u_fx0_decay, 0.0001, 1.0)) * 60.0;',
     );
-    expect(program.fragment).toContain('float displacement = u_fx0_intensity * brush;');
+    expect(program.fragment).toContain('float displacement = u_fx0_intensity * 12.0 * brush;');
     expect(program.fragment.match(/texture2D\(t_map/g)).toHaveLength(1);
-    expect(program.uniforms.u_fx0_decayRate.value).toBe(4);
+    expect(program.uniforms.u_fx0_decay.value).toBe(4);
   });
 
   it('resolves the dither color to its packed color uniform', () => {

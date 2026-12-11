@@ -13,8 +13,14 @@ type EffectOptions<K extends keyof EffectRegistry> = K extends 'dither'
     > & { color?: string }
   : Partial<Record<keyof EffectRegistry[K]['defaults'], number>>;
 
+type LegacyEffectOptions<K extends keyof EffectRegistry> = K extends 'pixel'
+  ? { trail?: number }
+  : K extends 'ripple'
+    ? { decayRate?: number; expandRate?: number }
+    : {};
+
 export type WebGlEffectConfig = {
-  [K in keyof EffectRegistry]: { type: K } & EffectOptions<K>;
+  [K in keyof EffectRegistry]: { type: K } & EffectOptions<K> & LegacyEffectOptions<K>;
 }[keyof EffectRegistry];
 
 export type WebGlRootProps<T extends ElementType = 'div'> = ElementProps<T>;

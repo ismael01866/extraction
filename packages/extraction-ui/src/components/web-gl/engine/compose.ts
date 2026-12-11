@@ -48,6 +48,7 @@ function createFragmentShader(
   return /* glsl */ `
     precision highp float;
     uniform sampler2D t_map;
+    uniform sampler2D u_pixelGrid;
     uniform vec2 u_mouse;
     uniform vec2 u_origin;
     uniform vec2 u_size;

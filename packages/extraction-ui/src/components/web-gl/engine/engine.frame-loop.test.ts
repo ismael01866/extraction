@@ -112,4 +112,50 @@ describe('createFrameLoop', () => {
       callback?.(timestamp);
     }
   });
+
+  it('continues rendering while a media field decays', () => {
+    const frameCallbacks: TestFrameCallback[] = [];
+    let frameId = 0;
+    let now = 0;
+
+    vi.spyOn(performance, 'now').mockImplementation(() => now);
+    vi.stubGlobal('requestAnimationFrame', (callback: TestFrameCallback) => {
+      frameCallbacks.push(callback);
+      frameId += 1;
+      return frameId;
+    });
+    vi.stubGlobal('cancelAnimationFrame', vi.fn());
+    vi.stubGlobal('IntersectionObserver', TestIntersectionObserver);
+
+    const uniforms: SharedUniforms = {
+      u_time: { value: 0 },
+      u_mouse: { value: [0, 0] },
+      u_presence: { value: 0 },
+      u_pointerTrail: { value: Array(POINTER_TRAIL_POINT_COUNT * 4).fill(0) },
+      u_sampledTrail: { value: Array(SAMPLED_TRAIL_POINT_COUNT * 4).fill(0) },
+    };
+    const container = document.createElement('div');
+    const render = vi.fn();
+    const updateFrame = vi.fn().mockReturnValueOnce(true).mockReturnValueOnce(false);
+    const frameLoop = createFrameLoop({
+      container,
+      uniforms,
+      render,
+      updateFrame,
+    });
+
+    advanceFrame(16);
+    advanceFrame(32);
+
+    expect(updateFrame).toHaveBeenCalledTimes(2);
+    expect(render).toHaveBeenCalledTimes(2);
+    frameLoop.destroy();
+
+    function advanceFrame(timestamp: number) {
+      now = timestamp;
+      const callback = frameCallbacks.shift();
+      expect(callback).toBeDefined();
+      callback?.(timestamp);
+    }
+  });
 });

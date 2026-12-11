@@ -27,6 +27,12 @@ export type ComposedProgram = {
   uniforms: Record<string, { value: number }>;
 };
 
+export type FramePointer = {
+  x: number;
+  y: number;
+  active: boolean;
+};
+
 // ─── Uniforms ───────────────────────────────────────────
 
 export type SharedUniforms = {
@@ -56,6 +62,7 @@ export type MediaLayer = {
   source: string;
   updateLayout(): void;
   updateEffects(effects: ResolvedEffect[]): void;
+  updateFrame(deltaTime: number, pointer: FramePointer): boolean;
   dispose(): void;
 };
 

@@ -5,6 +5,7 @@ import { createImageMediaLayer } from './engine.media';
 import { createTextMediaLayer } from './engine.text';
 import type {
   EffectLayer,
+  FramePointer,
   MediaLayer,
   MediaType,
   ResolvedEffect,
@@ -276,6 +277,13 @@ export function createLayerManager({
         update: (next: WebGlEffectConfig[]) => updateLayer(layer, next),
         unregister: () => removeLayer(layer),
       };
+    },
+    updateFrame(deltaTime: number, pointer: FramePointer) {
+      let isAnimating = false;
+      layers.forEach((layer) => {
+        isAnimating = (layer.media?.updateFrame(deltaTime, pointer) ?? false) || isAnimating;
+      });
+      return isAnimating;
     },
     resize() {
       layers.forEach((layer) => layer.media?.updateLayout());

@@ -16,14 +16,24 @@ export function resolveEffects(configs: WebGlEffectConfig[]): ResolvedEffect[] {
   return configs.map((config) => {
     const definition = effects[config.type];
     const options: Record<string, number> = { ...definition.defaults };
+    const hasCanonicalDecay = Object.prototype.hasOwnProperty.call(config, 'decay');
 
     Object.entries(config).forEach(([name, value]) => {
+      const isLegacyDecay =
+        (config.type === 'pixel' && name === 'trail') ||
+        (config.type === 'ripple' && name === 'decayRate');
+      const isLegacyExpand = config.type === 'ripple' && name === 'expandRate';
+
+      if ((isLegacyDecay && hasCanonicalDecay) || (isLegacyExpand && 'expand' in config)) return;
+
+      const optionName = isLegacyDecay ? 'decay' : isLegacyExpand ? 'expand' : name;
+
       if (
-        name !== 'type' &&
+        optionName !== 'type' &&
         typeof value === 'number' &&
-        Object.prototype.hasOwnProperty.call(options, name)
+        Object.prototype.hasOwnProperty.call(options, optionName)
       ) {
-        options[name] = value;
+        options[optionName] = value;
       }
     });
 

@@ -45,12 +45,15 @@ export function createWebGlEngine({
     u_pointerTrail: { value: Array(POINTER_TRAIL_POINT_COUNT * 4).fill(0) },
     u_sampledTrail: { value: Array(SAMPLED_TRAIL_POINT_COUNT * 4).fill(0) },
   };
+  let layers: ReturnType<typeof createLayerManager> | undefined;
   const frameLoop = createFrameLoop({
     container,
     uniforms: shared,
     render: () => renderer.render({ scene, camera, sort: false }),
+    updateFrame: (deltaTime, pointer) =>
+      layers?.updateFrame(deltaTime, pointer) ?? false,
   });
-  const layers = createLayerManager({
+  layers = createLayerManager({
     container,
     dpr,
     invalidate: frameLoop.invalidate,
