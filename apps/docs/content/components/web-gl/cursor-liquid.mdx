@@ -1,6 +1,6 @@
 import { WebGl } from 'extraction-ui';
 
-import { cfg } from './pixel';
+import { cfg } from './cursor-liquid';
 
 export const Component = (
   <WebGl>
@@ -8,15 +8,14 @@ export const Component = (
     <WebGl.Image
       src='/images/assets/sample-2.webp'
       alt='sample-2'
-      effect={[{ type: 'pixel' }]}
-      className='aspect-video'
+      effect={[{ type: 'cursor-liquid' }]}
     />
   </WebGl>
 );
 
 export const Wrapper = ({ children }) => children;
 
-# Pixel
+# Cursor Liquid
 
 <br />
 <Usage

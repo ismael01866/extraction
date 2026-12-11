@@ -5,17 +5,17 @@ import { resolveEffects } from './engine.utils';
 
 describe('composeProgram', () => {
   it('composes chromatic color sampling with namespaced uniforms', () => {
-    const effects = resolveEffects([{ type: 'chromatic', aberration: 0.25 }]);
+    const effects = resolveEffects([{ type: 'cursor-chromatic', strength: 0.25 }]);
     const program = composeProgram(effects);
 
-    expect(program.fragment).toContain('uniform float u_fx0_aberration;');
-    expect(program.fragment).toContain('color.rgb = vec3(');
-    expect(program.fragment.match(/texture2D\(t_map/g)).toHaveLength(3);
-    expect(program.uniforms.u_fx0_aberration.value).toBe(0.25);
+    expect(program.fragment).toContain('uniform float u_fx0_strength;');
+    expect(program.fragment).toContain('color.r +=');
+    expect(program.fragment.match(/texture2D\(t_map/g)).toHaveLength(4);
+    expect(program.uniforms.u_fx0_strength.value).toBe(0.25);
   });
 
   it('composes chromatic with a smooth falloff', () => {
-    const effects = resolveEffects([{ type: 'chromatic', radius: 420 }]);
+    const effects = resolveEffects([{ type: 'cursor-chromatic', radius: 420 }]);
     const program = composeProgram(effects);
 
     expect(program.fragment).toContain('uniform float u_fx0_softness;');
@@ -29,7 +29,7 @@ describe('composeProgram', () => {
   });
 
   it('composes lens with magnification and a smooth falloff', () => {
-    const effects = resolveEffects([{ type: 'lens', magnification: 2 }]);
+    const effects = resolveEffects([{ type: 'cursor-lens', magnification: 2 }]);
     const program = composeProgram(effects);
 
     expect(program.fragment).toContain('uniform float u_fx0_magnification;');
@@ -41,7 +41,7 @@ describe('composeProgram', () => {
   });
 
   it('composes pixel displacement from its motion grid', () => {
-    const effects = resolveEffects([{ type: 'pixel' }]);
+    const effects = resolveEffects([{ type: 'cursor-pixel' }]);
     const program = composeProgram(effects);
 
     expect(program.fragment).toContain('uniform sampler2D u_pixelGrid;');
@@ -50,7 +50,7 @@ describe('composeProgram', () => {
   });
 
   it('composes ripple splats from the pointer history', () => {
-    const effects = resolveEffects([{ type: 'ripple', decay: 4 }]);
+    const effects = resolveEffects([{ type: 'cursor-ripple', decay: 4 }]);
     const program = composeProgram(effects);
 
     expect(program.fragment).toContain('uniform vec4 u_pointerTrail[8];');
@@ -65,7 +65,7 @@ describe('composeProgram', () => {
   });
 
   it('resolves the dither color to its packed color uniform', () => {
-    const effects = resolveEffects([{ type: 'dither', color: '#123456', inversion: 0.5 }]);
+    const effects = resolveEffects([{ type: 'cursor-dither', color: '#123456', inversion: 0.5 }]);
     const program = composeProgram(effects);
 
     expect(program.fragment).toContain('uniform vec4 u_sampledTrail[12];');

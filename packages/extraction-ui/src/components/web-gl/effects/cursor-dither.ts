@@ -2,11 +2,11 @@ import { SAMPLED_TRAIL_LIFETIME, SAMPLED_TRAIL_POINT_COUNT } from '../engine/eng
 import { defineWebGlEffect } from './define-effect';
 
 const DEFAULTS = {
-  color: 0xffffff,
+  color: -1,
   decay: 0.9,
-  force: 1.5,
-  inversion: 0.5,
-  pixelSize: 10,
+  force: 0.5,
+  inversion: 1,
+  pixel: 10,
   radius: 50,
   strength: 1,
 } as const;
@@ -18,7 +18,7 @@ const TRAIL_LIFETIME = toGlslFloat(SAMPLED_TRAIL_LIFETIME);
 const TRAIL_SEGMENT_COUNT = SAMPLED_TRAIL_POINT_COUNT - 1;
 
 const SHADER_GRID = /* glsl */ `
-  float cellSize = max(u_pixelSize, 1.0);
+  float cellSize = max(u_pixel, 1.0);
   vec2 cellCount = max(size / cellSize, vec2(1.0));
   vec2 cellUv = (floor(v_uv * cellCount) + 0.5) / cellCount;
   vec2 fragmentPixel = cellUv * size;
@@ -29,7 +29,7 @@ const SHADER_VELOCITY = /* glsl */ `
 
   float radius = max(u_radius, 1.0);
   float radiusSquared = radius * radius;
-  float decayExponent = log2(clamp(u_decay, 0.0001, 1.0)) * 60.0;
+  float decayExponent = log2(clamp(u_decay, 0.0001, 1.0)) * 50.0;
 
   for (int i = 0; i < ${TRAIL_SEGMENT_COUNT}; i++) {
     vec4 point = u_sampledTrail[i];
@@ -72,16 +72,18 @@ const SHADER_DITHER = /* glsl */ `
   float threshold = coarsePattern * 0.25 + finePattern + 0.03125;
   float coverage = step(threshold, speed);
 
-  vec3 dotColor = vec3(
-    floor(u_color / 65536.0),
-    floor(mod(u_color / 256.0, 256.0)),
-    mod(u_color, 256.0)
-  ) / 255.0;
-
   float luminance = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
-  float inversionFactor = clamp(u_inversion, 0.0, 1.0) * luminance * color.a;
+  vec3 finalDotColor = vec3(1.0 - step(0.5, luminance));
 
-  vec3 finalDotColor = mix(dotColor, 1.0 - dotColor, inversionFactor);
+  if (u_color >= 0.0) {
+    vec3 dotColor = vec3(
+      floor(u_color / 65536.0),
+      floor(mod(u_color / 256.0, 256.0)),
+      mod(u_color, 256.0)
+    ) / 255.0;
+    float inversionFactor = clamp(u_inversion, 0.0, 1.0) * luminance * color.a;
+    finalDotColor = mix(dotColor, 1.0 - dotColor, inversionFactor);
+  }
 
   color.rgb = mix(color.rgb, finalDotColor, coverage);
 `;
@@ -96,7 +98,7 @@ const SHADER_COLOR = /* glsl */ `
   ${SHADER_DITHER}
 `;
 
-export const dither = defineWebGlEffect({
+export const cursorDither = defineWebGlEffect({
   usesSampledTrail: true,
   glsl: SHADER,
   color: SHADER_COLOR,

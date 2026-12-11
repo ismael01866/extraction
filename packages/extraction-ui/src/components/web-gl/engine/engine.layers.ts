@@ -24,6 +24,7 @@ export function createLayerManager({
   renderer,
   scene,
   setContinuousAnimation,
+  setBackgroundAnimation,
   setSampledTrailEnabled,
   setPointerTrailEnabled,
   shared,
@@ -35,6 +36,7 @@ export function createLayerManager({
   renderer: Renderer;
   scene: Transform;
   setContinuousAnimation: (enabled: boolean) => void;
+  setBackgroundAnimation: (enabled: boolean) => void;
   setSampledTrailEnabled: (enabled: boolean) => void;
   setPointerTrailEnabled: (enabled: boolean) => void;
   shared: SharedUniforms;
@@ -44,18 +46,23 @@ export function createLayerManager({
 
   const syncEffectRequirements = () => {
     let hasContinuousAnimation = false;
+    let hasBackgroundAnimation = false;
     let needsPointerTrail = false;
     let needsSampledTrail = false;
 
     layers.forEach((layer) => {
       layer.effects.forEach((effect) => {
-        hasContinuousAnimation ||= Boolean(effect.definition.animated);
+        hasContinuousAnimation ||=
+          effect.definition.animated === true && effect.options.speed !== 0;
+        hasBackgroundAnimation ||=
+          effect.definition.animated === 'always' && effect.options.speed !== 0;
         needsPointerTrail ||= Boolean(effect.definition.usesPointerTrail);
         needsSampledTrail ||= Boolean(effect.definition.usesSampledTrail);
       });
     });
 
     setContinuousAnimation(hasContinuousAnimation);
+    setBackgroundAnimation(hasBackgroundAnimation);
     setSampledTrailEnabled(needsSampledTrail);
     setPointerTrailEnabled(needsPointerTrail);
   };

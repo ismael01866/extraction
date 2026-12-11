@@ -1,6 +1,6 @@
 import { WebGl } from 'extraction-ui';
 
-import { cfg } from './lens';
+import { cfg } from './cursor-ripple';
 
 export const Component = (
   <WebGl>
@@ -8,15 +8,14 @@ export const Component = (
     <WebGl.Image
       src='/images/assets/sample-2.webp'
       alt='sample-2'
-      effect={[{ type: 'lens', radius: 200, magnification: 1.5, softness: 2 }]}
-      className='aspect-video'
+      effect={[{ type: 'cursor-ripple' }]}
     />
   </WebGl>
 );
 
 export const Wrapper = ({ children }) => children;
 
-# Lens Media
+# Cursor Ripple
 
 <br />
 <Usage

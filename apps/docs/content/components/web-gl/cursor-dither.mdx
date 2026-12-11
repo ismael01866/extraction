@@ -1,6 +1,6 @@
 import { WebGl } from 'extraction-ui';
 
-import { cfg } from './chromatic';
+import { cfg } from './cursor-dither';
 
 export const Component = (
   <WebGl>
@@ -8,15 +8,14 @@ export const Component = (
     <WebGl.Image
       src='/images/assets/sample-2.webp'
       alt='sample-2'
-      effect={[{ type: 'chromatic' }]}
-      className='aspect-video'
+      effect={[{ type: 'cursor-dither' }]}
     />
   </WebGl>
 );
 
 export const Wrapper = ({ children }) => children;
 
-# Chromatic
+# Cursor Dither
 
 <br />
 <Usage

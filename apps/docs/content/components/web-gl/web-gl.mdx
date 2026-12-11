@@ -6,7 +6,7 @@ import { webGlCanvasCfg, webGlCfg, webGlImageCfg, webGlTextCfg } from './web-gl'
 export const Component = (
   <WebGl>
     <WebGl.Canvas />
-    <WebGl.Image src='/images/assets/sample-2.webp' effect={[{ type: 'liquid' }]} />
+    <WebGl.Image src='/images/assets/sample-2.webp' effect={[{ type: 'cursor-liquid' }]} />
   </WebGl>
 );
 
@@ -22,6 +22,24 @@ export const Wrapper = ({ children }) => children;
     wrapper: Wrapper,
   }}
 />
+
+## Effects
+
+Effects are applied to each `WebGl.Image` or `WebGl.Text` through the `effect` array. Cursor effects respond to pointer movement: `cursor-ascii`, `cursor-blur`, `cursor-chromatic`, `cursor-dither`, `cursor-glitch`, `cursor-halftone`, `cursor-lens`, `cursor-liquid`, `cursor-pixel`, and `cursor-ripple`.
+
+Background effects apply independently of the pointer. `background-chromatic` separates red and blue channels, while `background-liquid` warps the image or text. For both, `strength` is the maximum displacement in pixels (per color channel for chromatic) and defaults to `8`. `speed` is the animation's angular speed in radians per second and defaults to `1`; at `1`, both repeat every approximately 6.28 seconds. Set `speed` to `0` for a static effect. Effects can be combined in the same array:
+
+`background-ascii`, `background-dither`, and `background-halftone` apply static monochrome patterns; `background-glitch` animates diagonal image slices and RGB separation. Glitch uses the same speed and pixel displacement units as the animated background effects above.
+
+```tsx
+<WebGl.Image
+  src='/images/assets/sample-2.webp'
+  alt='Sample'
+  effect={[{ type: 'background-chromatic', strength: 8 }, { type: 'cursor-lens' }]}
+/>
+```
+
+Like other WebGl effects, this operates on the registered image or text, not arbitrary CSS backgrounds, and falls back to the original DOM content when WebGL is unavailable or reduced motion is enabled.
 
 ## API
 

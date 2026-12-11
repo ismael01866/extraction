@@ -6,16 +6,13 @@ import type { effects } from './effects';
 
 type EffectRegistry = typeof effects;
 
-type EffectOptions<K extends keyof EffectRegistry> = K extends 'dither'
-  ? Omit<
-      Partial<Record<keyof EffectRegistry[K]['defaults'], number>>,
-      'packedColor'
-    > & { color?: string }
+type EffectOptions<K extends keyof EffectRegistry> = K extends 'cursor-dither'
+  ? Omit<Partial<Record<keyof EffectRegistry[K]['defaults'], number>>, 'color'> & { color?: string }
   : Partial<Record<keyof EffectRegistry[K]['defaults'], number>>;
 
-type LegacyEffectOptions<K extends keyof EffectRegistry> = K extends 'pixel'
+type LegacyEffectOptions<K extends keyof EffectRegistry> = K extends 'cursor-pixel'
   ? { trail?: number }
-  : K extends 'ripple'
+  : K extends 'cursor-ripple'
     ? { decayRate?: number; expandRate?: number }
     : {};
 

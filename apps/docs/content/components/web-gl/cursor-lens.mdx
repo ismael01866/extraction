@@ -1,0 +1,30 @@
+import { WebGl } from 'extraction-ui';
+
+import { cfg } from './cursor-lens';
+
+export const Component = (
+  <WebGl>
+    <WebGl.Canvas />
+    <WebGl.Image
+      src='/images/assets/sample-2.webp'
+      alt='sample-2'
+      effect={[{ type: 'cursor-lens' }]}
+    />
+  </WebGl>
+);
+
+export const Wrapper = ({ children }) => children;
+
+# Cursor Lens
+
+<br />
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## API
+
+<Api config={cfg} />

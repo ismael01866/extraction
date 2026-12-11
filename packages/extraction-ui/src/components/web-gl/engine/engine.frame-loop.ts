@@ -41,6 +41,7 @@ export function createFrameLoop({
   let sampledTrailElapsed = SAMPLED_TRAIL_SAMPLE_INTERVAL;
   let sampledTrailDistance = 0;
   let continuousAnimation = false;
+  let backgroundAnimation = false;
   let pointerTrailEnabled = false;
   let sampledTrailEnabled = false;
   let frame = 0;
@@ -199,6 +200,7 @@ export function createFrameLoop({
   const hasActiveAnimation = () =>
     isPointerMoving() ||
     isPresenceChanging() ||
+    backgroundAnimation ||
     (continuousAnimation && pointer.presence > PRESENCE_THRESHOLD) ||
     (pointerTrailEnabled && trailPoints.length > 0) ||
     (sampledTrailEnabled && sampledTrailPoints.length > 0) ||
@@ -234,6 +236,8 @@ export function createFrameLoop({
 
     pointer.x = event.clientX - rect.left - container.clientLeft - width / 2;
     pointer.y = -(event.clientY - rect.top - container.clientTop - height / 2);
+    uniforms.u_cursor.value[0] = pointer.x;
+    uniforms.u_cursor.value[1] = pointer.y;
 
     if (!pointer.seen || pointer.target === 0) {
       sampledTrailPoints.length = 0;
@@ -294,6 +298,10 @@ export function createFrameLoop({
     },
     setContinuousAnimation(enabled: boolean) {
       continuousAnimation = enabled;
+      if (enabled) requestFrame();
+    },
+    setBackgroundAnimation(enabled: boolean) {
+      backgroundAnimation = enabled;
       if (enabled) requestFrame();
     },
     setSampledTrailEnabled(enabled: boolean) {

@@ -2,19 +2,19 @@ export const cfg = {
   api: {
     'effect.type': {
       type: 'string',
-      default: 'lens',
-    },
-    'effect.magnification': {
-      type: 'number',
-      default: '1.5',
-    },
-    'effect.softness': {
-      type: 'number',
-      default: '2',
+      default: 'cursor-chromatic',
     },
     'effect.radius': {
       type: 'number',
-      default: '200',
+      default: '100',
+    },
+    'effect.softness': {
+      type: 'number',
+      default: '1',
+    },
+    'effect.strength': {
+      type: 'number',
+      default: '0.1',
     },
   },
 };

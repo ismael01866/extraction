@@ -41,6 +41,7 @@ export function createWebGlEngine({
   const shared = {
     u_time: { value: 0 },
     u_mouse: { value: [0, 0] },
+    u_cursor: { value: [0, 0] },
     u_presence: { value: 0 },
     u_pointerTrail: { value: Array(POINTER_TRAIL_POINT_COUNT * 4).fill(0) },
     u_sampledTrail: { value: Array(SAMPLED_TRAIL_POINT_COUNT * 4).fill(0) },
@@ -61,6 +62,7 @@ export function createWebGlEngine({
     renderer,
     scene,
     setContinuousAnimation: frameLoop.setContinuousAnimation,
+    setBackgroundAnimation: frameLoop.setBackgroundAnimation,
     setSampledTrailEnabled: frameLoop.setSampledTrailEnabled,
     setPointerTrailEnabled: frameLoop.setPointerTrailEnabled,
     shared,

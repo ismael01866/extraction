@@ -1,6 +1,6 @@
 import { WebGl } from 'extraction-ui';
 
-import { cfg } from './dither';
+import { cfg } from './cursor-glitch';
 
 export const Component = (
   <WebGl>
@@ -8,26 +8,14 @@ export const Component = (
     <WebGl.Image
       src='/images/assets/sample-2.webp'
       alt='sample-2'
-      effect={[
-        {
-          type: 'dither',
-          pixelSize: 10,
-          intensity: 1,
-          packedColor: '#fff',
-          inversion: 0.5,
-          force: 1.5,
-          radius: 0.08,
-          decay: 0.9,
-        },
-      ]}
-      className='aspect-video'
+      effect={[{ type: 'cursor-glitch' }]}
     />
   </WebGl>
 );
 
 export const Wrapper = ({ children }) => children;
 
-# Dither
+# Cursor Glitch
 
 <br />
 <Usage

@@ -2,11 +2,7 @@ export const cfg = {
   api: {
     'effect.type': {
       type: 'string',
-      default: 'liquid',
-    },
-    'effect.frequency': {
-      type: 'number',
-      default: '0.05',
+      default: 'background-chromatic',
     },
     'effect.speed': {
       type: 'number',
@@ -14,11 +10,7 @@ export const cfg = {
     },
     'effect.strength': {
       type: 'number',
-      default: '12',
-    },
-    'effect.radius': {
-      type: 'number',
-      default: '200',
+      default: '8',
     },
   },
 };

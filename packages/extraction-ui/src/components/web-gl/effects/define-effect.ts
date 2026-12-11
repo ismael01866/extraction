@@ -2,7 +2,7 @@ type WebGlEffectDefinition<D extends Record<string, number> = Record<string, num
   defaults: D;
   glsl: string;
   color?: string;
-  animated?: boolean;
+  animated?: boolean | 'always';
   usesPointerTrail?: boolean;
   usesSampledTrail?: boolean;
 };

@@ -2,8 +2,8 @@ import { defineWebGlEffect } from './define-effect';
 
 const DEFAULTS = {
   decay: 0.9,
-  radius: 3,
-  radiusCells: 15,
+  radius: 4,
+  radiusCells: 12,
   strength: 1,
 } as const;
 
@@ -23,7 +23,7 @@ const SHADER = /* glsl */ `
   ${SHADER_DISPLACEMENT}
 `;
 
-export const pixel = defineWebGlEffect({
+export const cursorPixel = defineWebGlEffect({
   glsl: SHADER,
   defaults: DEFAULTS,
 });

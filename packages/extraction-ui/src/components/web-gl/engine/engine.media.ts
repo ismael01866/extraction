@@ -137,7 +137,7 @@ export function createTextureMediaLayer({
   };
 
   try {
-    const pixelEffect = effects.find((effect) => effect.id === 'pixel');
+    const pixelEffect = effects.find((effect) => effect.id === 'cursor-pixel');
     if (pixelEffect) pixelField = createPixelField(pixelEffect);
 
     const mediaTexture = new Texture(gl, {
@@ -205,7 +205,7 @@ export function createTextureMediaLayer({
         });
       });
 
-      const nextPixelEffect = nextEffects.find((effect) => effect.id === 'pixel');
+      const nextPixelEffect = nextEffects.find((effect) => effect.id === 'cursor-pixel');
       if (!nextPixelEffect) return;
 
       const nextGridSize = Math.max(1, Math.round(nextPixelEffect.options.radiusCells));

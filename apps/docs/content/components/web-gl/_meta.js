@@ -2,22 +2,40 @@ export default {
   'web-gl': {
     title: 'WebGl',
   },
-  chromatic: {
-    title: 'Chromatic',
+  'bg-chromatic': {
+    title: 'Bg Chromatic',
   },
-  dither: {
-    title: 'Dither',
+  'bg-glitch': {
+    title: 'Bg Glitch',
   },
-  lens: {
-    title: 'Lens',
+  'bg-halftone': {
+    title: 'Bg Halftone',
   },
-  liquid: {
-    title: 'Liquid',
+  'bg-liquid': {
+    title: 'Bg Liquid',
   },
-  pixel: {
-    title: 'Pixel',
+  'cursor-chromatic': {
+    title: 'Cursor Chromatic',
   },
-  ripple: {
-    title: 'Ripple',
+  'cursor-dither': {
+    title: 'Cursor Dither',
+  },
+  'cursor-glitch': {
+    title: 'Cursor Glitch',
+  },
+  'cursor-halftone': {
+    title: 'Cursor Halftone',
+  },
+  'cursor-lens': {
+    title: 'Cursor Lens',
+  },
+  'cursor-liquid': {
+    title: 'Cursor Liquid',
+  },
+  'cursor-pixel': {
+    title: 'Cursor Pixel',
+  },
+  'cursor-ripple': {
+    title: 'Cursor Ripple',
   },
 };

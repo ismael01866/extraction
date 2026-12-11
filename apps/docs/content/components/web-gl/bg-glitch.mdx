@@ -1,6 +1,6 @@
 import { WebGl } from 'extraction-ui';
 
-import { cfg } from './ripple';
+import { cfg } from './bg-glitch';
 
 export const Component = (
   <WebGl>
@@ -8,15 +8,13 @@ export const Component = (
     <WebGl.Image
       src='/images/assets/sample-2.webp'
       alt='sample-2'
-      effect={[{ type: 'ripple' }]}
-      className='aspect-video'
+      effect={[{ type: 'background-glitch', pause: 0.5 }]}
     />
   </WebGl>
 );
-
 export const Wrapper = ({ children }) => children;
 
-# Ripple
+# Background Glitch
 
 <br />
 <Usage
@@ -27,5 +25,7 @@ export const Wrapper = ({ children }) => children;
 />
 
 ## API
+
+`pause` controls the fraction of each cycle spent idle: `0` removes the idle interval, while `0.95` gives the longest pause.
 
 <Api config={cfg} />

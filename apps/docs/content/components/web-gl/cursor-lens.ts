@@ -2,19 +2,19 @@ export const cfg = {
   api: {
     'effect.type': {
       type: 'string',
-      default: 'chromatic',
+      default: 'cursor-lens',
     },
-    'effect.aberration': {
+    'effect.magnification': {
       type: 'number',
-      default: '0.1',
-    },
-    'effect.softness': {
-      type: 'number',
-      default: '1.5',
+      default: '1.2',
     },
     'effect.radius': {
       type: 'number',
-      default: '200',
+      default: '100',
+    },
+    'effect.softness': {
+      type: 'number',
+      default: '1',
     },
   },
 };

@@ -2,21 +2,21 @@ export const cfg = {
   api: {
     'effect.type': {
       type: 'string',
-      default: 'pixel',
+      default: 'cursor-pixel',
     },
-    'effect.radiusCells': {
+    'effect.decay': {
       type: 'number',
-      default: '15',
+      default: '0.9',
     },
     'effect.radius': {
       type: 'number',
-      default: '3',
+      default: '4',
+    },
+    'effect.radiusCells': {
+      type: 'number',
+      default: '12',
     },
     'effect.strength': {
-      type: 'number',
-      default: '2',
-    },
-    'effect.trail': {
       type: 'number',
       default: '1',
     },

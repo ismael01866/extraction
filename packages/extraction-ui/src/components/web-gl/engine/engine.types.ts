@@ -10,7 +10,7 @@ export type EffectDefinition = {
   defaults: Record<string, number>;
   glsl: string;
   color?: string;
-  animated?: boolean;
+  animated?: boolean | 'always';
   usesPointerTrail?: boolean;
   usesSampledTrail?: boolean;
 };
@@ -38,6 +38,7 @@ export type FramePointer = {
 export type SharedUniforms = {
   u_time: { value: number };
   u_mouse: { value: number[] };
+  u_cursor: { value: number[] };
   u_presence: { value: number };
   u_pointerTrail: { value: number[] };
   u_sampledTrail: { value: number[] };

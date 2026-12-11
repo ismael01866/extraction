@@ -50,6 +50,7 @@ function createFragmentShader(
     uniform sampler2D t_map;
     uniform sampler2D u_pixelGrid;
     uniform vec2 u_mouse;
+    uniform vec2 u_cursor;
     uniform vec2 u_origin;
     uniform vec2 u_size;
     uniform vec2 u_uvScale;

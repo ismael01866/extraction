@@ -67,6 +67,7 @@ describe('createFrameLoop', () => {
     const uniforms: SharedUniforms = {
       u_time: { value: 0 },
       u_mouse: { value: [0, 0] },
+      u_cursor: { value: [0, 0] },
       u_presence: { value: 0 },
       u_pointerTrail: { value: Array(POINTER_TRAIL_POINT_COUNT * 4).fill(0) },
       u_sampledTrail: { value: Array(SAMPLED_TRAIL_POINT_COUNT * 4).fill(0) },
@@ -84,8 +85,10 @@ describe('createFrameLoop', () => {
     container.dispatchEvent(new MouseEvent('pointermove', { clientX: 200, clientY: 100 }));
     advanceFrame(16);
 
-    container.dispatchEvent(new MouseEvent('pointermove', { clientX: 300, clientY: 100 }));
+    container.dispatchEvent(new MouseEvent('pointermove', { clientX: 300, clientY: 110 }));
     advanceFrame(32);
+    expect(uniforms.u_cursor.value).toEqual([100, -10]);
+    expect(uniforms.u_mouse.value[0]).toBeLessThan(100);
     advanceFrame(48);
 
     expect(uniforms.u_pointerTrail.value[0]).toBeGreaterThan(uniforms.u_pointerTrail.value[4]);
@@ -130,6 +133,7 @@ describe('createFrameLoop', () => {
     const uniforms: SharedUniforms = {
       u_time: { value: 0 },
       u_mouse: { value: [0, 0] },
+      u_cursor: { value: [0, 0] },
       u_presence: { value: 0 },
       u_pointerTrail: { value: Array(POINTER_TRAIL_POINT_COUNT * 4).fill(0) },
       u_sampledTrail: { value: Array(SAMPLED_TRAIL_POINT_COUNT * 4).fill(0) },
@@ -154,6 +158,88 @@ describe('createFrameLoop', () => {
     function advanceFrame(timestamp: number) {
       now = timestamp;
       const callback = frameCallbacks.shift();
+      expect(callback).toBeDefined();
+      callback?.(timestamp);
+    }
+  });
+
+  it('stops scheduling frames after a pointer trail settles', () => {
+    const callbacks: TestFrameCallback[] = [];
+    let now = 0;
+    vi.spyOn(performance, 'now').mockImplementation(() => now);
+    vi.stubGlobal('requestAnimationFrame', (callback: TestFrameCallback) => {
+      callbacks.push(callback);
+      return callbacks.length;
+    });
+    vi.stubGlobal('cancelAnimationFrame', vi.fn());
+    vi.stubGlobal('IntersectionObserver', TestIntersectionObserver);
+
+    const uniforms: SharedUniforms = {
+      u_time: { value: 0 },
+      u_mouse: { value: [0, 0] },
+      u_cursor: { value: [0, 0] },
+      u_presence: { value: 0 },
+      u_pointerTrail: { value: Array(POINTER_TRAIL_POINT_COUNT * 4).fill(0) },
+      u_sampledTrail: { value: Array(SAMPLED_TRAIL_POINT_COUNT * 4).fill(0) },
+    };
+    const container = document.createElement('div');
+    const loop = createFrameLoop({ container, uniforms, render: vi.fn() });
+    loop.setSize(400, 200);
+    loop.setPointerTrailEnabled(true);
+    container.dispatchEvent(new MouseEvent('pointermove', { clientX: 200, clientY: 100 }));
+    container.dispatchEvent(new MouseEvent('pointermove', { clientX: 300, clientY: 100 }));
+
+    for (let index = 0; index < 200 && callbacks.length > 0; index += 1) {
+      now += 16;
+      callbacks.shift()?.(now);
+    }
+
+    expect(callbacks).toHaveLength(0);
+    expect(uniforms.u_pointerTrail.value.every((value, index) => index % 4 !== 3 || value === 0)).toBe(
+      true,
+    );
+    loop.destroy();
+  });
+
+  it('runs background animation without a pointer and stops when disabled', () => {
+    const callbacks: TestFrameCallback[] = [];
+    let now = 0;
+    vi.spyOn(performance, 'now').mockImplementation(() => now);
+    vi.stubGlobal('requestAnimationFrame', (callback: TestFrameCallback) => {
+      callbacks.push(callback);
+      return callbacks.length;
+    });
+    vi.stubGlobal('cancelAnimationFrame', vi.fn());
+    vi.stubGlobal('IntersectionObserver', TestIntersectionObserver);
+
+    const uniforms: SharedUniforms = {
+      u_time: { value: 0 },
+      u_mouse: { value: [0, 0] },
+      u_cursor: { value: [0, 0] },
+      u_presence: { value: 0 },
+      u_pointerTrail: { value: Array(POINTER_TRAIL_POINT_COUNT * 4).fill(0) },
+      u_sampledTrail: { value: Array(SAMPLED_TRAIL_POINT_COUNT * 4).fill(0) },
+    };
+    const render = vi.fn();
+    const loop = createFrameLoop({ container: document.createElement('div'), uniforms, render });
+
+    loop.setBackgroundAnimation(true);
+    advanceFrame(16);
+    advanceFrame(32);
+    expect(uniforms.u_presence.value).toBe(0);
+    expect(uniforms.u_time.value).toBeGreaterThan(0);
+    expect(render).toHaveBeenCalledTimes(3);
+
+    loop.setBackgroundAnimation(false);
+    advanceFrame(48);
+    expect(callbacks).toHaveLength(0);
+    loop.setBackgroundAnimation(true);
+    expect(callbacks).toHaveLength(1);
+    loop.destroy();
+
+    function advanceFrame(timestamp: number) {
+      now = timestamp;
+      const callback = callbacks.shift();
       expect(callback).toBeDefined();
       callback?.(timestamp);
     }

@@ -4,7 +4,7 @@ import { defineWebGlEffect } from './define-effect';
 const DEFAULTS = {
   decay: 1,
   expand: 3,
-  radius: 200,
+  radius: 100,
   softness: 1,
   strength: 1,
 } as const;
@@ -53,7 +53,7 @@ const SHADER = /* glsl */ `
   return clamp(uv + trailOffset, 0.0, 1.0);
 `;
 
-export const ripple = defineWebGlEffect({
+export const cursorRipple = defineWebGlEffect({
   usesPointerTrail: true,
   glsl: SHADER,
   defaults: DEFAULTS,

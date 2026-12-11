@@ -20,9 +20,9 @@ export function resolveEffects(configs: WebGlEffectConfig[]): ResolvedEffect[] {
 
     Object.entries(config).forEach(([name, value]) => {
       const isLegacyDecay =
-        (config.type === 'pixel' && name === 'trail') ||
-        (config.type === 'ripple' && name === 'decayRate');
-      const isLegacyExpand = config.type === 'ripple' && name === 'expandRate';
+        (config.type === 'cursor-pixel' && name === 'trail') ||
+        (config.type === 'cursor-ripple' && name === 'decayRate');
+      const isLegacyExpand = config.type === 'cursor-ripple' && name === 'expandRate';
 
       if ((isLegacyDecay && hasCanonicalDecay) || (isLegacyExpand && 'expand' in config)) return;
 
@@ -37,10 +37,10 @@ export function resolveEffects(configs: WebGlEffectConfig[]): ResolvedEffect[] {
       }
     });
 
-    if (config.type === 'dither' && typeof config.color === 'string') {
+    if (config.type === 'cursor-dither' && typeof config.color === 'string') {
       const color = parseHexColor(config.color);
 
-      if (color !== null) options.packedColor = color;
+      if (color !== null) options.color = color;
     }
 
     return { id: config.type, definition, options };
