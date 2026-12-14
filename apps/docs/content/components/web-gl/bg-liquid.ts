@@ -2,7 +2,7 @@ export const cfg = {
   api: {
     'effect.type': {
       type: 'string',
-      default: 'background-liquid',
+      default: 'bg-liquid',
     },
     'effect.speed': {
       type: 'number',

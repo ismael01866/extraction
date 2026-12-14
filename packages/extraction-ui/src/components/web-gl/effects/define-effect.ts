@@ -1,14 +1,16 @@
-type WebGlEffectDefinition<D extends Record<string, number> = Record<string, number>> = {
-  defaults: D;
-  glsl: string;
-  color?: string;
+export type WebGlStringOptionSchema = 'hex' | 'palette';
+
+type WebGlEffectDefinition = {
   animated?: boolean | 'always';
+  color?: string;
+  defaults: Record<string, number>;
+  glsl: string;
+  helpers?: (index: number, defaults: Record<string, number>) => string;
+  stringOptions?: Record<string, WebGlStringOptionSchema>;
   usesPointerTrail?: boolean;
   usesSampledTrail?: boolean;
 };
 
-export function defineWebGlEffect<const D extends Record<string, number>>(
-  definition: WebGlEffectDefinition<D>,
-) {
+export function defineWebGlEffect<const T extends WebGlEffectDefinition>(definition: T): T {
   return definition;
 }

@@ -1,9 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import {
-  POINTER_TRAIL_POINT_COUNT,
-  SAMPLED_TRAIL_POINT_COUNT,
-} from './engine.constants';
+import { POINTER_TRAIL_POINT_COUNT, SAMPLED_TRAIL_POINT_COUNT } from './engine.constants';
 import { createFrameLoop } from './engine.frame-loop';
 import type { SharedUniforms } from './engine.types';
 
@@ -195,9 +192,9 @@ describe('createFrameLoop', () => {
     }
 
     expect(callbacks).toHaveLength(0);
-    expect(uniforms.u_pointerTrail.value.every((value, index) => index % 4 !== 3 || value === 0)).toBe(
-      true,
-    );
+    expect(
+      uniforms.u_pointerTrail.value.every((value, index) => index % 4 !== 3 || value === 0),
+    ).toBe(true);
     loop.destroy();
   });
 

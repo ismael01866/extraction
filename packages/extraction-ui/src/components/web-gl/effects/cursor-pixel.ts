@@ -14,7 +14,6 @@ const SHADER_GRID = /* glsl */ `
 
 const SHADER_DISPLACEMENT = /* glsl */ `
   vec2 displacement = texture2D(u_pixelGrid, gridUv).rg * u_strength;
-
   return clamp(uv - displacement, 0.0, 1.0);
 `;
 

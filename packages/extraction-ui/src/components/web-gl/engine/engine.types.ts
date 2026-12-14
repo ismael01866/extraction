@@ -1,30 +1,19 @@
 import type { effects } from '../effects';
 
-// ─── Media ──────────────────────────────────────────────
-
-export type MediaType = 'image' | 'text';
-
-// ─── Effects ────────────────────────────────────────────
-
-export type EffectDefinition = {
-  defaults: Record<string, number>;
-  glsl: string;
-  color?: string;
-  animated?: boolean | 'always';
-  usesPointerTrail?: boolean;
-  usesSampledTrail?: boolean;
-};
+export type MediaType = 'container' | 'image' | 'text';
 
 export type ResolvedEffect = {
   id: keyof typeof effects;
-  definition: EffectDefinition;
   options: Record<string, number>;
-};
-
-export type ComposedProgram = {
-  vertex: string;
-  fragment: string;
-  uniforms: Record<string, { value: number }>;
+  definition: {
+    animated?: boolean | 'always';
+    color?: string;
+    defaults: Record<string, number>;
+    glsl: string;
+    helpers?: (index: number, defaults: Record<string, number>) => string;
+    usesPointerTrail?: boolean;
+    usesSampledTrail?: boolean;
+  };
 };
 
 export type FramePointer = {
@@ -33,31 +22,37 @@ export type FramePointer = {
   active: boolean;
 };
 
-// ─── Uniforms ───────────────────────────────────────────
-
 export type SharedUniforms = {
-  u_time: { value: number };
-  u_mouse: { value: number[] };
-  u_cursor: { value: number[] };
-  u_presence: { value: number };
-  u_pointerTrail: { value: number[] };
-  u_sampledTrail: { value: number[] };
+  u_cursor: {
+    value: number[];
+  };
+  u_mouse: {
+    value: number[];
+  };
+  u_pointerTrail: {
+    value: number[];
+  };
+  u_presence: {
+    value: number;
+  };
+  u_sampledTrail: {
+    value: number[];
+  };
+  u_time: {
+    value: number;
+  };
 };
-
-// ─── Layout ─────────────────────────────────────────────
 
 export type MediaLayout = {
-  width: number;
   height: number;
+  opacity: number;
   positionX: number;
   positionY: number;
+  radius: number;
   uvScaleX: number;
   uvScaleY: number;
-  opacity: number;
-  radius: number;
+  width: number;
 };
-
-// ─── Layers ─────────────────────────────────────────────
 
 export type MediaLayer = {
   source: string;
@@ -65,15 +60,4 @@ export type MediaLayer = {
   updateEffects(effects: ResolvedEffect[]): void;
   updateFrame(deltaTime: number, pointer: FramePointer): boolean;
   dispose(): void;
-};
-
-export type EffectLayer = {
-  element: HTMLElement;
-  target: MediaType;
-  effects: ResolvedEffect[];
-  media: MediaLayer | null;
-  pending: boolean;
-  mutationObserver: MutationObserver;
-  resizeObserver: ResizeObserver;
-  disposed: boolean;
 };

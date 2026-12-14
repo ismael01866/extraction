@@ -5,16 +5,14 @@ import { cfg } from './bg-halftone';
 export const Component = (
   <WebGl>
     <WebGl.Canvas />
-    <WebGl.Image
-      src='/images/assets/sample-2.webp'
-      alt='sample-2'
-      effect={[{ type: 'background-halftone' }]}
-    />
+    <WebGl.Image effect={[{ type: 'bg-halftone' }]}>
+      <img src='/images/assets/sample-2.webp' alt='sample-2' />
+    </WebGl.Image>
   </WebGl>
 );
 export const Wrapper = ({ children }) => children;
 
-# Background Halftone
+# Bg Halftone
 
 <br />
 <Usage

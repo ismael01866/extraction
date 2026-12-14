@@ -1,33 +1,22 @@
-import type { ElementType } from 'react';
+import type { ElementType, ReactElement } from 'react';
 
 import type { ElementProps } from '../element';
-import type { ImageProps } from '../image';
-import type { effects } from './effects';
+import type { WebGlEffectConfig } from './effects/effects.types';
 
-type EffectRegistry = typeof effects;
+export type { WebGlEffectConfig } from './effects/effects.types';
 
-type EffectOptions<K extends keyof EffectRegistry> = K extends 'cursor-dither'
-  ? Omit<Partial<Record<keyof EffectRegistry[K]['defaults'], number>>, 'color'> & { color?: string }
-  : Partial<Record<keyof EffectRegistry[K]['defaults'], number>>;
+type WebGlMediaProps = {
+  effect: WebGlEffectConfig[];
+};
 
-type LegacyEffectOptions<K extends keyof EffectRegistry> = K extends 'cursor-pixel'
-  ? { trail?: number }
-  : K extends 'cursor-ripple'
-    ? { decayRate?: number; expandRate?: number }
-    : {};
-
-export type WebGlEffectConfig = {
-  [K in keyof EffectRegistry]: { type: K } & EffectOptions<K> & LegacyEffectOptions<K>;
-}[keyof EffectRegistry];
+type WebGlElementProps<T extends ElementType> = Omit<ElementProps<T>, 'asChild'> & WebGlMediaProps;
 
 export type WebGlRootProps<T extends ElementType = 'div'> = ElementProps<T>;
-
 export type WebGlCanvasProps = Omit<ElementProps<'canvas'>, 'as' | 'children'>;
 
-export type WebGlImageProps = Omit<ImageProps<'img'>, 'as' | 'children'> & {
-  effect: WebGlEffectConfig[];
+export type WebGlTextProps<T extends ElementType = 'div'> = WebGlElementProps<T>;
+export type WebGlImageProps<T extends ElementType = 'div'> = WebGlElementProps<T> & {
+  children: ReactElement;
 };
 
-export type WebGlTextProps<T extends ElementType = 'div'> = Omit<ElementProps<T>, 'children'> & {
-  effect: WebGlEffectConfig[];
-};
+export type WebGlContainerProps<T extends ElementType = 'div'> = WebGlElementProps<T>;

@@ -1,10 +1,9 @@
 import type { Renderer, Transform } from 'ogl';
 
 import type { WebGlEffectConfig } from '../web-gl.types';
-import { createImageMediaLayer } from './engine.media';
+import { createImageMediaLayer, createProceduralMediaLayer } from './engine.media';
 import { createTextMediaLayer } from './engine.text';
 import type {
-  EffectLayer,
   FramePointer,
   MediaLayer,
   MediaType,
@@ -13,8 +12,24 @@ import type {
 } from './engine.types';
 import { resolveEffects } from './engine.utils';
 
+type EffectLayer = {
+  disposed: boolean;
+  effects: ResolvedEffect[];
+  element: HTMLElement;
+  media: MediaLayer | null;
+  mutationObserver: MutationObserver;
+  pending: boolean;
+  resizeObserver: ResizeObserver;
+  target: MediaType;
+};
+
 const STATE_ATTRIBUTE = 'data-web-gl-state';
 const TARGET_ATTRIBUTE = 'data-web-gl-target';
+
+function getImageElement(element: HTMLElement): HTMLImageElement | null {
+  if (element instanceof HTMLImageElement) return element;
+  return element.querySelector('img');
+}
 
 export function createLayerManager({
   container,
@@ -77,7 +92,7 @@ export function createLayerManager({
     layer.media?.dispose();
     layer.media = null;
 
-    if (layer.target === 'text') {
+    if (layer.target !== 'image') {
       layer.element.removeAttribute(TARGET_ATTRIBUTE);
     }
 
@@ -87,28 +102,26 @@ export function createLayerManager({
   };
 
   const getMediaSource = (target: MediaType, element: HTMLElement) => {
+    if (target === 'container') return 'procedural';
+
     if (target === 'text') {
       return element.textContent?.trim() ?? '';
     }
 
-    if (!(element instanceof HTMLImageElement)) {
-      return '';
-    }
-
-    return element.currentSrc || element.src;
+    const image = getImageElement(element);
+    return image ? image.currentSrc || image.src : '';
   };
 
   const waitForMediaSource = async (target: MediaType, element: HTMLElement) => {
+    if (target === 'container') return;
+
     if (target === 'text') {
       await document.fonts?.ready;
       return;
     }
 
-    if (!(element instanceof HTMLImageElement)) {
-      return;
-    }
-
-    await element.decode().catch(() => undefined);
+    const image = getImageElement(element);
+    if (image) await image.decode().catch(() => undefined);
   };
 
   const isMediaRequestCurrent = (layer: EffectLayer, source: string) => {
@@ -122,11 +135,9 @@ export function createLayerManager({
       return false;
     }
 
-    if (
-      target === 'image' &&
-      (!(element instanceof HTMLImageElement) || element.naturalWidth === 0)
-    ) {
-      return false;
+    if (target === 'image') {
+      const image = getImageElement(element);
+      if (!image || image.naturalWidth === 0) return false;
     }
 
     return source === getMediaSource(target, element);
@@ -134,6 +145,17 @@ export function createLayerManager({
 
   const createMediaLayer = (layer: EffectLayer, source: string): MediaLayer | null => {
     const { element, target, effects } = layer;
+
+    if (target === 'container') {
+      return createProceduralMediaLayer({
+        effects,
+        element,
+        renderer,
+        scene,
+        shared,
+        source,
+      });
+    }
 
     if (target === 'text') {
       return createTextMediaLayer({
@@ -148,14 +170,15 @@ export function createLayerManager({
       });
     }
 
-    if (!(element instanceof HTMLImageElement)) {
+    const image = getImageElement(element);
+    if (!image) {
       return null;
     }
 
     return createImageMediaLayer({
       container,
       effects,
-      image: element,
+      image,
       renderer,
       scene,
       shared,
@@ -183,7 +206,8 @@ export function createLayerManager({
 
       renderNow();
       layer.media = media;
-      element.setAttribute(STATE_ATTRIBUTE, 'ready');
+      const stateElement = target === 'image' ? getImageElement(element) : element;
+      stateElement?.setAttribute(STATE_ATTRIBUTE, 'ready');
     } catch (error) {
       media?.dispose();
       // eslint-disable-next-line no-console
@@ -233,8 +257,8 @@ export function createLayerManager({
       disposed: false,
     };
 
-    if (target === 'text') {
-      element.setAttribute(TARGET_ATTRIBUTE, 'text');
+    if (target !== 'image') {
+      element.setAttribute(TARGET_ATTRIBUTE, target);
     }
 
     layer.mutationObserver.observe(element, {

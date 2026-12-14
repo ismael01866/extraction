@@ -5,17 +5,15 @@ import { cfg } from './bg-liquid';
 export const Component = (
   <WebGl>
     <WebGl.Canvas />
-    <WebGl.Image
-      src='/images/assets/sample-2.webp'
-      alt='sample-2'
-      effect={[{ type: 'background-liquid' }]}
-    />
+    <WebGl.Image effect={[{ type: 'bg-liquid' }]}>
+      <img src='/images/assets/sample-2.webp' alt='sample-2' />
+    </WebGl.Image>
   </WebGl>
 );
 
 export const Wrapper = ({ children }) => children;
 
-# Background Liquid
+# Bg Liquid
 
 <br />
 <Usage

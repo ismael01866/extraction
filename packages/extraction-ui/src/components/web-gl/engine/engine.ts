@@ -51,8 +51,7 @@ export function createWebGlEngine({
     container,
     uniforms: shared,
     render: () => renderer.render({ scene, camera, sort: false }),
-    updateFrame: (deltaTime, pointer) =>
-      layers?.updateFrame(deltaTime, pointer) ?? false,
+    updateFrame: (deltaTime, pointer) => layers?.updateFrame(deltaTime, pointer) ?? false,
   });
   layers = createLayerManager({
     container,

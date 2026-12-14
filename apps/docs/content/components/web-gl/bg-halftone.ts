@@ -2,7 +2,7 @@ export const cfg = {
   api: {
     'effect.type': {
       type: 'string',
-      default: 'background-halftone',
+      default: 'bg-halftone',
     },
     'effect.pixel': {
       type: 'number',

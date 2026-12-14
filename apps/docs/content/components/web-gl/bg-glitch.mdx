@@ -5,16 +5,14 @@ import { cfg } from './bg-glitch';
 export const Component = (
   <WebGl>
     <WebGl.Canvas />
-    <WebGl.Image
-      src='/images/assets/sample-2.webp'
-      alt='sample-2'
-      effect={[{ type: 'background-glitch', pause: 0.5 }]}
-    />
+    <WebGl.Image effect={[{ type: 'bg-glitch', pause: 0.5 }]}>
+      <img src='/images/assets/sample-2.webp' alt='sample-2' />
+    </WebGl.Image>
   </WebGl>
 );
 export const Wrapper = ({ children }) => children;
 
-# Background Glitch
+# Bg Glitch
 
 <br />
 <Usage

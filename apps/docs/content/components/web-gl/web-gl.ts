@@ -40,9 +40,9 @@ export const webGlCanvasCfg = {
 
 export const webGlImageCfg = {
   api: {
-    asChild: {
-      type: 'boolean',
-      default: 'false',
+    children: {
+      type: 'ReactElement',
+      default: '',
     },
     effect: {
       type: 'WebGlEffectConfig[]',

@@ -5,17 +5,15 @@ import { cfg } from './bg-chromatic';
 export const Component = (
   <WebGl>
     <WebGl.Canvas />
-    <WebGl.Image
-      src='/images/assets/sample-2.webp'
-      alt='sample-2'
-      effect={[{ type: 'background-chromatic' }]}
-    />
+    <WebGl.Image effect={[{ type: 'bg-chromatic' }]}>
+      <img src='/images/assets/sample-2.webp' alt='sample-2' />
+    </WebGl.Image>
   </WebGl>
 );
 
 export const Wrapper = ({ children }) => children;
 
-# Background Chromatic
+# Bg Chromatic
 
 <br />
 <Usage

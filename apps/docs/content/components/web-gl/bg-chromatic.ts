@@ -2,7 +2,7 @@ export const cfg = {
   api: {
     'effect.type': {
       type: 'string',
-      default: 'background-chromatic',
+      default: 'bg-chromatic',
     },
     'effect.speed': {
       type: 'number',

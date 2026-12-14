@@ -1,8 +1,9 @@
 import React from 'react';
 
-import { render } from '@testing-library/react';
-
 import { WebGl } from './index';
+import { createWebGlRegistry } from './web-gl.registry';
+
+import { render } from '@testing-library/react';
 
 describe('WebGl', () => {
   beforeAll(() => {
@@ -46,9 +47,46 @@ describe('WebGl', () => {
       </WebGl>,
     );
 
-    expect(container.querySelector('#canvas-id')).toHaveClass(
-      'ex-web-gl-canvas',
-      'custom-canvas',
+    expect(container.querySelector('#canvas-id')).toHaveClass('ex-web-gl-canvas', 'custom-canvas');
+  });
+
+  it('renders child images inside the registered image wrapper', () => {
+    const ref = React.createRef<HTMLDivElement>();
+    const { container } = render(
+      <WebGl>
+        <WebGl.Canvas />
+        <WebGl.Image effect={[{ type: 'bg-dither' }]} ref={ref}>
+          <img src="/sample.webp" alt="sample" className="custom-image" />
+        </WebGl.Image>
+      </WebGl>,
+    );
+
+    const image = container.querySelector('img');
+    expect(image).toHaveAttribute('src', '/sample.webp');
+    expect(image).toHaveClass('custom-image');
+    expect(image?.parentElement).toHaveClass('ex-web-gl-image');
+    expect(ref.current).toBe(image?.parentElement);
+  });
+
+  it('replaces duplicate element registrations', () => {
+    const registry = createWebGlRegistry();
+    const element = document.createElement('div');
+    const engineRegister = vi.fn(() => ({
+      unregister: vi.fn(),
+      update: vi.fn(),
+    }));
+
+    registry.register(element, [{ type: 'bg-chromatic' }], 'text');
+    registry.register(element, [{ type: 'bg-liquid', speed: 0.5 }], 'text');
+    registry.attach({
+      register: engineRegister,
+    } as unknown as Parameters<typeof registry.attach>[0]);
+
+    expect(engineRegister).toHaveBeenCalledTimes(1);
+    expect(engineRegister).toHaveBeenCalledWith(
+      element,
+      [{ type: 'bg-liquid', speed: 0.5 }],
+      'text',
     );
   });
 });

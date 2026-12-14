@@ -5,11 +5,9 @@ import { cfg } from './cursor-pixel';
 export const Component = (
   <WebGl>
     <WebGl.Canvas />
-    <WebGl.Image
-      src='/images/assets/sample-2.webp'
-      alt='sample-2'
-      effect={[{ type: 'cursor-pixel' }]}
-    />
+    <WebGl.Image effect={[{ type: 'cursor-pixel' }]}>
+      <img src='/images/assets/sample-2.webp' alt='sample-2' />
+    </WebGl.Image>
   </WebGl>
 );
 

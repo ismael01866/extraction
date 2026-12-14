@@ -2,7 +2,7 @@ export const cfg = {
   api: {
     'effect.type': {
       type: 'string',
-      default: 'background-glitch',
+      default: 'bg-glitch',
     },
     'effect.band': {
       type: 'number',

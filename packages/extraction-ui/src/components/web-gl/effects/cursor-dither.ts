@@ -103,4 +103,7 @@ export const cursorDither = defineWebGlEffect({
   glsl: SHADER,
   color: SHADER_COLOR,
   defaults: DEFAULTS,
+  stringOptions: {
+    color: 'hex',
+  },
 });

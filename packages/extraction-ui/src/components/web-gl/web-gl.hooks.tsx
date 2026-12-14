@@ -24,6 +24,12 @@ export function useWebGl(containerRef: RefObject<HTMLElement | null>) {
 
     let engine: ReturnType<typeof import('./engine/engine').createWebGlEngine> | undefined;
 
+    const stop = () => {
+      registry.detach();
+      engine?.destroy();
+      engine = undefined;
+    };
+
     const start = () => {
       if (disposed || motionPreference.matches || engine || loading) return;
 
@@ -33,7 +39,7 @@ export function useWebGl(containerRef: RefObject<HTMLElement | null>) {
         .then(({ createWebGlEngine }) => {
           loading = false;
 
-          if (disposed) return;
+          if (disposed || motionPreference.matches) return;
 
           engine = createWebGlEngine({ container, canvas });
           registry.attach(engine);
@@ -46,13 +52,22 @@ export function useWebGl(containerRef: RefObject<HTMLElement | null>) {
         });
     };
 
+    const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        stop();
+        return;
+      }
+
+      start();
+    };
+
     start();
+    motionPreference.addEventListener('change', onMotionPreferenceChange);
 
     return () => {
       disposed = true;
-
-      registry.detach();
-      engine?.destroy();
+      motionPreference.removeEventListener('change', onMotionPreferenceChange);
+      stop();
     };
   }, [containerRef, canvas, registry]);
 

@@ -15,6 +15,83 @@ const MOUSE_DECAY = 0.001;
 const PRESENCE_RESPONSE = 6;
 const PRESENCE_THRESHOLD = 0.001;
 
+type PointerState = {
+  x: number;
+  y: number;
+  target: number;
+  presence: number;
+  seen: boolean;
+};
+
+type TrailAnchor = {
+  x: number;
+  y: number;
+  initialized: boolean;
+};
+
+type PointerTrailPoint = {
+  x: number;
+  y: number;
+  age: number;
+  velocity: number;
+};
+
+type SampledTrailPoint = {
+  x: number;
+  y: number;
+  age: number;
+};
+
+function agePoints<T extends { age: number }>(points: T[], deltaTime: number) {
+  points.forEach((point) => {
+    point.age += deltaTime;
+  });
+}
+
+function removeExpiredPoints<T extends { age: number }>(points: T[], lifetime: number) {
+  while (points.length > 0 && points[points.length - 1].age >= lifetime) {
+    points.pop();
+  }
+}
+
+function limitTrailLength<T>(points: T[], limit: number) {
+  if (points.length > limit) points.length = limit;
+}
+
+function clearPointerTrailData(data: number[]) {
+  for (let index = 2; index < data.length; index += 4) {
+    data[index] = POINTER_TRAIL_LIFETIME + 1;
+  }
+}
+
+function clearSampledTrailData(data: number[]) {
+  for (let index = 2; index < data.length; index += 4) {
+    data[index] = SAMPLED_TRAIL_LIFETIME + 1;
+  }
+}
+
+function syncPointerTrailData(data: number[], points: PointerTrailPoint[]) {
+  for (let index = 0; index < POINTER_TRAIL_POINT_COUNT; index += 1) {
+    const offset = index * 4;
+    const point = points[index];
+    data[offset] = point?.x ?? 0;
+    data[offset + 1] = point?.y ?? 0;
+    data[offset + 2] = point?.age ?? POINTER_TRAIL_LIFETIME + 1;
+    data[offset + 3] = point?.velocity ?? 0;
+  }
+}
+
+function syncSampledTrailData(data: number[], points: SampledTrailPoint[]) {
+  for (let index = 0; index < SAMPLED_TRAIL_POINT_COUNT; index += 1) {
+    const offset = index * 4;
+    const point = points[index];
+    data[offset] = point?.x ?? 0;
+    data[offset + 1] = point?.y ?? 0;
+    data[offset + 2] = point?.age ?? SAMPLED_TRAIL_LIFETIME + 1;
+    data[offset + 3] = point ? 1 : 0;
+  }
+}
+
 export function createFrameLoop({
   container,
   uniforms,
@@ -26,16 +103,16 @@ export function createFrameLoop({
   render: () => void;
   updateFrame?: (deltaTime: number, pointer: FramePointer) => boolean;
 }) {
-  const pointer = { x: 0, y: 0, target: 0, presence: 0, seen: false };
-  const trailPoints: { x: number; y: number; age: number; velocity: number }[] = [];
-  const sampledTrailPoints: { x: number; y: number; age: number }[] = [];
+  const pointer: PointerState = { x: 0, y: 0, target: 0, presence: 0, seen: false };
+  const trailPoints: PointerTrailPoint[] = [];
+  const sampledTrailPoints: SampledTrailPoint[] = [];
   const trailData = uniforms.u_pointerTrail.value;
   const sampledTrailData = uniforms.u_sampledTrail.value;
   const framePointer: FramePointer = { x: 0, y: 0, active: false };
 
   let width = 0;
   let height = 0;
-  let trailAnchor = { x: 0, y: 0, initialized: false };
+  let trailAnchor: TrailAnchor = { x: 0, y: 0, initialized: false };
   let previousMouse = { x: 0, y: 0 };
   let previousSampledPointer = { x: 0, y: 0 };
   let sampledTrailElapsed = SAMPLED_TRAIL_SAMPLE_INTERVAL;
@@ -51,12 +128,8 @@ export function createFrameLoop({
   let destroyed = false;
   let mediaAnimationActive = false;
 
-  for (let index = 2; index < trailData.length; index += 4) {
-    trailData[index] = POINTER_TRAIL_LIFETIME + 1;
-  }
-  for (let index = 2; index < sampledTrailData.length; index += 4) {
-    sampledTrailData[index] = SAMPLED_TRAIL_LIFETIME + 1;
-  }
+  clearPointerTrailData(trailData);
+  clearSampledTrailData(sampledTrailData);
 
   const renderNow = () => {
     render();
@@ -75,7 +148,7 @@ export function createFrameLoop({
     frame = requestAnimationFrame(tick);
   };
 
-  const updateUniforms = (deltaTime: number) => {
+  const updateMouseAndPresence = (deltaTime: number) => {
     const mouse = uniforms.u_mouse.value;
     const smoothing = 1 - Math.pow(MOUSE_DECAY, deltaTime);
     mouse[0] += (pointer.x - mouse[0]) * smoothing;
@@ -85,109 +158,79 @@ export function createFrameLoop({
     pointer.presence += (pointer.target - pointer.presence) * presenceSmoothing;
     uniforms.u_time.value += deltaTime;
     uniforms.u_presence.value = pointer.presence;
+  };
 
-    const movementX = mouse[0] - previousMouse.x;
-    const movementY = mouse[1] - previousMouse.y;
-    const movement = Math.hypot(movementX, movementY);
+  const updateSampledTrail = (deltaTime: number) => {
+    if (!sampledTrailEnabled || pointer.target <= 0) return;
+
+    const sampledMovement = Math.hypot(
+      pointer.x - previousSampledPointer.x,
+      pointer.y - previousSampledPointer.y,
+    );
+    sampledTrailElapsed += deltaTime;
+    sampledTrailDistance += sampledMovement;
+
+    if (sampledTrailElapsed < SAMPLED_TRAIL_SAMPLE_INTERVAL) return;
+
+    if (sampledTrailDistance >= 0.1) {
+      sampledTrailPoints.unshift({ x: pointer.x, y: pointer.y, age: 0 });
+      limitTrailLength(sampledTrailPoints, SAMPLED_TRAIL_POINT_COUNT);
+      sampledTrailDistance = 0;
+    }
+
+    sampledTrailElapsed %= SAMPLED_TRAIL_SAMPLE_INTERVAL;
+  };
+
+  const updatePointerTrail = (mouse: number[], velocity: number) => {
+    if (!pointerTrailEnabled || pointer.target <= 0 || !trailAnchor.initialized) return;
+
+    let spawnDistance = Math.hypot(mouse[0] - trailAnchor.x, mouse[1] - trailAnchor.y);
+    let spawnCount = 0;
+
+    while (
+      spawnDistance >= POINTER_TRAIL_MIN_DISTANCE &&
+      spawnCount < POINTER_TRAIL_MAX_SPAWNS_PER_FRAME
+    ) {
+      const progress = POINTER_TRAIL_MIN_DISTANCE / spawnDistance;
+      trailAnchor.x += (mouse[0] - trailAnchor.x) * progress;
+      trailAnchor.y += (mouse[1] - trailAnchor.y) * progress;
+      trailPoints.unshift({
+        x: trailAnchor.x,
+        y: trailAnchor.y,
+        age: 0,
+        velocity,
+      });
+      spawnCount += 1;
+      limitTrailLength(trailPoints, POINTER_TRAIL_POINT_COUNT);
+      spawnDistance = Math.hypot(mouse[0] - trailAnchor.x, mouse[1] - trailAnchor.y);
+    }
+
+    if (spawnCount === POINTER_TRAIL_MAX_SPAWNS_PER_FRAME) {
+      trailAnchor.x = mouse[0];
+      trailAnchor.y = mouse[1];
+    }
+  };
+
+  const updateUniforms = (deltaTime: number) => {
+    updateMouseAndPresence(deltaTime);
+
+    const mouse = uniforms.u_mouse.value;
+    const movement = Math.hypot(mouse[0] - previousMouse.x, mouse[1] - previousMouse.y);
     const velocity = Math.min(movement / Math.max(deltaTime * POINTER_TRAIL_MAX_VELOCITY, 1), 1);
     previousMouse.x = mouse[0];
     previousMouse.y = mouse[1];
 
-    if (sampledTrailEnabled && pointer.target > 0) {
-      const sampledMovement = Math.hypot(
-        pointer.x - previousSampledPointer.x,
-        pointer.y - previousSampledPointer.y,
-      );
-      sampledTrailElapsed += deltaTime;
-      sampledTrailDistance += sampledMovement;
-
-      if (sampledTrailElapsed >= SAMPLED_TRAIL_SAMPLE_INTERVAL) {
-        if (sampledTrailDistance >= 0.1) {
-          sampledTrailPoints.unshift({
-            x: pointer.x,
-            y: pointer.y,
-            age: 0,
-          });
-          if (sampledTrailPoints.length > SAMPLED_TRAIL_POINT_COUNT) {
-            sampledTrailPoints.length = SAMPLED_TRAIL_POINT_COUNT;
-          }
-          sampledTrailDistance = 0;
-        }
-
-        sampledTrailElapsed %= SAMPLED_TRAIL_SAMPLE_INTERVAL;
-      }
-    }
+    updateSampledTrail(deltaTime);
     previousSampledPointer.x = pointer.x;
     previousSampledPointer.y = pointer.y;
+    updatePointerTrail(mouse, velocity);
 
-    if (pointerTrailEnabled && pointer.target > 0 && trailAnchor.initialized) {
-      let spawnDistance = Math.hypot(mouse[0] - trailAnchor.x, mouse[1] - trailAnchor.y);
-      let spawnCount = 0;
-
-      while (
-        spawnDistance >= POINTER_TRAIL_MIN_DISTANCE &&
-        spawnCount < POINTER_TRAIL_MAX_SPAWNS_PER_FRAME
-      ) {
-        const progress = POINTER_TRAIL_MIN_DISTANCE / spawnDistance;
-        trailAnchor.x += (mouse[0] - trailAnchor.x) * progress;
-        trailAnchor.y += (mouse[1] - trailAnchor.y) * progress;
-        trailPoints.unshift({
-          x: trailAnchor.x,
-          y: trailAnchor.y,
-          age: 0,
-          velocity,
-        });
-        spawnCount += 1;
-
-        if (trailPoints.length > POINTER_TRAIL_POINT_COUNT) {
-          trailPoints.length = POINTER_TRAIL_POINT_COUNT;
-        }
-
-        spawnDistance = Math.hypot(mouse[0] - trailAnchor.x, mouse[1] - trailAnchor.y);
-      }
-
-      if (spawnCount === POINTER_TRAIL_MAX_SPAWNS_PER_FRAME) {
-        trailAnchor.x = mouse[0];
-        trailAnchor.y = mouse[1];
-      }
-    }
-
-    trailPoints.forEach((point) => {
-      point.age += deltaTime;
-    });
-    sampledTrailPoints.forEach((point) => {
-      point.age += deltaTime;
-    });
-
-    while (
-      trailPoints.length > 0 &&
-      trailPoints[trailPoints.length - 1].age >= POINTER_TRAIL_LIFETIME
-    ) {
-      trailPoints.pop();
-    }
-    while (
-      sampledTrailPoints.length > 0 &&
-      sampledTrailPoints[sampledTrailPoints.length - 1].age >= SAMPLED_TRAIL_LIFETIME
-    ) {
-      sampledTrailPoints.pop();
-    }
-
-    for (let index = 0; index < POINTER_TRAIL_POINT_COUNT; index += 1) {
-      const offset = index * 4;
-      const point = trailPoints[index];
-      trailData[offset] = point?.x ?? 0;
-      trailData[offset + 1] = point?.y ?? 0;
-      trailData[offset + 2] = point?.age ?? POINTER_TRAIL_LIFETIME + 1;
-      trailData[offset + 3] = point?.velocity ?? 0;
-    }
-    for (let index = 0; index < SAMPLED_TRAIL_POINT_COUNT; index += 1) {
-      const offset = index * 4;
-      const point = sampledTrailPoints[index];
-      sampledTrailData[offset] = point?.x ?? 0;
-      sampledTrailData[offset + 1] = point?.y ?? 0;
-      sampledTrailData[offset + 2] = point?.age ?? SAMPLED_TRAIL_LIFETIME + 1;
-      sampledTrailData[offset + 3] = point ? 1 : 0;
-    }
+    agePoints(trailPoints, deltaTime);
+    agePoints(sampledTrailPoints, deltaTime);
+    removeExpiredPoints(trailPoints, POINTER_TRAIL_LIFETIME);
+    removeExpiredPoints(sampledTrailPoints, SAMPLED_TRAIL_LIFETIME);
+    syncPointerTrailData(trailData, trailPoints);
+    syncSampledTrailData(sampledTrailData, sampledTrailPoints);
   };
 
   const isPointerMoving = () => {
@@ -218,8 +261,9 @@ export function createFrameLoop({
     framePointer.active = pointer.target > 0;
     mediaAnimationActive = updateFrame?.(deltaTime, framePointer) ?? false;
 
-    if (dirty || hasActiveAnimation()) renderNow();
-    if (hasActiveAnimation()) requestFrame();
+    const active = hasActiveAnimation();
+    if (dirty || active) renderNow();
+    if (active) requestFrame();
   };
 
   const onPointerLeave = () => {
@@ -231,6 +275,18 @@ export function createFrameLoop({
     if (event.pointerType === 'touch') onPointerLeave();
   };
 
+  const resetPointerEntry = (x: number, y: number) => {
+    sampledTrailPoints.length = 0;
+    uniforms.u_mouse.value[0] = x;
+    uniforms.u_mouse.value[1] = y;
+    trailAnchor = { x, y, initialized: true };
+    previousMouse = { x, y };
+    previousSampledPointer = { x, y };
+    sampledTrailElapsed = SAMPLED_TRAIL_SAMPLE_INTERVAL;
+    sampledTrailDistance = 0;
+    pointer.seen = true;
+  };
+
   const onPointerMove = (event: PointerEvent) => {
     const rect = container.getBoundingClientRect();
 
@@ -240,19 +296,7 @@ export function createFrameLoop({
     uniforms.u_cursor.value[1] = pointer.y;
 
     if (!pointer.seen || pointer.target === 0) {
-      sampledTrailPoints.length = 0;
-      uniforms.u_mouse.value[0] = pointer.x;
-      uniforms.u_mouse.value[1] = pointer.y;
-      trailAnchor.x = pointer.x;
-      trailAnchor.y = pointer.y;
-      trailAnchor.initialized = true;
-      previousMouse.x = pointer.x;
-      previousMouse.y = pointer.y;
-      previousSampledPointer.x = pointer.x;
-      previousSampledPointer.y = pointer.y;
-      sampledTrailElapsed = SAMPLED_TRAIL_SAMPLE_INTERVAL;
-      sampledTrailDistance = 0;
-      pointer.seen = true;
+      resetPointerEntry(pointer.x, pointer.y);
     } else if (!trailAnchor.initialized && pointerTrailEnabled) {
       trailAnchor.x = uniforms.u_mouse.value[0];
       trailAnchor.y = uniforms.u_mouse.value[1];
@@ -266,11 +310,7 @@ export function createFrameLoop({
   const onVisibilityChange = ([entry]: IntersectionObserverEntry[]) => {
     if (destroyed) return;
     visible = Boolean(entry?.isIntersecting);
-
-    if (!visible) {
-      cancelFrame();
-      return;
-    }
+    if (!visible) return cancelFrame();
 
     dirty = true;
     renderNow();
@@ -306,32 +346,27 @@ export function createFrameLoop({
     },
     setSampledTrailEnabled(enabled: boolean) {
       sampledTrailEnabled = enabled;
-      if (!enabled) {
-        sampledTrailPoints.length = 0;
-        sampledTrailElapsed = SAMPLED_TRAIL_SAMPLE_INTERVAL;
-        sampledTrailDistance = 0;
-        for (let index = 2; index < sampledTrailData.length; index += 4) {
-          sampledTrailData[index] = SAMPLED_TRAIL_LIFETIME + 1;
-        }
-      } else {
-        requestFrame();
-      }
+      if (enabled) return requestFrame();
+
+      sampledTrailPoints.length = 0;
+      sampledTrailElapsed = SAMPLED_TRAIL_SAMPLE_INTERVAL;
+      sampledTrailDistance = 0;
+      clearSampledTrailData(sampledTrailData);
     },
     setPointerTrailEnabled(enabled: boolean) {
       pointerTrailEnabled = enabled;
       if (!enabled) {
         trailPoints.length = 0;
-        for (let index = 2; index < trailData.length; index += 4) {
-          trailData[index] = POINTER_TRAIL_LIFETIME + 1;
-        }
-      } else {
-        if (pointer.seen && pointer.target > 0) {
-          trailAnchor.x = uniforms.u_mouse.value[0];
-          trailAnchor.y = uniforms.u_mouse.value[1];
-          trailAnchor.initialized = true;
-        }
-        requestFrame();
+        clearPointerTrailData(trailData);
+        return;
       }
+
+      if (pointer.seen && pointer.target > 0) {
+        trailAnchor.x = uniforms.u_mouse.value[0];
+        trailAnchor.y = uniforms.u_mouse.value[1];
+        trailAnchor.initialized = true;
+      }
+      requestFrame();
     },
     destroy() {
       destroyed = true;

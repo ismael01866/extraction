@@ -6,11 +6,11 @@ import './web-gl.css';
 
 import { mergeRefs } from '../../utils';
 import { Element } from '../element';
-import { Image } from '../image';
 import { WebGlContext } from './web-gl.context';
 import { useWebGl, useWebGlMedia } from './web-gl.hooks';
 import type {
   WebGlCanvasProps,
+  WebGlContainerProps,
   WebGlImageProps,
   WebGlRootProps,
   WebGlTextProps,
@@ -73,21 +73,25 @@ export const WebGlCanvas = <T extends ElementType = 'canvas'>(
 
 WebGlCanvas.displayName = 'WebGl.Canvas';
 
-export const WebGlImage = (props: WebGlImageProps) => {
-  const { effect, ref: forwardedRef, ...imageProps } = props;
+export const WebGlImage = <T extends ElementType = 'div'>(props: WebGlImageProps<T>) => {
+  const { as, children, effect, ref: forwardedRef, ...rest } = props;
 
-  const containerRef = useRef<HTMLImageElement>(null);
+  const containerRef = useRef<HTMLElement>(null);
   const mergedRef = useMemo(() => mergeRefs(containerRef, forwardedRef), [forwardedRef]);
 
   useWebGlMedia(containerRef, effect, 'image', 'WebGl.Image');
 
-  return <Image ref={mergedRef} {...imageProps} />;
+  return (
+    <Element as={as as ElementType<any>} cssClassName="ex-web-gl-image" ref={mergedRef} {...rest}>
+      {children}
+    </Element>
+  );
 };
 
 WebGlImage.displayName = 'WebGl.Image';
 
 export const WebGlText = <T extends ElementType = 'div'>(props: WebGlTextProps<T>) => {
-  const { as = 'div', children, effect, ref: forwardedRef, ...elementProps } = props;
+  const { as = 'div', children, effect, ref: forwardedRef, ...rest } = props;
 
   const containerRef = useRef<HTMLElement>(null);
   const mergedRef = useMemo(() => mergeRefs(containerRef, forwardedRef), [forwardedRef]);
@@ -95,10 +99,33 @@ export const WebGlText = <T extends ElementType = 'div'>(props: WebGlTextProps<T
   useWebGlMedia(containerRef, effect, 'text', 'WebGl.Text');
 
   return (
-    <Element as={as as ElementType<any>} ref={mergedRef} {...elementProps}>
+    <Element as={as as ElementType<any>} cssClassName="ex-web-gl-text" ref={mergedRef} {...rest}>
       {children}
     </Element>
   );
 };
 
 WebGlText.displayName = 'WebGl.Text';
+
+export const WebGlContainer = <T extends ElementType = 'div'>(props: WebGlContainerProps<T>) => {
+  const { as = 'div', children, effect, ref: forwardedRef, ...rest } = props;
+
+  const containerRef = useRef<HTMLElement>(null);
+  const mergedRef = useMemo(() => mergeRefs(containerRef, forwardedRef), [forwardedRef]);
+
+  useWebGlMedia(containerRef, effect, 'container', 'WebGl.Container');
+
+  return (
+    <Element
+      as={as as ElementType<any>}
+      cssClassName="ex-web-gl-container"
+      ref={mergedRef}
+      aria-hidden
+      {...rest}
+    >
+      {children}
+    </Element>
+  );
+};
+
+WebGlContainer.displayName = 'WebGl.Container';

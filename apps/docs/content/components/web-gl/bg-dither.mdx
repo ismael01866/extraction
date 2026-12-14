@@ -1,0 +1,27 @@
+import { Image, WebGl } from 'extraction-ui';
+
+import { cfg } from './bg-dither';
+
+export const Component = (
+  <WebGl>
+    <WebGl.Canvas />
+    <WebGl.Image effect={[{ type: 'bg-dither' }]}>
+      <Image src='/images/assets/sample-2.webp' alt='sample-2' />
+    </WebGl.Image>
+  </WebGl>
+);
+export const Wrapper = ({ children }) => children;
+
+# Bg Dither
+
+<br />
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## API
+
+<Api config={cfg} />

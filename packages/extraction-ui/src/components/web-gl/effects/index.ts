@@ -1,4 +1,5 @@
 import { bgChromatic } from './bg-chromatic';
+import { bgDither } from './bg-dither';
 import { bgGlitch } from './bg-glitch';
 import { bgHalftone } from './bg-halftone';
 import { bgLiquid } from './bg-liquid';
@@ -12,10 +13,11 @@ import { cursorPixel } from './cursor-pixel';
 import { cursorRipple } from './cursor-ripple';
 
 export const effects = {
-  'background-chromatic': bgChromatic,
-  'background-glitch': bgGlitch,
-  'background-halftone': bgHalftone,
-  'background-liquid': bgLiquid,
+  'bg-chromatic': bgChromatic,
+  'bg-dither': bgDither,
+  'bg-glitch': bgGlitch,
+  'bg-halftone': bgHalftone,
+  'bg-liquid': bgLiquid,
   'cursor-chromatic': cursorChromatic,
   'cursor-dither': cursorDither,
   'cursor-glitch': cursorGlitch,

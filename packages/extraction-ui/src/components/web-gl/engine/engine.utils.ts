@@ -4,44 +4,87 @@ import type { MediaLayout, ResolvedEffect } from './engine.types';
 
 function parseHexColor(color: string): number | null {
   const hex = color.trim().replace(/^#/, '');
-  const normalized =
-    hex.length === 3 ? [...hex].map((channel) => channel.repeat(2)).join('') : hex;
+  const normalized = hex.length === 3 ? [...hex].map((channel) => channel.repeat(2)).join('') : hex;
 
   if (!/^[\da-f]{6}$/i.test(normalized)) return null;
 
   return Number.parseInt(normalized, 16);
 }
 
+function hasOwnNumber(
+  options: Record<string, number>,
+  name: string,
+  value: unknown,
+): value is number {
+  return typeof value === 'number' && Object.prototype.hasOwnProperty.call(options, name);
+}
+
+function copyNumericOptions(config: WebGlEffectConfig, options: Record<string, number>) {
+  Object.entries(config).forEach(([name, value]) => {
+    if (name === 'type') return;
+
+    if (hasOwnNumber(options, name, value)) {
+      options[name] = value;
+    }
+  });
+}
+
+function resolvePaletteOption(value: unknown, options: Record<string, number>) {
+  const colorNames = ['color0', 'color1', 'color2', 'color3', 'color4', 'color5'];
+  const defaultColor = 0xfcfcfc;
+  if (value === undefined || value === 'source' || (Array.isArray(value) && value.length === 0)) {
+    options.colorCount = -1;
+    colorNames.forEach((name) => {
+      options[name] = defaultColor;
+    });
+    return;
+  }
+
+  if (!Array.isArray(value)) return;
+
+  const sourceColors = value;
+  const colors = sourceColors
+    .slice(0, colorNames.length)
+    .map(parseHexColor)
+    .filter((color): color is number => color !== null);
+
+  if (colors.length === 0) {
+    colors.push(defaultColor);
+  }
+
+  options.colorCount = colors.length;
+  colorNames.forEach((name, index) => {
+    options[name] = colors[Math.min(index, colors.length - 1)];
+  });
+}
+
+function resolveStringOptions(
+  config: WebGlEffectConfig,
+  options: Record<string, number>,
+) {
+  const definition = effects[config.type];
+  const stringOptions = 'stringOptions' in definition ? definition.stringOptions : undefined;
+  if (!stringOptions) return;
+
+  Object.entries(stringOptions).forEach(([name, schema]) => {
+    const value = (config as Record<string, unknown>)[name];
+    if (schema === 'palette') {
+      resolvePaletteOption(value, options);
+      return;
+    }
+
+    if (typeof value !== 'string') return;
+    const color = parseHexColor(value);
+    if (color !== null) options[name] = color;
+  });
+}
+
 export function resolveEffects(configs: WebGlEffectConfig[]): ResolvedEffect[] {
   return configs.map((config) => {
     const definition = effects[config.type];
     const options: Record<string, number> = { ...definition.defaults };
-    const hasCanonicalDecay = Object.prototype.hasOwnProperty.call(config, 'decay');
-
-    Object.entries(config).forEach(([name, value]) => {
-      const isLegacyDecay =
-        (config.type === 'cursor-pixel' && name === 'trail') ||
-        (config.type === 'cursor-ripple' && name === 'decayRate');
-      const isLegacyExpand = config.type === 'cursor-ripple' && name === 'expandRate';
-
-      if ((isLegacyDecay && hasCanonicalDecay) || (isLegacyExpand && 'expand' in config)) return;
-
-      const optionName = isLegacyDecay ? 'decay' : isLegacyExpand ? 'expand' : name;
-
-      if (
-        optionName !== 'type' &&
-        typeof value === 'number' &&
-        Object.prototype.hasOwnProperty.call(options, optionName)
-      ) {
-        options[optionName] = value;
-      }
-    });
-
-    if (config.type === 'cursor-dither' && typeof config.color === 'string') {
-      const color = parseHexColor(config.color);
-
-      if (color !== null) options.color = color;
-    }
+    copyNumericOptions(config, options);
+    resolveStringOptions(config, options);
 
     return { id: config.type, definition, options };
   });
@@ -135,6 +178,23 @@ export function getTextLayout(element: HTMLElement, container: HTMLElement): Med
     uvScaleX: 1,
     uvScaleY: 1,
     ...getPositionLayout(elementRect, containerRect, container),
+    ...getStyleLayout(style),
+  };
+}
+
+export function getContainerLayout(element: HTMLElement): MediaLayout | null {
+  const rect = element.getBoundingClientRect();
+  if (!rect.width || !rect.height) return null;
+
+  const style = getComputedStyle(element);
+
+  return {
+    width: rect.width,
+    height: rect.height,
+    positionX: 0,
+    positionY: 0,
+    uvScaleX: 1,
+    uvScaleY: 1,
     ...getStyleLayout(style),
   };
 }

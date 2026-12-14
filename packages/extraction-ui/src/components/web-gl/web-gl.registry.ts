@@ -17,6 +17,8 @@ export function createWebGlRegistry() {
 
   return {
     register(element: HTMLElement, effect: WebGlEffectConfig[], target: MediaType) {
+      entries.get(element)?.unregister?.();
+
       const entry: Entry = { effect, target };
       entries.set(element, entry);
 

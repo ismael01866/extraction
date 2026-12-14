@@ -4,6 +4,63 @@ import { createTextureMediaLayer } from './engine.media';
 import type { MediaLayer, ResolvedEffect, SharedUniforms } from './engine.types';
 import { getTextLayout } from './engine.utils';
 
+type TextCanvasOptions = {
+  canvas: HTMLCanvasElement;
+  container: HTMLElement;
+  dpr: number;
+  element: HTMLElement;
+};
+
+function getTextPadding(style: CSSStyleDeclaration) {
+  return {
+    left:
+      (Number.parseFloat(style.paddingLeft) || 0) + (Number.parseFloat(style.borderLeftWidth) || 0),
+    right:
+      (Number.parseFloat(style.paddingRight) || 0) +
+      (Number.parseFloat(style.borderRightWidth) || 0),
+    top:
+      (Number.parseFloat(style.paddingTop) || 0) + (Number.parseFloat(style.borderTopWidth) || 0),
+  };
+}
+
+function getCanvasTextAlign(value: string): CanvasRenderingContext2D['textAlign'] {
+  if (
+    value === 'center' ||
+    value === 'left' ||
+    value === 'right' ||
+    value === 'start' ||
+    value === 'end'
+  ) {
+    return value;
+  }
+
+  return 'start';
+}
+
+function getBaselineOffset(
+  context: CanvasRenderingContext2D,
+  fontSize: number,
+  lineHeight: number,
+) {
+  const metrics = context.measureText('Hg');
+  const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.8;
+  const descent = metrics.actualBoundingBoxDescent || fontSize * 0.2;
+  return (lineHeight - ascent - descent) / 2 + ascent;
+}
+
+function getLineX(
+  align: CanvasRenderingContext2D['textAlign'],
+  direction: 'ltr' | 'rtl',
+  contentWidth: number,
+  left: number,
+) {
+  if (align === 'center') return left + contentWidth / 2;
+  if (align === 'right') return left + contentWidth;
+  if (align === 'start' && direction === 'rtl') return left + contentWidth;
+  if (align === 'end' && direction === 'ltr') return left + contentWidth;
+  return left;
+}
+
 export function createTextMediaLayer({
   container,
   dpr,
@@ -46,17 +103,7 @@ export function createTextMediaLayer({
   });
 }
 
-function drawTextCanvas({
-  canvas,
-  container,
-  dpr,
-  element,
-}: {
-  canvas: HTMLCanvasElement;
-  container: HTMLElement;
-  dpr: number;
-  element: HTMLElement;
-}) {
+function drawTextCanvas({ canvas, container, dpr, element }: TextCanvasOptions) {
   const layout = getTextLayout(element, container);
   if (!layout) return;
 
@@ -76,49 +123,20 @@ function drawTextCanvas({
   context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
   context.fillStyle = style.color;
   context.textBaseline = 'alphabetic';
+
   const direction = style.direction === 'rtl' ? 'rtl' : 'ltr';
   context.direction = direction;
   context.textAlign = getCanvasTextAlign(style.textAlign);
 
-  const left =
-    (Number.parseFloat(style.paddingLeft) || 0) + (Number.parseFloat(style.borderLeftWidth) || 0);
-  const right =
-    (Number.parseFloat(style.paddingRight) || 0) + (Number.parseFloat(style.borderRightWidth) || 0);
-  const top =
-    (Number.parseFloat(style.paddingTop) || 0) + (Number.parseFloat(style.borderTopWidth) || 0);
-  const contentWidth = Math.max(1, layout.width - left - right);
+  const padding = getTextPadding(style);
+  const contentWidth = Math.max(1, layout.width - padding.left - padding.right);
   const lines = wrapText(context, text, contentWidth);
-  const metrics = context.measureText('Hg');
-  const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.8;
-  const descent = metrics.actualBoundingBoxDescent || fontSize * 0.2;
-  const baselineOffset = (lineHeight - ascent - descent) / 2 + ascent;
+  const baselineOffset = getBaselineOffset(context, fontSize, lineHeight);
 
   lines.forEach((line, index) => {
-    let x = left;
-    if (context.textAlign === 'center') x += contentWidth / 2;
-    if (
-      context.textAlign === 'right' ||
-      (context.textAlign === 'start' && direction === 'rtl') ||
-      (context.textAlign === 'end' && direction === 'ltr')
-    ) {
-      x += contentWidth;
-    }
-    context.fillText(line, x, top + baselineOffset + index * lineHeight);
+    const x = getLineX(context.textAlign, direction, contentWidth, padding.left);
+    context.fillText(line, x, padding.top + baselineOffset + index * lineHeight);
   });
-}
-
-function getCanvasTextAlign(value: string): CanvasRenderingContext2D['textAlign'] {
-  if (
-    value === 'center' ||
-    value === 'left' ||
-    value === 'right' ||
-    value === 'start' ||
-    value === 'end'
-  ) {
-    return value;
-  }
-
-  return 'start';
 }
 
 function wrapText(context: CanvasRenderingContext2D, text: string, maxWidth: number) {

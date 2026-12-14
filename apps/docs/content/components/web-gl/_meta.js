@@ -5,6 +5,9 @@ export default {
   'bg-chromatic': {
     title: 'Bg Chromatic',
   },
+  'bg-dither': {
+    title: 'Bg Dither',
+  },
   'bg-glitch': {
     title: 'Bg Glitch',
   },
