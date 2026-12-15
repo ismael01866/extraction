@@ -1,0 +1,74 @@
+import { WebGL } from 'extraction-ui';
+
+import {
+  webGLCanvasCfg,
+  webGLCfg,
+  webGLEffectCfg,
+  webGLFillCfg,
+  webGLImageCfg,
+  webGLTextCfg,
+} from './web-gl';
+
+export const Component = (
+  <WebGL>
+    <WebGL.Canvas />
+    <WebGL.Image
+      src='/images/assets/sample-2.webp'
+      alt='Sample'
+      effect={[{ type: 'cursor-liquid' }]}
+    />
+  </WebGL>
+);
+
+export const Wrapper = ({ children }) => children;
+
+# WebGL
+
+Todo description...
+
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+```tsx
+<WebGL.Image
+  src='/images/assets/sample-2.webp'
+  alt='Sample'
+  effect={[{ type: 'bg-chromatic', strength: 8 }, { type: 'cursor-lens' }]}
+/>
+```
+
+## API
+
+### WebGL
+
+<Api config={webGLCfg} />
+
+### WebGL.Canvas
+
+<Api config={webGLCanvasCfg} />
+
+### WebGL.Image
+
+For cross-origin images, set `crossOrigin='anonymous'` before `src`. The image server must allow cross-origin access for WebGL to sample it:
+
+```tsx
+<WebGL.Image crossOrigin='anonymous' src='https://example.com/image.jpg' alt='Example' />
+```
+
+<Api config={webGLImageCfg} />
+
+### WebGL.Text
+
+<Api config={webGLTextCfg} />
+
+### WebGL.Fill
+
+<Api config={webGLFillCfg} />
+
+### WebGL.Effect
+
+<Api config={webGLEffectCfg} />

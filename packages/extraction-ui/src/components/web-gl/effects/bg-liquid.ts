@@ -1,6 +1,7 @@
-import { defineWebGlEffect } from './define-effect';
+import { defineWebGLEffect } from './define-effect';
 
 const DEFAULTS = {
+  angle: 0,
   speed: 1,
   strength: 8,
 } as const;
@@ -22,6 +23,11 @@ const SHADER = /* glsl */ `
   );
 
   vec2 flowDirection = vec2(horizontalWave, verticalWave);
+  float angle = radians(u_angle);
+  flowDirection = vec2(
+    flowDirection.x * cos(angle) - flowDirection.y * sin(angle),
+    flowDirection.x * sin(angle) + flowDirection.y * cos(angle)
+  );
 
   vec2 displacement =
     flowDirection *
@@ -32,7 +38,7 @@ const SHADER = /* glsl */ `
   return clamp(uv + displacement, 0.0, 1.0);
 `;
 
-export const bgLiquid = defineWebGlEffect({
+export const bgLiquid = defineWebGLEffect({
   animated: 'always',
   glsl: SHADER,
   defaults: DEFAULTS,

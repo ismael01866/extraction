@@ -2,13 +2,13 @@
 
 import { type RefObject, useContext, useEffect, useRef, useState } from 'react';
 
-import { MediaType } from './engine/engine.types';
-import { WebGlContext } from './web-gl.context';
-import { createWebGlRegistry } from './web-gl.registry';
-import { WebGlEffectConfig } from './web-gl.types';
+import { LayerType } from './engine/engine.types';
+import { WebGLContext } from './web-gl.context';
+import { createWebGLRegistry } from './web-gl.registry';
+import { WebGLEffectConfig } from './web-gl.types';
 
-export function useWebGl(containerRef: RefObject<HTMLElement | null>) {
-  const [registry] = useState(createWebGlRegistry);
+export function useWebGL(containerRef: RefObject<HTMLElement | null>) {
+  const [registry] = useState(createWebGLRegistry);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null);
 
@@ -22,7 +22,7 @@ export function useWebGl(containerRef: RefObject<HTMLElement | null>) {
     let loading = false;
     let disposed = false;
 
-    let engine: ReturnType<typeof import('./engine/engine').createWebGlEngine> | undefined;
+    let engine: ReturnType<typeof import('./engine/engine').createWebGLEngine> | undefined;
 
     const stop = () => {
       registry.detach();
@@ -36,19 +36,19 @@ export function useWebGl(containerRef: RefObject<HTMLElement | null>) {
       loading = true;
 
       import('./engine/engine')
-        .then(({ createWebGlEngine }) => {
+        .then(({ createWebGLEngine }) => {
           loading = false;
 
           if (disposed || motionPreference.matches) return;
 
-          engine = createWebGlEngine({ container, canvas });
+          engine = createWebGLEngine({ container, canvas });
           registry.attach(engine);
         })
         .catch((error) => {
           loading = false;
 
           // eslint-disable-next-line no-console
-          console.warn('[WebGl] Could not start; media remains in the DOM.', error);
+          console.warn('[WebGL] Could not start; media remains in the DOM.', error);
         });
     };
 
@@ -74,16 +74,16 @@ export function useWebGl(containerRef: RefObject<HTMLElement | null>) {
   return { ...registry, canvasRef, setCanvas };
 }
 
-export function useWebGlMedia(
+export function useWebGLMedia(
   ref: { current: HTMLElement | null },
-  effect: WebGlEffectConfig[],
-  target: MediaType,
+  effect: WebGLEffectConfig[],
+  target: LayerType,
   name: string,
 ) {
-  const webGl = useContext(WebGlContext);
+  const webGL = useContext(WebGLContext);
 
-  if (!webGl) {
-    throw new Error(`${name} must be rendered inside WebGl`);
+  if (!webGL) {
+    throw new Error(`${name} must be rendered inside WebGL`);
   }
 
   const effectKey = JSON.stringify(effect);
@@ -95,15 +95,15 @@ export function useWebGlMedia(
     const element = ref.current;
     if (!element) return;
 
-    webGl.register(element, latestEffect.current, target);
-    return () => webGl.unregister(element);
-  }, [webGl, target]);
+    webGL.register(element, latestEffect.current, target);
+    return () => webGL.unregister(element);
+  }, [webGL, target]);
 
   useEffect(() => {
     const element = ref.current;
 
     if (element) {
-      webGl.update(element, latestEffect.current);
+      webGL.update(element, latestEffect.current);
     }
-  }, [webGl, effectKey, target]);
+  }, [webGL, effectKey, target]);
 }

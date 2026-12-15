@@ -1,4 +1,4 @@
-import { defineWebGlEffect } from './define-effect';
+import { defineWebGLEffect } from './define-effect';
 
 const DEFAULTS = {
   angle: 0,
@@ -20,7 +20,6 @@ const PALETTE_HELPERS = (index: number) => {
       (name, slot) => `if (index < ${slot + 0.5}) return bgDitherDecodeColor${index}(u_${name});`,
     )
     .join('\n    ');
-
   const fallbackColor = colorSlots[colorSlots.length - 1] ?? 'bg';
 
   return /* glsl */ `
@@ -145,7 +144,7 @@ const SHADER_COLOR = /* glsl */ `
   ${SHADER_DITHER_PATTERN}
 `;
 
-export const bgDither = defineWebGlEffect({
+export const bgDither = defineWebGLEffect({
   helpers: PALETTE_HELPERS,
   glsl: SHADER,
   color: SHADER_COLOR,

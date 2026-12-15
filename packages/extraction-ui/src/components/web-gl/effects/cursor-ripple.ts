@@ -1,5 +1,5 @@
 import { POINTER_TRAIL_POINT_COUNT } from '../engine/engine.constants';
-import { defineWebGlEffect } from './define-effect';
+import { defineWebGLEffect } from './define-effect';
 
 const DEFAULTS = {
   decay: 1,
@@ -30,7 +30,7 @@ const SHADER_COORDINATES = /* glsl */ `
 
 const SHADER_DISPLACEMENT = /* glsl */ `
     float splatRadius = max(radius * (0.35 + point.z * u_expand), 1.0);
-    float distance = sqrt(distanceSquared) / splatRadius;
+    float distance = distanceToPointer / splatRadius;
     float ringWidth = clamp(softness / splatRadius, 0.08, 0.9);
 
     float ring = max(1.0 - abs(distance - 0.7) / ringWidth, 0.0);
@@ -53,7 +53,7 @@ const SHADER = /* glsl */ `
   return clamp(uv + trailOffset, 0.0, 1.0);
 `;
 
-export const cursorRipple = defineWebGlEffect({
+export const cursorRipple = defineWebGLEffect({
   usesPointerTrail: true,
   glsl: SHADER,
   defaults: DEFAULTS,

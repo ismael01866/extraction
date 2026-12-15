@@ -1,22 +1,22 @@
-import type { createWebGlEngine } from './engine/engine';
-import type { MediaType } from './engine/engine.types';
-import type { WebGlEffectConfig } from './web-gl.types';
+import type { createWebGLEngine } from './engine/engine';
+import type { LayerType } from './engine/engine.types';
+import type { WebGLEffectConfig } from './web-gl.types';
 
-type Engine = ReturnType<typeof createWebGlEngine>;
+type Engine = ReturnType<typeof createWebGLEngine>;
 
 type Entry = {
-  effect: WebGlEffectConfig[];
-  target: MediaType;
+  effect: WebGLEffectConfig[];
+  target: LayerType;
   unregister?: () => void;
-  update?: (effect: WebGlEffectConfig[]) => void;
+  update?: (effect: WebGLEffectConfig[]) => void;
 };
 
-export function createWebGlRegistry() {
+export function createWebGLRegistry() {
   let engine: Engine | null = null;
   const entries = new Map<HTMLElement, Entry>();
 
   return {
-    register(element: HTMLElement, effect: WebGlEffectConfig[], target: MediaType) {
+    register(element: HTMLElement, effect: WebGLEffectConfig[], target: LayerType) {
       entries.get(element)?.unregister?.();
 
       const entry: Entry = { effect, target };
@@ -29,7 +29,7 @@ export function createWebGlRegistry() {
       }
     },
 
-    update(element: HTMLElement, effect: WebGlEffectConfig[]) {
+    update(element: HTMLElement, effect: WebGLEffectConfig[]) {
       const entry = entries.get(element);
       if (!entry) return;
       entry.effect = effect;

@@ -111,10 +111,12 @@ export const wrapUsageElement = ({ usage, wrapper }) => {
   <Code>
     {props.serializedCode ||
       reactElementToJSXString(
-        wrapUsageElement({
-          usage: props.components.usage,
-          wrapper: props.components.wrapper,
-        }),
+        props.codeUsageOnly
+          ? props.components.usage
+          : wrapUsageElement({
+              usage: props.components.usage,
+              wrapper: props.components.wrapper,
+            }),
         {
           displayName: (element) =>
             getDisplayName(element) || props.displayName,

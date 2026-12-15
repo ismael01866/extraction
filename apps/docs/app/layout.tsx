@@ -42,6 +42,10 @@ const DOCUMENTATION = [
     href: '/components/overview/introduction',
   },
   {
+    label: 'WebGL',
+    href: '/web-gl/overview/introduction',
+  },
+  {
     label: 'Theming',
     href: '/theming/colors/palettes',
   },

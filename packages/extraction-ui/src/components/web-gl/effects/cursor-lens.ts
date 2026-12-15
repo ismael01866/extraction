@@ -1,4 +1,4 @@
-import { defineWebGlEffect } from './define-effect';
+import { defineWebGLEffect } from './define-effect';
 
 const DEFAULTS = {
   magnification: 1.2,
@@ -37,7 +37,7 @@ const SHADER = /* glsl */ `
   return clamp(mix(uv, magnifiedUv, falloff), 0.0, 1.0);
 `;
 
-export const cursorLens = defineWebGlEffect({
+export const cursorLens = defineWebGLEffect({
   glsl: SHADER,
   defaults: DEFAULTS,
 });

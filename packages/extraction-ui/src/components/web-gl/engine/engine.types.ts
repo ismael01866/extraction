@@ -1,6 +1,9 @@
+import type { Transform } from 'ogl';
+
 import type { effects } from '../effects';
 
 export type MediaType = 'container' | 'image' | 'text';
+export type LayerType = MediaType | 'effect';
 
 export type ResolvedEffect = {
   id: keyof typeof effects;
@@ -55,6 +58,7 @@ export type MediaLayout = {
 };
 
 export type MediaLayer = {
+  mesh: Transform;
   source: string;
   updateLayout(): void;
   updateEffects(effects: ResolvedEffect[]): void;

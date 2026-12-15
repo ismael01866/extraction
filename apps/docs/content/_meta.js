@@ -7,6 +7,10 @@ export default {
     type: 'page',
     title: 'Components',
   },
+  'web-gl': {
+    type: 'page',
+    title: 'WebGL',
+  },
   theming: {
     type: 'page',
     title: 'Theming',

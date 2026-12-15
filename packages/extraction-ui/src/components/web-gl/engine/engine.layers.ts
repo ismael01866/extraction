@@ -1,10 +1,12 @@
 import type { Renderer, Transform } from 'ogl';
 
-import type { WebGlEffectConfig } from '../web-gl.types';
+import type { WebGLEffectConfig } from '../web-gl.types';
+import { WEB_GL_STATE_ATTRIBUTE } from './engine.constants';
 import { createImageMediaLayer, createProceduralMediaLayer } from './engine.media';
 import { createTextMediaLayer } from './engine.text';
 import type {
   FramePointer,
+  LayerType,
   MediaLayer,
   MediaType,
   ResolvedEffect,
@@ -13,6 +15,7 @@ import type {
 import { resolveEffects } from './engine.utils';
 
 type EffectLayer = {
+  configuredEffects: ResolvedEffect[];
   disposed: boolean;
   effects: ResolvedEffect[];
   element: HTMLElement;
@@ -20,11 +23,17 @@ type EffectLayer = {
   mutationObserver: MutationObserver;
   pending: boolean;
   resizeObserver: ResizeObserver;
-  target: MediaType;
+  target: LayerType;
 };
 
-const STATE_ATTRIBUTE = 'data-web-gl-state';
 const TARGET_ATTRIBUTE = 'data-web-gl-target';
+
+function compareDocumentOrder(left: HTMLElement, right: HTMLElement) {
+  const position = left.compareDocumentPosition(right);
+  if (position & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+  if (position & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+  return 0;
+}
 
 function getImageElement(element: HTMLElement): HTMLImageElement | null {
   if (element instanceof HTMLImageElement) return element;
@@ -59,6 +68,22 @@ export function createLayerManager({
   const layers = new Set<EffectLayer>();
   let destroyed = false;
 
+  const getOrderedLayers = () =>
+    [...layers].sort((left, right) => compareDocumentOrder(left.element, right.element));
+
+  const syncSceneOrder = () => {
+    const meshOrder = new Map<Transform, number>();
+    getOrderedLayers().forEach((layer, index) => {
+      if (layer.media) meshOrder.set(layer.media.mesh, index);
+    });
+
+    scene.children.sort((left, right) => {
+      const leftOrder = meshOrder.get(left) ?? Number.MAX_SAFE_INTEGER;
+      const rightOrder = meshOrder.get(right) ?? Number.MAX_SAFE_INTEGER;
+      return leftOrder - rightOrder;
+    });
+  };
+
   const syncEffectRequirements = () => {
     let hasContinuousAnimation = false;
     let hasBackgroundAnimation = false;
@@ -66,7 +91,7 @@ export function createLayerManager({
     let needsSampledTrail = false;
 
     layers.forEach((layer) => {
-      layer.effects.forEach((effect) => {
+      layer.configuredEffects.forEach((effect) => {
         hasContinuousAnimation ||=
           effect.definition.animated === true && effect.options.speed !== 0;
         hasBackgroundAnimation ||=
@@ -80,6 +105,29 @@ export function createLayerManager({
     setBackgroundAnimation(hasBackgroundAnimation);
     setSampledTrailEnabled(needsSampledTrail);
     setPointerTrailEnabled(needsPointerTrail);
+  };
+
+  const syncLayerEffects = () => {
+    const orderedLayers = getOrderedLayers();
+
+    orderedLayers.forEach((layer, index) => {
+      if (layer.target === 'effect') return;
+
+      const nextEffects = orderedLayers.slice(index).flatMap((stage) => stage.configuredEffects);
+      const effectsChanged =
+        nextEffects.length !== layer.effects.length ||
+        nextEffects.some((effect, effectIndex) => effect.id !== layer.effects[effectIndex]?.id);
+
+      layer.effects = nextEffects;
+      if (!effectsChanged) {
+        layer.media?.updateEffects(nextEffects);
+        return;
+      }
+
+      layer.media?.dispose();
+      layer.media = null;
+      refreshMedia(layer);
+    });
   };
 
   const removeLayer = (layer: EffectLayer) => {
@@ -97,11 +145,15 @@ export function createLayerManager({
     }
 
     layers.delete(layer);
-    syncEffectRequirements();
+    if (!destroyed) {
+      syncEffectRequirements();
+      syncLayerEffects();
+    }
     invalidate();
   };
 
-  const getMediaSource = (target: MediaType, element: HTMLElement) => {
+  const getMediaSource = (target: LayerType, element: HTMLElement) => {
+    if (target === 'effect') return '';
     if (target === 'container') return 'procedural';
 
     if (target === 'text') {
@@ -145,6 +197,8 @@ export function createLayerManager({
 
   const createMediaLayer = (layer: EffectLayer, source: string): MediaLayer | null => {
     const { element, target, effects } = layer;
+
+    if (target === 'effect') return null;
 
     if (target === 'container') {
       return createProceduralMediaLayer({
@@ -191,6 +245,8 @@ export function createLayerManager({
 
     const { element, target } = layer;
 
+    if (target === 'effect') return;
+
     const source = getMediaSource(target, element);
     if (!source) return;
 
@@ -204,14 +260,15 @@ export function createLayerManager({
       media = createMediaLayer(layer, source);
       if (!media) return;
 
-      renderNow();
       layer.media = media;
+      syncSceneOrder();
+      renderNow();
       const stateElement = target === 'image' ? getImageElement(element) : element;
-      stateElement?.setAttribute(STATE_ATTRIBUTE, 'ready');
+      stateElement?.setAttribute(WEB_GL_STATE_ATTRIBUTE, 'ready');
     } catch (error) {
       media?.dispose();
       // eslint-disable-next-line no-console
-      console.warn(`[WebGl] Could not render this ${target} source; leaving it in the DOM.`, error);
+      console.warn(`[WebGL] Could not render this ${target} source; leaving it in the DOM.`, error);
     } finally {
       layer.pending = false;
       if (!destroyed && !layer.disposed && source !== getMediaSource(target, element)) {
@@ -245,11 +302,13 @@ export function createLayerManager({
     });
   };
 
-  const createLayer = (element: HTMLElement, effects: ResolvedEffect[], target: MediaType) => {
+  const createLayer = (element: HTMLElement, configs: WebGLEffectConfig[], target: LayerType) => {
+    const configuredEffects = resolveEffects(configs);
     const layer: EffectLayer = {
       element,
       target,
-      effects,
+      configuredEffects,
+      effects: configuredEffects,
       media: null,
       pending: false,
       mutationObserver: new MutationObserver(() => refreshMedia(layer)),
@@ -272,40 +331,27 @@ export function createLayerManager({
     layer.resizeObserver.observe(element);
     layers.add(layer);
     syncEffectRequirements();
+    syncLayerEffects();
 
-    refreshMedia(layer);
+    if (target !== 'effect') refreshMedia(layer);
 
     return layer;
   };
 
-  const updateLayer = (layer: EffectLayer, configs: WebGlEffectConfig[]) => {
-    const nextEffects = resolveEffects(configs);
-    const effectsChanged =
-      nextEffects.length !== layer.effects.length ||
-      nextEffects.some((effect, index) => effect.id !== layer.effects[index]?.id);
-
-    layer.effects = nextEffects;
+  const updateLayer = (layer: EffectLayer, configs: WebGLEffectConfig[]) => {
+    layer.configuredEffects = resolveEffects(configs);
     syncEffectRequirements();
-
-    if (effectsChanged) {
-      layer.media?.dispose();
-      layer.media = null;
-      refreshMedia(layer);
-
-      return;
-    }
-
-    layer.media?.updateEffects(nextEffects);
+    syncLayerEffects();
     invalidate();
   };
 
   document.fonts?.addEventListener('loadingdone', onFontsLoaded);
 
   return {
-    register(element: HTMLElement, configs: WebGlEffectConfig[], target: MediaType) {
-      const layer = createLayer(element, resolveEffects(configs), target);
+    register(element: HTMLElement, configs: WebGLEffectConfig[], target: LayerType) {
+      const layer = createLayer(element, configs, target);
       return {
-        update: (next: WebGlEffectConfig[]) => updateLayer(layer, next),
+        update: (next: WebGLEffectConfig[]) => updateLayer(layer, next),
         unregister: () => removeLayer(layer),
       };
     },

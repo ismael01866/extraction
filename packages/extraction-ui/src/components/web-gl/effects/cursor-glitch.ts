@@ -1,5 +1,5 @@
 import { SHADER_PHASE } from './bg-glitch';
-import { defineWebGlEffect } from './define-effect';
+import { defineWebGLEffect } from './define-effect';
 
 const DEFAULTS = {
   band: 20,
@@ -44,7 +44,7 @@ const SHADER_COLOR = /* glsl */ `
   }
 `;
 
-export const cursorGlitch = defineWebGlEffect({
+export const cursorGlitch = defineWebGLEffect({
   animated: true,
   glsl: SHADER,
   color: SHADER_COLOR,

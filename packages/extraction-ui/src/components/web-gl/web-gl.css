@@ -10,7 +10,11 @@
     @apply z-1 pointer-events-none absolute inset-0 size-full;
   }
 
-  .ex-web-gl-container {
+  .ex-web-gl-fill {
+    @apply pointer-events-none absolute inset-0;
+  }
+
+  .ex-web-gl-effect {
     @apply pointer-events-none absolute inset-0;
   }
 

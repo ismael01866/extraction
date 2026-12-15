@@ -65,14 +65,104 @@ describe('composeProgram', () => {
     expect(program.uniforms.u_fx0_pixel.value).toBe(6);
     expect(program.uniforms.u_fx0_bg.value).toBe(0x010203);
     expect(program.uniforms.u_fx0_bgOpacity.value).toBe(1);
-    expect(program.fragment).toContain('float backgroundWeight = (1.0 - ditheredLuminance) * amount');
+    expect(program.fragment).toContain(
+      'float backgroundWeight = (1.0 - ditheredLuminance) * amount',
+    );
     expect(program.fragment).toContain('clamp(u_fx0_bgOpacity, 0.0, 1.0)');
   });
 
-  it('resolves background dither bg and bgOpacity options', () => {
+  it('composes a flowing gradient background with configurable colors', () => {
     const effects = resolveEffects([
-      { type: 'bg-dither', bg: '#123456', bgOpacity: 0.25 },
+      {
+        type: 'bg-flow',
+        colors: ['#123456', '#abcdef'],
+        speed: 2,
+        distortion: 1.25,
+        seed: 7,
+      },
     ]);
+    const program = composeProgram(effects);
+
+    expect(program.fragment).toContain('bgFlowNoise0');
+    expect(program.fragment).toContain('u_mediaKind > 0.5');
+    expect(program.fragment).toContain('bgFlowPalette0');
+    expect(program.uniforms.u_fx0_colorCount.value).toBe(2);
+    expect(program.uniforms.u_fx0_color0.value).toBe(0x123456);
+    expect(program.uniforms.u_fx0_color1.value).toBe(0xabcdef);
+    expect(program.uniforms.u_fx0_speed.value).toBe(2);
+    expect(program.uniforms.u_fx0_distortion.value).toBe(1.25);
+    expect(program.uniforms.u_fx0_seed.value).toBe(7);
+  });
+
+  it('lets cursor liquid distort a flowing gradient', () => {
+    const effects = resolveEffects([{ type: 'bg-flow' }, { type: 'cursor-liquid' }]);
+    const program = composeProgram(effects);
+
+    expect(program.fragment).toContain('uv = fx1(uv, pointer, size, u_time, u_presence);');
+    expect(program.fragment).toContain('(uv - 0.5) * vec2(size.x / max(size.y, 1.0), 1.0)');
+  });
+
+  it('uses a grayscale gradient when no flowing-gradient palette is provided', () => {
+    const effects = resolveEffects([{ type: 'bg-flow' }]);
+    const program = composeProgram(effects);
+
+    expect(program.uniforms.u_fx0_colorCount.value).toBe(-1);
+    expect(program.fragment).toContain('vec3 gradientColor = vec3(palettePosition);');
+  });
+
+  it('composes background chromatic angle in degrees', () => {
+    const effects = resolveEffects([{ type: 'bg-chromatic', angle: 90 }]);
+    const program = composeProgram(effects);
+
+    expect(program.fragment).toContain('uniform float u_fx0_angle;');
+    expect(program.fragment).toContain('float angle = radians(u_fx0_angle);');
+    expect(program.uniforms.u_fx0_angle.value).toBe(90);
+  });
+
+  it('composes background halftone angle and contrast', () => {
+    const effects = resolveEffects([{ type: 'bg-halftone', angle: 45, contrast: 1.5 }]);
+    const program = composeProgram(effects);
+
+    expect(program.fragment).toContain('uniform float u_fx0_angle;');
+    expect(program.fragment).toContain('uniform float u_fx0_contrast;');
+    expect(program.fragment).toContain('float halftoneAngle = u_fx0_angle;');
+    expect(program.fragment).toContain('float halftoneContrast = u_fx0_contrast;');
+    expect(program.uniforms.u_fx0_angle.value).toBe(45);
+    expect(program.uniforms.u_fx0_contrast.value).toBe(1.5);
+  });
+
+  it('composes background glitch angle', () => {
+    const effects = resolveEffects([{ type: 'bg-glitch', angle: 45 }]);
+    const program = composeProgram(effects);
+
+    expect(program.fragment).toContain('uniform float u_fx0_angle;');
+    expect(program.fragment).toContain('float angle = radians(u_fx0_angle);');
+    expect(program.uniforms.u_fx0_angle.value).toBe(45);
+  });
+
+  it('composes background liquid angle', () => {
+    const effects = resolveEffects([{ type: 'bg-liquid', angle: 90 }]);
+    const program = composeProgram(effects);
+
+    expect(program.fragment).toContain('uniform float u_fx0_angle;');
+    expect(program.fragment).toContain('float angle = radians(u_fx0_angle);');
+    expect(program.uniforms.u_fx0_angle.value).toBe(90);
+  });
+
+  it('composes an animated background wave', () => {
+    const effects = resolveEffects([{ type: 'bg-wave', angle: 45, frequency: 5 }]);
+    const program = composeProgram(effects);
+
+    expect(program.fragment).toContain('uniform float u_fx0_frequency;');
+    expect(program.fragment).toContain('dot(position, direction) / max(2.0 * extent, 1.0)');
+    expect(program.fragment).toContain('- time * u_fx0_speed');
+    expect(program.uniforms.u_fx0_angle.value).toBe(45);
+    expect(program.uniforms.u_fx0_frequency.value).toBe(5);
+    expect(program.uniforms.u_fx0_strength.value).toBe(8);
+  });
+
+  it('resolves background dither bg and bgOpacity options', () => {
+    const effects = resolveEffects([{ type: 'bg-dither', bg: '#123456', bgOpacity: 0.25 }]);
     const program = composeProgram(effects);
 
     expect(program.uniforms.u_fx0_bg.value).toBe(0x123456);

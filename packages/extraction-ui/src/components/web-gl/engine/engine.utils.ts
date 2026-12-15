@@ -1,5 +1,5 @@
 import { effects } from '../effects';
-import type { WebGlEffectConfig } from '../web-gl.types';
+import type { WebGLEffectConfig } from '../web-gl.types';
 import type { MediaLayout, ResolvedEffect } from './engine.types';
 
 function parseHexColor(color: string): number | null {
@@ -19,7 +19,7 @@ function hasOwnNumber(
   return typeof value === 'number' && Object.prototype.hasOwnProperty.call(options, name);
 }
 
-function copyNumericOptions(config: WebGlEffectConfig, options: Record<string, number>) {
+function copyNumericOptions(config: WebGLEffectConfig, options: Record<string, number>) {
   Object.entries(config).forEach(([name, value]) => {
     if (name === 'type') return;
 
@@ -58,10 +58,7 @@ function resolvePaletteOption(value: unknown, options: Record<string, number>) {
   });
 }
 
-function resolveStringOptions(
-  config: WebGlEffectConfig,
-  options: Record<string, number>,
-) {
+function resolveStringOptions(config: WebGLEffectConfig, options: Record<string, number>) {
   const definition = effects[config.type];
   const stringOptions = 'stringOptions' in definition ? definition.stringOptions : undefined;
   if (!stringOptions) return;
@@ -79,7 +76,7 @@ function resolveStringOptions(
   });
 }
 
-export function resolveEffects(configs: WebGlEffectConfig[]): ResolvedEffect[] {
+export function resolveEffects(configs: WebGLEffectConfig[]): ResolvedEffect[] {
   return configs.map((config) => {
     const definition = effects[config.type];
     const options: Record<string, number> = { ...definition.defaults };

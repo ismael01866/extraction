@@ -1,5 +1,5 @@
 import { SAMPLED_TRAIL_LIFETIME, SAMPLED_TRAIL_POINT_COUNT } from '../engine/engine.constants';
-import { defineWebGlEffect } from './define-effect';
+import { defineWebGLEffect } from './define-effect';
 
 const DEFAULTS = {
   color: -1,
@@ -98,7 +98,7 @@ const SHADER_COLOR = /* glsl */ `
   ${SHADER_DITHER}
 `;
 
-export const cursorDither = defineWebGlEffect({
+export const cursorDither = defineWebGLEffect({
   usesSampledTrail: true,
   glsl: SHADER,
   color: SHADER_COLOR,

@@ -1,22 +1,4 @@
 export default {
-  'web-gl': {
-    title: 'WebGl',
-  },
-  'bg-chromatic': {
-    title: 'Bg Chromatic',
-  },
-  'bg-dither': {
-    title: 'Bg Dither',
-  },
-  'bg-glitch': {
-    title: 'Bg Glitch',
-  },
-  'bg-halftone': {
-    title: 'Bg Halftone',
-  },
-  'bg-liquid': {
-    title: 'Bg Liquid',
-  },
   'cursor-chromatic': {
     title: 'Cursor Chromatic',
   },

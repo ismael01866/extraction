@@ -1,14 +1,16 @@
-import { WebGl } from 'extraction-ui';
+import { WebGL } from 'extraction-ui';
 
 import { cfg } from './bg-liquid';
 
 export const Component = (
-  <WebGl>
-    <WebGl.Canvas />
-    <WebGl.Image effect={[{ type: 'bg-liquid' }]}>
-      <img src='/images/assets/sample-2.webp' alt='sample-2' />
-    </WebGl.Image>
-  </WebGl>
+  <WebGL>
+    <WebGL.Canvas />
+    <WebGL.Image
+      src='/images/assets/sample-2.webp'
+      alt='sample-2'
+      effect={[{ type: 'bg-liquid' }]}
+    />
+  </WebGL>
 );
 
 export const Wrapper = ({ children }) => children;

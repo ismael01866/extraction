@@ -1,4 +1,4 @@
-import { defineWebGlEffect } from './define-effect';
+import { defineWebGLEffect } from './define-effect';
 
 const DEFAULTS = {
   radius: 100,
@@ -27,7 +27,7 @@ const SHADER_COLOR = /* glsl */ `
   color.b += texture2D(t_map, clamp(uv - chromaticOffset, 0.0, 1.0)).b - originalColor.b;
 `;
 
-export const cursorChromatic = defineWebGlEffect({
+export const cursorChromatic = defineWebGLEffect({
   glsl: SHADER,
   color: SHADER_COLOR,
   defaults: DEFAULTS,

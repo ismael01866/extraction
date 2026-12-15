@@ -1,5 +1,5 @@
 import { POINTER_TRAIL_LIFETIME, POINTER_TRAIL_POINT_COUNT } from '../engine/engine.constants';
-import { defineWebGlEffect } from './define-effect';
+import { defineWebGLEffect } from './define-effect';
 
 const DEFAULTS = {
   decay: 0.9,
@@ -51,7 +51,7 @@ const SHADER = /* glsl */ `
   return clamp(uv + offset / max(size, vec2(1.0)) * u_uvScale, 0.0, 1.0);
 `;
 
-export const cursorLiquid = defineWebGlEffect({
+export const cursorLiquid = defineWebGLEffect({
   usesPointerTrail: true,
   glsl: SHADER,
   defaults: DEFAULTS,

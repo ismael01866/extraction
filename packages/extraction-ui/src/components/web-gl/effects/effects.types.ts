@@ -20,10 +20,20 @@ type BgLiquidEffect = {
   type: 'bg-liquid';
 } & NumericOptions<'bg-liquid'>;
 
+type BgWaveEffect = {
+  type: 'bg-wave';
+} & NumericOptions<'bg-wave'>;
+
 type BgDitherEffect = {
   type: 'bg-dither';
 } & Omit<NumericOptions<'bg-dither'>, 'bg'> & {
     bg?: string;
+    colors?: string[] | 'source';
+  };
+
+type BgFlowEffect = {
+  type: 'bg-flow';
+} & NumericOptions<'bg-flow'> & {
     colors?: string[] | 'source';
   };
 
@@ -61,12 +71,14 @@ type CursorRippleEffect = {
   type: 'cursor-ripple';
 } & NumericOptions<'cursor-ripple'>;
 
-export type WebGlEffectConfig =
+export type WebGLEffectConfig =
   | BgChromaticEffect
   | BgDitherEffect
+  | BgFlowEffect
   | BgGlitchEffect
   | BgHalftoneEffect
   | BgLiquidEffect
+  | BgWaveEffect
   | CursorChromaticEffect
   | CursorDitherEffect
   | CursorGlitchEffect

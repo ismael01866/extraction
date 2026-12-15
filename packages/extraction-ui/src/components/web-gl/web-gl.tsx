@@ -6,50 +6,51 @@ import './web-gl.css';
 
 import { mergeRefs } from '../../utils';
 import { Element } from '../element';
-import { WebGlContext } from './web-gl.context';
-import { useWebGl, useWebGlMedia } from './web-gl.hooks';
+import { WebGLContext } from './web-gl.context';
+import { useWebGL, useWebGLMedia } from './web-gl.hooks';
 import type {
-  WebGlCanvasProps,
-  WebGlContainerProps,
-  WebGlImageProps,
-  WebGlRootProps,
-  WebGlTextProps,
+  WebGLCanvasProps,
+  WebGLEffectProps,
+  WebGLFillProps,
+  WebGLImageProps,
+  WebGLRootProps,
+  WebGLTextProps,
 } from './web-gl.types';
 
-export const WebGlRoot = <T extends ElementType = 'div'>(props: WebGlRootProps<T>) => {
+export const WebGLRoot = <T extends ElementType = 'div'>(props: WebGLRootProps<T>) => {
   const { as = 'div', children, ref: forwardedRef, ...rest } = props;
 
   const containerRef = useRef(null);
   const mergedRef = useMemo(() => mergeRefs(containerRef, forwardedRef), [forwardedRef]);
 
-  const webGl = useWebGl(containerRef);
+  const webGL = useWebGL(containerRef);
 
   return (
-    <WebGlContext value={webGl}>
+    <WebGLContext value={webGL}>
       <Element as={as as ElementType<any>} ref={mergedRef} cssClassName="ex-web-gl" {...rest}>
         {children}
       </Element>
-    </WebGlContext>
+    </WebGLContext>
   );
 };
 
-WebGlRoot.displayName = 'WebGl';
+WebGLRoot.displayName = 'WebGL';
 
-export const WebGlCanvas = <T extends ElementType = 'canvas'>(
-  props: WebGlCanvasProps & { as?: T },
+export const WebGLCanvas = <T extends ElementType = 'canvas'>(
+  props: WebGLCanvasProps & { as?: T },
 ) => {
-  const webGl = useContext(WebGlContext);
+  const webGL = useContext(WebGLContext);
 
-  if (!webGl) {
-    throw new Error('WebGl.Canvas must be rendered inside WebGl');
+  if (!webGL) {
+    throw new Error('WebGL.Canvas must be rendered inside WebGL');
   }
 
   const { as = 'canvas', ref: forwardedRef, ...rest } = props;
 
   const setCanvasRef = useCallback(
     (canvas: HTMLCanvasElement | null) => {
-      webGl.canvasRef.current = canvas;
-      webGl.setCanvas(canvas);
+      webGL.canvasRef.current = canvas;
+      webGL.setCanvas(canvas);
 
       if (typeof forwardedRef === 'function') {
         forwardedRef(canvas);
@@ -57,7 +58,7 @@ export const WebGlCanvas = <T extends ElementType = 'canvas'>(
         forwardedRef.current = canvas;
       }
     },
-    [forwardedRef, webGl.canvasRef, webGl.setCanvas],
+    [forwardedRef, webGL.canvasRef, webGL.setCanvas],
   );
 
   return (
@@ -71,32 +72,30 @@ export const WebGlCanvas = <T extends ElementType = 'canvas'>(
   );
 };
 
-WebGlCanvas.displayName = 'WebGl.Canvas';
+WebGLCanvas.displayName = 'WebGL.Canvas';
 
-export const WebGlImage = <T extends ElementType = 'div'>(props: WebGlImageProps<T>) => {
-  const { as, children, effect, ref: forwardedRef, ...rest } = props;
+export const WebGLImage = <T extends ElementType = 'img'>(props: WebGLImageProps<T>) => {
+  const { as = 'img', effect = [], ref: forwardedRef, ...rest } = props;
 
   const containerRef = useRef<HTMLElement>(null);
   const mergedRef = useMemo(() => mergeRefs(containerRef, forwardedRef), [forwardedRef]);
 
-  useWebGlMedia(containerRef, effect, 'image', 'WebGl.Image');
+  useWebGLMedia(containerRef, effect, 'image', 'WebGL.Image');
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-web-gl-image" ref={mergedRef} {...rest}>
-      {children}
-    </Element>
+    <Element as={as as ElementType<any>} cssClassName="ex-web-gl-image" ref={mergedRef} {...rest} />
   );
 };
 
-WebGlImage.displayName = 'WebGl.Image';
+WebGLImage.displayName = 'WebGL.Image';
 
-export const WebGlText = <T extends ElementType = 'div'>(props: WebGlTextProps<T>) => {
-  const { as = 'div', children, effect, ref: forwardedRef, ...rest } = props;
+export const WebGLText = <T extends ElementType = 'div'>(props: WebGLTextProps<T>) => {
+  const { as = 'div', children, effect = [], ref: forwardedRef, ...rest } = props;
 
   const containerRef = useRef<HTMLElement>(null);
   const mergedRef = useMemo(() => mergeRefs(containerRef, forwardedRef), [forwardedRef]);
 
-  useWebGlMedia(containerRef, effect, 'text', 'WebGl.Text');
+  useWebGLMedia(containerRef, effect, 'text', 'WebGL.Text');
 
   return (
     <Element as={as as ElementType<any>} cssClassName="ex-web-gl-text" ref={mergedRef} {...rest}>
@@ -105,20 +104,41 @@ export const WebGlText = <T extends ElementType = 'div'>(props: WebGlTextProps<T
   );
 };
 
-WebGlText.displayName = 'WebGl.Text';
+WebGLText.displayName = 'WebGL.Text';
 
-export const WebGlContainer = <T extends ElementType = 'div'>(props: WebGlContainerProps<T>) => {
-  const { as = 'div', children, effect, ref: forwardedRef, ...rest } = props;
+export const WebGLEffect = <T extends ElementType = 'div'>(props: WebGLEffectProps<T>) => {
+  const { as = 'div', effect = [], ref: forwardedRef, ...rest } = props;
 
   const containerRef = useRef<HTMLElement>(null);
   const mergedRef = useMemo(() => mergeRefs(containerRef, forwardedRef), [forwardedRef]);
 
-  useWebGlMedia(containerRef, effect, 'container', 'WebGl.Container');
+  useWebGLMedia(containerRef, effect, 'effect', 'WebGL.Effect');
 
   return (
     <Element
       as={as as ElementType<any>}
-      cssClassName="ex-web-gl-container"
+      cssClassName="ex-web-gl-effect"
+      ref={mergedRef}
+      aria-hidden
+      {...rest}
+    />
+  );
+};
+
+WebGLEffect.displayName = 'WebGL.Effect';
+
+export const WebGLFill = <T extends ElementType = 'div'>(props: WebGLFillProps<T>) => {
+  const { as = 'div', children, effect = [], ref: forwardedRef, ...rest } = props;
+
+  const containerRef = useRef<HTMLElement>(null);
+  const mergedRef = useMemo(() => mergeRefs(containerRef, forwardedRef), [forwardedRef]);
+
+  useWebGLMedia(containerRef, effect, 'container', 'WebGL.Fill');
+
+  return (
+    <Element
+      as={as as ElementType<any>}
+      cssClassName="ex-web-gl-fill"
       ref={mergedRef}
       aria-hidden
       {...rest}
@@ -128,4 +148,4 @@ export const WebGlContainer = <T extends ElementType = 'div'>(props: WebGlContai
   );
 };
 
-WebGlContainer.displayName = 'WebGl.Container';
+WebGLFill.displayName = 'WebGL.Fill';

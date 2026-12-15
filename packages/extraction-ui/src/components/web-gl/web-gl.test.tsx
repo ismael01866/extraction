@@ -50,22 +50,53 @@ describe('WebGl', () => {
     expect(container.querySelector('#canvas-id')).toHaveClass('ex-web-gl-canvas', 'custom-canvas');
   });
 
-  it('renders child images inside the registered image wrapper', () => {
-    const ref = React.createRef<HTMLDivElement>();
+  it('renders and registers an image from its props without requiring effects', () => {
+    const ref = React.createRef<HTMLImageElement>();
     const { container } = render(
       <WebGl>
         <WebGl.Canvas />
-        <WebGl.Image effect={[{ type: 'bg-dither' }]} ref={ref}>
-          <img src="/sample.webp" alt="sample" className="custom-image" />
-        </WebGl.Image>
+        <WebGl.Image
+          src="/sample.webp"
+          alt="sample"
+          className="custom-image"
+          ref={ref}
+        />
       </WebGl>,
     );
 
     const image = container.querySelector('img');
     expect(image).toHaveAttribute('src', '/sample.webp');
-    expect(image).toHaveClass('custom-image');
-    expect(image?.parentElement).toHaveClass('ex-web-gl-image');
-    expect(ref.current).toBe(image?.parentElement);
+    expect(image).toHaveAttribute('alt', 'sample');
+    expect(image).toHaveClass('ex-web-gl-image', 'custom-image');
+    expect(ref.current).toBe(image);
+  });
+
+  it('renders an effect stage after its preceding layers', () => {
+    const { container } = render(
+      <WebGl>
+        <WebGl.Canvas />
+        <WebGl.Effect data-testid="global-effect" effect={[{ type: 'cursor-liquid' }]} />
+      </WebGl>,
+    );
+
+    expect(container.querySelector('[data-testid="global-effect"]')).toHaveClass(
+      'ex-web-gl-effect',
+    );
+    expect(container.querySelector('[data-testid="global-effect"]')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
+  });
+
+  it('renders a fill layer', () => {
+    const { container } = render(
+      <WebGl>
+        <WebGl.Canvas />
+        <WebGl.Fill data-testid="fill" effect={[{ type: 'bg-flow' }]} />
+      </WebGl>,
+    );
+
+    expect(container.querySelector('[data-testid="fill"]')).toHaveClass('ex-web-gl-fill');
   });
 
   it('replaces duplicate element registrations', () => {

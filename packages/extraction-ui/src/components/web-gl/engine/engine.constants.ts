@@ -1,3 +1,4 @@
+export const WEB_GL_STATE_ATTRIBUTE = 'data-web-gl-state';
 export const POINTER_TRAIL_POINT_COUNT = 8;
 export const POINTER_TRAIL_LIFETIME = 0.55;
 export const POINTER_TRAIL_MIN_DISTANCE = 4;

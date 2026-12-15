@@ -2,6 +2,7 @@ import { Mesh, Plane, Program, Texture } from 'ogl';
 import type { Renderer, Transform } from 'ogl';
 
 import { composeProgram } from './compose';
+import { WEB_GL_STATE_ATTRIBUTE } from './engine.constants';
 import type {
   FramePointer,
   MediaLayer,
@@ -10,8 +11,6 @@ import type {
   SharedUniforms,
 } from './engine.types';
 import { getContainerLayout, getImageLayout, uniformName } from './engine.utils';
-
-const STATE_ATTRIBUTE = 'data-web-gl-state';
 
 type PixelField = {
   gridSize: number;
@@ -182,7 +181,7 @@ export function createTextureMediaLayer({
     program?.remove();
     if (texture) gl.deleteTexture(texture.texture);
     if (pixelField) gl.deleteTexture(pixelField.texture.texture);
-    element.removeAttribute(STATE_ATTRIBUTE);
+    element.removeAttribute(WEB_GL_STATE_ATTRIBUTE);
   };
 
   try {
@@ -278,6 +277,7 @@ export function createTextureMediaLayer({
     };
 
     return {
+      mesh: mediaMesh,
       source,
       updateLayout,
       updateEffects,

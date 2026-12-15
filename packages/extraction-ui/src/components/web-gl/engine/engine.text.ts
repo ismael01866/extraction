@@ -11,31 +11,13 @@ type TextCanvasOptions = {
   element: HTMLElement;
 };
 
-function getTextPadding(style: CSSStyleDeclaration) {
-  return {
-    left:
-      (Number.parseFloat(style.paddingLeft) || 0) + (Number.parseFloat(style.borderLeftWidth) || 0),
-    right:
-      (Number.parseFloat(style.paddingRight) || 0) +
-      (Number.parseFloat(style.borderRightWidth) || 0),
-    top:
-      (Number.parseFloat(style.paddingTop) || 0) + (Number.parseFloat(style.borderTopWidth) || 0),
-  };
-}
-
-function getCanvasTextAlign(value: string): CanvasRenderingContext2D['textAlign'] {
-  if (
-    value === 'center' ||
-    value === 'left' ||
-    value === 'right' ||
-    value === 'start' ||
-    value === 'end'
-  ) {
-    return value;
-  }
-
-  return 'start';
-}
+type TextRun = {
+  text: string;
+  left: number;
+  top: number;
+  style: CSSStyleDeclaration;
+  opacity: number;
+};
 
 function getBaselineOffset(
   context: CanvasRenderingContext2D,
@@ -43,22 +25,84 @@ function getBaselineOffset(
   lineHeight: number,
 ) {
   const metrics = context.measureText('Hg');
-  const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.8;
-  const descent = metrics.actualBoundingBoxDescent || fontSize * 0.2;
+  const ascent =
+    metrics.fontBoundingBoxAscent || metrics.actualBoundingBoxAscent || fontSize * 0.8;
+  const descent =
+    metrics.fontBoundingBoxDescent || metrics.actualBoundingBoxDescent || fontSize * 0.2;
   return (lineHeight - ascent - descent) / 2 + ascent;
 }
 
-function getLineX(
-  align: CanvasRenderingContext2D['textAlign'],
-  direction: 'ltr' | 'rtl',
-  contentWidth: number,
-  left: number,
-) {
-  if (align === 'center') return left + contentWidth / 2;
-  if (align === 'right') return left + contentWidth;
-  if (align === 'start' && direction === 'rtl') return left + contentWidth;
-  if (align === 'end' && direction === 'ltr') return left + contentWidth;
-  return left;
+function getTextOpacity(element: HTMLElement, root: HTMLElement) {
+  let opacity = 1;
+  let current = element;
+
+  while (current !== root) {
+    const currentOpacity = Number.parseFloat(getComputedStyle(current).opacity);
+    opacity *= Number.isFinite(currentOpacity) ? currentOpacity : 1;
+    if (!current.parentElement) break;
+    current = current.parentElement;
+  }
+
+  return opacity;
+}
+
+function getTextRuns(element: HTMLElement): TextRun[] {
+  const runs: TextRun[] = [];
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const rootRect = element.getBoundingClientRect();
+  let textNode = walker.nextNode();
+
+  while (textNode) {
+    const text = textNode.textContent ?? '';
+    const parent = textNode.parentElement ?? element;
+    const style = getComputedStyle(parent);
+    const opacity = getTextOpacity(parent, element);
+    const fontSize = Number.parseFloat(style.fontSize) || 16;
+    const parsedLineHeight = Number.parseFloat(style.lineHeight);
+    const lineHeight = Number.isFinite(parsedLineHeight) ? parsedLineHeight : fontSize * 1.2;
+    const range = document.createRange();
+    let run: TextRun | null = null;
+
+    const flushRun = () => {
+      if (run) runs.push(run);
+      run = null;
+    };
+
+    for (let offset = 0; offset < text.length;) {
+      const codePoint = text.codePointAt(offset);
+      if (codePoint === undefined) break;
+
+      const character = String.fromCodePoint(codePoint);
+      const nextOffset = offset + character.length;
+      range.setStart(textNode, offset);
+      range.setEnd(textNode, nextOffset);
+
+      const rect = range.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const lineTop = rect.top + (rect.height - lineHeight) / 2;
+        const top = lineTop - rootRect.top;
+        if (run && Math.abs(top - run.top) < 1) {
+          run.text += character;
+        } else {
+          flushRun();
+          run = {
+            text: character,
+            left: rect.left - rootRect.left,
+            top,
+            style,
+            opacity,
+          };
+        }
+      }
+
+      offset = nextOffset;
+    }
+
+    flushRun();
+    textNode = walker.nextNode();
+  }
+
+  return runs;
 }
 
 export function createTextMediaLayer({
@@ -80,10 +124,6 @@ export function createTextMediaLayer({
   shared: SharedUniforms;
   source: string;
 }): MediaLayer | null {
-  if (element.children.length) {
-    throw new Error('Text targets must contain plain text without nested elements.');
-  }
-
   if (!getTextLayout(element, container)) return null;
 
   const canvas = document.createElement('canvas');
@@ -114,53 +154,20 @@ function drawTextCanvas({ canvas, container, dpr, element }: TextCanvasOptions) 
   if (!context) throw new Error('2D canvas is not available');
   context.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const style = getComputedStyle(element);
-  const text = element.textContent?.trim() ?? '';
-  const fontSize = Number.parseFloat(style.fontSize) || 16;
-  const parsedLineHeight = Number.parseFloat(style.lineHeight);
-  const lineHeight = Number.isFinite(parsedLineHeight) ? parsedLineHeight : fontSize * 1.2;
-
-  context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-  context.fillStyle = style.color;
   context.textBaseline = 'alphabetic';
 
-  const direction = style.direction === 'rtl' ? 'rtl' : 'ltr';
-  context.direction = direction;
-  context.textAlign = getCanvasTextAlign(style.textAlign);
+  getTextRuns(element).forEach((run) => {
+    const fontSize = Number.parseFloat(run.style.fontSize) || 16;
+    const parsedLineHeight = Number.parseFloat(run.style.lineHeight);
+    const lineHeight = Number.isFinite(parsedLineHeight) ? parsedLineHeight : fontSize * 1.2;
 
-  const padding = getTextPadding(style);
-  const contentWidth = Math.max(1, layout.width - padding.left - padding.right);
-  const lines = wrapText(context, text, contentWidth);
-  const baselineOffset = getBaselineOffset(context, fontSize, lineHeight);
+    context.font = `${run.style.fontStyle} ${run.style.fontWeight} ${run.style.fontSize} ${run.style.fontFamily}`;
+    context.fillStyle = run.style.color;
+    context.globalAlpha = run.opacity;
+    context.direction = run.style.direction === 'rtl' ? 'rtl' : 'ltr';
+    context.textAlign = 'left';
 
-  lines.forEach((line, index) => {
-    const x = getLineX(context.textAlign, direction, contentWidth, padding.left);
-    context.fillText(line, x, padding.top + baselineOffset + index * lineHeight);
+    const baselineOffset = getBaselineOffset(context, fontSize, lineHeight);
+    context.fillText(run.text, run.left, run.top + baselineOffset);
   });
-}
-
-function wrapText(context: CanvasRenderingContext2D, text: string, maxWidth: number) {
-  return text.split(/\r?\n/).flatMap((paragraph) => wrapParagraph(context, paragraph, maxWidth));
-}
-
-function wrapParagraph(context: CanvasRenderingContext2D, paragraph: string, maxWidth: number) {
-  const words = paragraph.trim().split(/\s+/).filter(Boolean);
-  if (!words.length) return [''];
-
-  const lines: string[] = [];
-  let line = words[0];
-
-  words.slice(1).forEach((word) => {
-    const candidate = `${line} ${word}`;
-    if (context.measureText(candidate).width > maxWidth) {
-      lines.push(line);
-      line = word;
-      return;
-    }
-
-    line = candidate;
-  });
-
-  lines.push(line);
-  return lines;
 }

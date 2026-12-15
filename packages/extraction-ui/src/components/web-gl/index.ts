@@ -1,8 +1,9 @@
-import { WebGlCanvas, WebGlContainer, WebGlImage, WebGlRoot, WebGlText } from './web-gl';
+import { WebGLCanvas, WebGLEffect, WebGLFill, WebGLImage, WebGLRoot, WebGLText } from './web-gl';
 
-export const WebGl = Object.assign(WebGlRoot, {
-  Canvas: WebGlCanvas,
-  Container: WebGlContainer,
-  Image: WebGlImage,
-  Text: WebGlText,
+export const WebGL = Object.assign(WebGLRoot, {
+  Canvas: WebGLCanvas,
+  Effect: WebGLEffect,
+  Fill: WebGLFill,
+  Image: WebGLImage,
+  Text: WebGLText,
 });

@@ -58,39 +58,31 @@ function limitTrailLength<T>(points: T[], limit: number) {
   if (points.length > limit) points.length = limit;
 }
 
-function clearPointerTrailData(data: number[]) {
+function clearTrailData(data: number[], lifetime: number) {
   for (let index = 2; index < data.length; index += 4) {
-    data[index] = POINTER_TRAIL_LIFETIME + 1;
+    data[index] = lifetime + 1;
   }
 }
 
-function clearSampledTrailData(data: number[]) {
-  for (let index = 2; index < data.length; index += 4) {
-    data[index] = SAMPLED_TRAIL_LIFETIME + 1;
-  }
-}
-
-function syncPointerTrailData(data: number[], points: PointerTrailPoint[]) {
-  for (let index = 0; index < POINTER_TRAIL_POINT_COUNT; index += 1) {
+function syncTrailData<T extends { age: number; x: number; y: number }>(
+  data: number[],
+  points: T[],
+  pointCount: number,
+  lifetime: number,
+  getExtraValue: (point: T) => number,
+) {
+  for (let index = 0; index < pointCount; index += 1) {
     const offset = index * 4;
     const point = points[index];
     data[offset] = point?.x ?? 0;
     data[offset + 1] = point?.y ?? 0;
-    data[offset + 2] = point?.age ?? POINTER_TRAIL_LIFETIME + 1;
-    data[offset + 3] = point?.velocity ?? 0;
+    data[offset + 2] = point?.age ?? lifetime + 1;
+    data[offset + 3] = point ? getExtraValue(point) : 0;
   }
 }
 
-function syncSampledTrailData(data: number[], points: SampledTrailPoint[]) {
-  for (let index = 0; index < SAMPLED_TRAIL_POINT_COUNT; index += 1) {
-    const offset = index * 4;
-    const point = points[index];
-    data[offset] = point?.x ?? 0;
-    data[offset + 1] = point?.y ?? 0;
-    data[offset + 2] = point?.age ?? SAMPLED_TRAIL_LIFETIME + 1;
-    data[offset + 3] = point ? 1 : 0;
-  }
-}
+const getPointerTrailVelocity = (point: PointerTrailPoint) => point.velocity;
+const getSampledTrailPresence = () => 1;
 
 export function createFrameLoop({
   container,
@@ -128,8 +120,8 @@ export function createFrameLoop({
   let destroyed = false;
   let mediaAnimationActive = false;
 
-  clearPointerTrailData(trailData);
-  clearSampledTrailData(sampledTrailData);
+  clearTrailData(trailData, POINTER_TRAIL_LIFETIME);
+  clearTrailData(sampledTrailData, SAMPLED_TRAIL_LIFETIME);
 
   const renderNow = () => {
     render();
@@ -229,8 +221,20 @@ export function createFrameLoop({
     agePoints(sampledTrailPoints, deltaTime);
     removeExpiredPoints(trailPoints, POINTER_TRAIL_LIFETIME);
     removeExpiredPoints(sampledTrailPoints, SAMPLED_TRAIL_LIFETIME);
-    syncPointerTrailData(trailData, trailPoints);
-    syncSampledTrailData(sampledTrailData, sampledTrailPoints);
+    syncTrailData(
+      trailData,
+      trailPoints,
+      POINTER_TRAIL_POINT_COUNT,
+      POINTER_TRAIL_LIFETIME,
+      getPointerTrailVelocity,
+    );
+    syncTrailData(
+      sampledTrailData,
+      sampledTrailPoints,
+      SAMPLED_TRAIL_POINT_COUNT,
+      SAMPLED_TRAIL_LIFETIME,
+      getSampledTrailPresence,
+    );
   };
 
   const isPointerMoving = () => {
@@ -351,13 +355,13 @@ export function createFrameLoop({
       sampledTrailPoints.length = 0;
       sampledTrailElapsed = SAMPLED_TRAIL_SAMPLE_INTERVAL;
       sampledTrailDistance = 0;
-      clearSampledTrailData(sampledTrailData);
+      clearTrailData(sampledTrailData, SAMPLED_TRAIL_LIFETIME);
     },
     setPointerTrailEnabled(enabled: boolean) {
       pointerTrailEnabled = enabled;
       if (!enabled) {
         trailPoints.length = 0;
-        clearPointerTrailData(trailData);
+        clearTrailData(trailData, POINTER_TRAIL_LIFETIME);
         return;
       }
 

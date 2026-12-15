@@ -391,9 +391,5 @@
   "vstack": {
     "category": "layout",
     "description": "A layout primitive that strictly chains its layout elements into automated vertical tracks with distinct gap metrics."
-  },
-  "web-gl": {
-    "category": "fx",
-    "description": "A component that applies interactive WebGL-powered visual effects to its children."
   }
 }

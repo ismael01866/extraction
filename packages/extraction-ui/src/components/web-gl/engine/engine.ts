@@ -1,15 +1,15 @@
 import { Camera, Renderer, Transform } from 'ogl';
 
-import type { WebGlEffectConfig } from '../web-gl.types';
+import type { WebGLEffectConfig } from '../web-gl.types';
 import { POINTER_TRAIL_POINT_COUNT, SAMPLED_TRAIL_POINT_COUNT } from './engine.constants';
 import { createFrameLoop } from './engine.frame-loop';
 import { createLayerManager } from './engine.layers';
-import type { MediaType } from './engine.types';
+import type { LayerType } from './engine.types';
 
 const MAX_DEVICE_PIXEL_RATIO = 2;
 const CAMERA_DEPTH = 100;
 
-export function createWebGlEngine({
+export function createWebGLEngine({
   canvas,
   container,
 }: {
@@ -96,7 +96,7 @@ export function createWebGlEngine({
 
   let destroyed = false;
 
-  const register = (element: HTMLElement, configs: WebGlEffectConfig[], target: MediaType) =>
+  const register = (element: HTMLElement, configs: WebGLEffectConfig[], target: LayerType) =>
     layers.register(element, configs, target);
 
   const destroy = () => {

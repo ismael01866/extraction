@@ -2,7 +2,11 @@ export const cfg = {
   api: {
     'effect.type': {
       type: 'string',
-      default: 'bg-chromatic',
+      default: '',
+    },
+    'effect.angle': {
+      type: 'number',
+      default: '0',
     },
     'effect.speed': {
       type: 'number',
