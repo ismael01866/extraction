@@ -1,0 +1,39 @@
+import { WebGL } from 'extraction-ui';
+
+import { cfg } from './chromatic';
+import { Controls } from './chromatic-controls';
+
+export const Component = (
+  <WebGL>
+    <WebGL.Canvas />
+    <WebGL.Image
+      src='/images/assets/sample-2.webp'
+      alt='sample-2'
+      effect={[{ type: 'cursor-chromatic' }]}
+    />
+  </WebGL>
+);
+
+# Chromatic
+
+<br />
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Controls,
+  }}
+  codeUsageOnly
+/>
+
+## Props
+
+| Prop | What it controls | Suggested values |
+| --- | --- | --- |
+| `type` | Selects the effect. | `'cursor-chromatic'` |
+| `radiusPx` | Sets the size of the pointer's influence area, in pixels. | `20`-`300` |
+| `softness` | Controls how gradually the effect fades toward the edge of the influence area. | `0.1`-`2` |
+| `strength` | Sets the maximum RGB separation, in pixels. | `0`-`24` |
+
+## API
+
+<Api config={cfg} />

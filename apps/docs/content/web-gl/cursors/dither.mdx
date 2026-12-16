@@ -1,0 +1,45 @@
+import { WebGL } from 'extraction-ui';
+
+import { cfg } from './dither';
+import { Controls } from './dither-controls';
+
+export const Component = (
+  <WebGL>
+    <WebGL.Canvas />
+    <WebGL.Image
+      src='/images/assets/sample-2.webp'
+      alt='sample-2'
+      effect={[{ type: 'cursor-dither' }]}
+    />
+  </WebGL>
+);
+
+# Dither
+
+<br />
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Controls,
+  }}
+  codeUsageOnly
+/>
+
+Move the pointer over the preview to create a dither trail.
+
+## Props
+
+| Prop | What it controls | Suggested values |
+| --- | --- | --- |
+| `type` | Selects the effect. | `'cursor-dither'` |
+| `color` | Sets the dot color or chooses automatic black-and-white dots. | `'auto'` or a hex color |
+| `decay` | Controls how quickly the motion trail fades. | `0`-`1` |
+| `motionForce` | Controls how strongly pointer motion drives the dots. | `0`-`2` |
+| `inversion` | Blends a custom dot color toward its inverse based on image brightness. Only used with a custom `color`. | `0`-`1` |
+| `pixelSize` | Sets the spacing of the dither pattern, in pixels. | `2` or more |
+| `radiusPx` | Sets the motion influence radius in pixels. | `10`-`200` |
+| `strength` | Blends the motion-driven dots with the original image. | `0`-`1` |
+
+## API
+
+<Api config={cfg} />

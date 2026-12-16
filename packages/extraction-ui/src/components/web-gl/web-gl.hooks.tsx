@@ -2,7 +2,7 @@
 
 import { type RefObject, useContext, useEffect, useRef, useState } from 'react';
 
-import { LayerType } from './engine/engine.types';
+import { LayerType } from './engine/shared/types';
 import { WebGLContext } from './web-gl.context';
 import { createWebGLRegistry } from './web-gl.registry';
 import { WebGLEffectConfig } from './web-gl.types';
@@ -22,7 +22,7 @@ export function useWebGL(containerRef: RefObject<HTMLElement | null>) {
     let loading = false;
     let disposed = false;
 
-    let engine: ReturnType<typeof import('./engine/engine').createWebGLEngine> | undefined;
+    let engine: ReturnType<typeof import('./engine/core/engine').createWebGLEngine> | undefined;
 
     const stop = () => {
       registry.detach();
@@ -35,7 +35,7 @@ export function useWebGL(containerRef: RefObject<HTMLElement | null>) {
 
       loading = true;
 
-      import('./engine/engine')
+      import('./engine/core/engine')
         .then(({ createWebGLEngine }) => {
           loading = false;
 

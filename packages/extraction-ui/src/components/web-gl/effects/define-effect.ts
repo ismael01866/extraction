@@ -1,4 +1,4 @@
-export type WebGLStringOptionSchema = 'hex' | 'palette';
+export type WebGLStringOptionSchema = 'hex' | 'palette' | { values: readonly string[] };
 
 type WebGLEffectDefinition = {
   animated?: boolean | 'always';

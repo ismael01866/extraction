@@ -1,0 +1,40 @@
+import { WebGL } from 'extraction-ui';
+
+import { cfg } from './lens';
+import { Controls } from './lens-controls';
+
+export const Component = (
+  <WebGL>
+    <WebGL.Canvas />
+    <WebGL.Image
+      src='/images/assets/sample-2.webp'
+      alt='sample-2'
+      effect={[{ type: 'cursor-lens' }]}
+    />
+  </WebGL>
+);
+
+# Lens
+
+<br />
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Controls,
+  }}
+  codeUsageOnly
+/>
+
+## Props
+
+| Prop | What it controls | Suggested values |
+| --- | --- | --- |
+| `type` | Selects the effect. | `'cursor-lens'` |
+| `edges` | Controls sampling when magnification moves outside the image. | `'clamp'`, `'wrap'`, or `'mirror'` |
+| `magnification` | Sets the zoom ratio around the cursor. | `1` disables magnification; `1`-`3` gives subtle to strong zoom |
+| `radiusPx` | Sets the cursor's influence radius in pixels. | `10`-`300` |
+| `softness` | Controls how gradually magnification fades toward the edge of its radius. | `0.1` creates a sharper edge; larger values create a softer falloff |
+
+## API
+
+<Api config={cfg} />

@@ -2,10 +2,19 @@ export default {
   overview: {
     title: 'Overview',
   },
-  background: {
-    title: 'Background',
+  colors: {
+    title: 'Colors',
   },
-  cursor: {
-    title: 'Cursor',
+  cursors: {
+    title: 'Cursors',
+  },
+  distortions: {
+    title: 'Distortions',
+  },
+  fills: {
+    title: 'Fills',
+  },
+  filters: {
+    title: 'Filters',
   },
 };

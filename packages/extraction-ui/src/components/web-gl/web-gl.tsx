@@ -36,16 +36,14 @@ export const WebGLRoot = <T extends ElementType = 'div'>(props: WebGLRootProps<T
 
 WebGLRoot.displayName = 'WebGL';
 
-export const WebGLCanvas = <T extends ElementType = 'canvas'>(
-  props: WebGLCanvasProps & { as?: T },
-) => {
+export const WebGLCanvas = (props: WebGLCanvasProps) => {
   const webGL = useContext(WebGLContext);
 
   if (!webGL) {
     throw new Error('WebGL.Canvas must be rendered inside WebGL');
   }
 
-  const { as = 'canvas', ref: forwardedRef, ...rest } = props;
+  const { ref: forwardedRef, ...rest } = props;
 
   const setCanvasRef = useCallback(
     (canvas: HTMLCanvasElement | null) => {
@@ -63,7 +61,7 @@ export const WebGLCanvas = <T extends ElementType = 'canvas'>(
 
   return (
     <Element
-      as={as as ElementType<any>}
+      as="canvas"
       ref={setCanvasRef}
       cssClassName="ex-web-gl-canvas"
       aria-hidden
@@ -74,8 +72,8 @@ export const WebGLCanvas = <T extends ElementType = 'canvas'>(
 
 WebGLCanvas.displayName = 'WebGL.Canvas';
 
-export const WebGLImage = <T extends ElementType = 'img'>(props: WebGLImageProps<T>) => {
-  const { as = 'img', effect = [], ref: forwardedRef, ...rest } = props;
+export const WebGLImage = (props: WebGLImageProps) => {
+  const { effect = [], ref: forwardedRef, ...rest } = props;
 
   const containerRef = useRef<HTMLElement>(null);
   const mergedRef = useMemo(() => mergeRefs(containerRef, forwardedRef), [forwardedRef]);
@@ -83,7 +81,7 @@ export const WebGLImage = <T extends ElementType = 'img'>(props: WebGLImageProps
   useWebGLMedia(containerRef, effect, 'image', 'WebGL.Image');
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-web-gl-image" ref={mergedRef} {...rest} />
+    <Element as="img" cssClassName="ex-web-gl-image" ref={mergedRef} {...rest} />
   );
 };
 
@@ -106,8 +104,8 @@ export const WebGLText = <T extends ElementType = 'div'>(props: WebGLTextProps<T
 
 WebGLText.displayName = 'WebGL.Text';
 
-export const WebGLEffect = <T extends ElementType = 'div'>(props: WebGLEffectProps<T>) => {
-  const { as = 'div', effect = [], ref: forwardedRef, ...rest } = props;
+export const WebGLEffect = (props: WebGLEffectProps) => {
+  const { effect = [], ref: forwardedRef, ...rest } = props;
 
   const containerRef = useRef<HTMLElement>(null);
   const mergedRef = useMemo(() => mergeRefs(containerRef, forwardedRef), [forwardedRef]);
@@ -116,7 +114,7 @@ export const WebGLEffect = <T extends ElementType = 'div'>(props: WebGLEffectPro
 
   return (
     <Element
-      as={as as ElementType<any>}
+      as="div"
       cssClassName="ex-web-gl-effect"
       ref={mergedRef}
       aria-hidden

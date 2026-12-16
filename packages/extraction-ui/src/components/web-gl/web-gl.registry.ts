@@ -1,5 +1,5 @@
-import type { createWebGLEngine } from './engine/engine';
-import type { LayerType } from './engine/engine.types';
+import type { createWebGLEngine } from './engine/core/engine';
+import type { LayerType } from './engine/shared/types';
 import type { WebGLEffectConfig } from './web-gl.types';
 
 type Engine = ReturnType<typeof createWebGLEngine>;

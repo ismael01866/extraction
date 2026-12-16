@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 
-import { Grid, HStack, IconButton, Slider, Stack } from 'extraction-ui';
+import { Grid, HStack, IconButton, NativeSelect, Slider, Stack } from 'extraction-ui';
 import { LuPlus, LuX } from 'react-icons/lu';
 
 type RangeControlProps = {
@@ -28,6 +28,20 @@ type ColorControlProps = {
   onChange: (colors: string[]) => void;
 };
 
+type SelectControlOption<Value extends string> = {
+  label: string;
+  value: Value;
+};
+
+type SelectControlProps<Value extends string> = {
+  id: string;
+  label: string;
+  name?: string;
+  options: readonly SelectControlOption<Value>[];
+  value: Value;
+  onChange: (value: Value) => void;
+};
+
 export function RangeControl({
   id,
   label,
@@ -39,7 +53,7 @@ export function RangeControl({
   onChange,
 }: RangeControlProps) {
   return (
-    <Stack className="gap-4">
+    <Stack className="gap-y-3">
       <HStack className="justify-between">
         <span id={id} className="text-sm">
           {label}
@@ -69,6 +83,42 @@ export function WebGLEffectControlsLayout({ preview, children }: WebGLEffectCont
       <div className="size-full md:col-span-3">{preview}</div>
       <Stack className="size-full gap-8 md:col-span-1">{children}</Stack>
     </Grid>
+  );
+}
+
+export function SelectControl<Value extends string>({
+  id,
+  label,
+  name = id,
+  options,
+  value,
+  onChange,
+}: SelectControlProps<Value>) {
+  return (
+    <Stack className="gap-4">
+      <label className="text-sm" htmlFor={id}>
+        {label}
+      </label>
+      <NativeSelect className="variant-flushed w-full">
+        <NativeSelect.Field
+          id={id}
+          className="px-0"
+          name={name}
+          value={value}
+          onChange={(event) => {
+            const option = options.find((item) => item.value === event.currentTarget.value);
+            if (option) onChange(option.value);
+          }}
+        >
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </NativeSelect.Field>
+        <NativeSelect.Icon aria-hidden="true" className="inset-e-0" />
+      </NativeSelect>
+    </Stack>
   );
 }
 

@@ -5,35 +5,31 @@ type NumericOptions<K extends keyof typeof effects> = Partial<
 >;
 
 type BgChromaticEffect = {
-  type: 'bg-chromatic';
-} & NumericOptions<'bg-chromatic'>;
+  type: 'color-chromatic';
+} & NumericOptions<'color-chromatic'>;
 
-type BgGlitchEffect = {
-  type: 'bg-glitch';
-} & NumericOptions<'bg-glitch'>;
+type FilterGlitchEffect = {
+  type: 'filter-glitch';
+} & NumericOptions<'filter-glitch'>;
 
-type BgHalftoneEffect = {
-  type: 'bg-halftone';
-} & NumericOptions<'bg-halftone'>;
+type FilterHalftoneEffect = {
+  type: 'filter-halftone';
+} & NumericOptions<'filter-halftone'>;
 
-type BgLiquidEffect = {
-  type: 'bg-liquid';
-} & NumericOptions<'bg-liquid'>;
+type DistortionWaveEffect = {
+  type: 'distortion-wave';
+  waveform?: 'sine' | 'triangle' | 'square' | 'sawtooth' | 'bounce';
+} & Omit<NumericOptions<'distortion-wave'>, 'waveform'>;
 
-type BgWaveEffect = {
-  type: 'bg-wave';
-} & NumericOptions<'bg-wave'>;
-
-type BgDitherEffect = {
-  type: 'bg-dither';
-} & Omit<NumericOptions<'bg-dither'>, 'bg'> & {
-    bg?: string;
+type FilterDitherEffect = {
+  type: 'filter-dither';
+} & NumericOptions<'filter-dither'> & {
     colors?: string[] | 'source';
   };
 
 type BgFlowEffect = {
-  type: 'bg-flow';
-} & NumericOptions<'bg-flow'> & {
+  type: 'fill-flow';
+} & NumericOptions<'fill-flow'> & {
     colors?: string[] | 'source';
   };
 
@@ -57,28 +53,31 @@ type CursorHalftoneEffect = {
 
 type CursorLensEffect = {
   type: 'cursor-lens';
-} & NumericOptions<'cursor-lens'>;
+  edges?: 'clamp' | 'wrap' | 'mirror';
+} & Omit<NumericOptions<'cursor-lens'>, 'edges'>;
 
 type CursorLiquidEffect = {
   type: 'cursor-liquid';
-} & NumericOptions<'cursor-liquid'>;
+  edges?: 'clamp' | 'wrap' | 'mirror';
+} & Omit<NumericOptions<'cursor-liquid'>, 'edges'>;
 
 type CursorPixelEffect = {
   type: 'cursor-pixel';
-} & NumericOptions<'cursor-pixel'>;
+  edges?: 'clamp' | 'wrap' | 'mirror';
+} & Omit<NumericOptions<'cursor-pixel'>, 'edges'>;
 
 type CursorRippleEffect = {
   type: 'cursor-ripple';
-} & NumericOptions<'cursor-ripple'>;
+  edges?: 'clamp' | 'wrap' | 'mirror';
+} & Omit<NumericOptions<'cursor-ripple'>, 'edges'>;
 
 export type WebGLEffectConfig =
   | BgChromaticEffect
-  | BgDitherEffect
+  | FilterDitherEffect
   | BgFlowEffect
-  | BgGlitchEffect
-  | BgHalftoneEffect
-  | BgLiquidEffect
-  | BgWaveEffect
+  | FilterGlitchEffect
+  | FilterHalftoneEffect
+  | DistortionWaveEffect
   | CursorChromaticEffect
   | CursorDitherEffect
   | CursorGlitchEffect

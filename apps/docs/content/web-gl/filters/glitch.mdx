@@ -1,0 +1,43 @@
+import { WebGL } from 'extraction-ui';
+
+import { cfg } from './glitch';
+import { Controls } from './glitch-controls';
+
+export const Component = (
+  <WebGL>
+    <WebGL.Canvas />
+    <WebGL.Image
+      src='/images/assets/sample-2.webp'
+      alt='sample-2'
+      effect={[{ type: 'filter-glitch' }]}
+    />
+  </WebGL>
+);
+
+# Glitch
+
+<br />
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Controls,
+  }}
+  codeUsageOnly
+/>
+
+## Props
+
+| Prop | What it controls | Suggested values |
+| --- | --- | --- |
+| `type` | Selects the effect. | `'filter-glitch'` |
+| `angle` | Sets the direction of the glitch displacement. | Degrees from `0` to `360` |
+| `bandSize` | Controls the width of the glitch bands in pixels. | Larger values create wider bands |
+| `mirrorChance` | Controls how often active glitch bands are mirrored. | `0` disables mirroring; `1` mirrors every active band |
+| `pause` | Sets the fraction of each cycle spent idle. | `0` removes the idle interval; values up to `0.95` add longer pauses |
+| `shift` | Controls red and blue channel separation independently of displacement. | `0` disables the color split; larger values increase it |
+| `speed` | Controls how quickly glitch bursts repeat. | `0` holds the glitch active; larger values repeat faster |
+| `strength` | Controls the glitch-band displacement in pixels. | `0` disables displacement; larger values create stronger shifts |
+
+## API
+
+<Api config={cfg} />
