@@ -14,6 +14,8 @@ export type ResolvedEffect = {
     defaults: Record<string, number>;
     glsl: string;
     helpers?: (index: number, defaults: Record<string, number>) => string;
+    usesFlowField?: boolean;
+    usesShatterField?: boolean;
     usesPointerTrail?: boolean;
     usesSampledTrail?: boolean;
   };

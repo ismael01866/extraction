@@ -17,7 +17,7 @@ export function Controls() {
   const [decay, setDecay] = useState(0.9);
   const [edges, setEdges] = useState<EdgeMode>('clamp');
   const [gridSize, setGridSize] = useState(12);
-  const [influenceRadius, setInfluenceRadius] = useState(4);
+  const [radius, setRadius] = useState(4);
   const [strength, setStrength] = useState(1);
 
   return (
@@ -26,10 +26,10 @@ export function Controls() {
         <WebGL className="size-full min-h-80 rounded-md">
           <WebGL.Canvas />
           <WebGL.Image
-            className="min-h-180 h-full rounded-md"
+            className="min-h-140 h-full rounded-md"
             src="/images/assets/sample-2.webp"
             alt="sample"
-            effect={[{ type: 'cursor-pixel', decay, edges, gridSize, influenceRadius, strength }]}
+            effect={[{ type: 'cursor-pixel', decay, edges, gridSize, radius, strength }]}
           />
         </WebGL>
       }
@@ -62,14 +62,14 @@ export function Controls() {
         onChange={setGridSize}
       />
       <RangeControl
-        id="cursor-pixel-influence-radius-cells"
-        label="Influence radius"
+        id="cursor-pixel-radius"
+        label="Radius"
         min={1}
         max={32}
         step={1}
-        value={influenceRadius}
+        value={radius}
         formatValue={(value) => Math.round(value).toString()}
-        onChange={setInfluenceRadius}
+        onChange={setRadius}
       />
       <RangeControl
         id="cursor-pixel-strength"

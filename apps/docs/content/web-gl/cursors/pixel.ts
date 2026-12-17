@@ -16,7 +16,7 @@ export const cfg = {
       type: 'number',
       default: '12',
     },
-    'effect.influenceRadius': {
+    'effect.radius': {
       type: 'number',
       default: '4',
     },

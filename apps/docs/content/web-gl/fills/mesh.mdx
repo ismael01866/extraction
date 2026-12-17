@@ -1,0 +1,38 @@
+import { WebGL } from 'extraction-ui';
+
+import { cfg } from './mesh';
+import { Controls } from './mesh-controls';
+
+export const Component = (
+  <WebGL className='size-100'>
+    <WebGL.Canvas />
+    <WebGL.Fill effect={[{ type: 'fill-mesh' }]} />
+  </WebGL>
+);
+
+# Mesh
+
+<br />
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Controls,
+  }}
+  codeUsageOnly
+/>
+
+## Props
+
+| Prop | What it controls | Suggested values |
+| --- | --- | --- |
+| `type` | Selects the effect. | `'fill-mesh'` |
+| `colors` | Sets the colors blended between the mesh regions, interpolated in OKLab. | An array of 2-6 hex colors; defaults to black and white |
+| `distortion` | Controls how much the color regions warp and drift. | `0`-`2`; defaults to `0.55` |
+| `scale` | Changes the size of the color regions. | `0.5`-`2.5`; defaults to `1` |
+| `seed` | Changes the point layout and warp pattern. | `0`-`10`; defaults to `0` |
+| `smoothness` | Controls how softly the mesh regions blend together. | `0.5`-`2.5`; defaults to `1.2` |
+| `speed` | Controls the animation speed. | `0` pauses; defaults to `0.7` |
+
+## API
+
+<Api config={cfg} />

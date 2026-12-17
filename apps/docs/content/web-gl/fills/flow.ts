@@ -10,7 +10,7 @@ export const cfg = {
     },
     'effect.distortion': {
       type: 'number',
-      default: '0.5',
+      default: '0.2',
     },
     'effect.scale': {
       type: 'number',

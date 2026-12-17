@@ -8,7 +8,7 @@ export const Component = (
     <WebGL.Canvas />
     <WebGL.Image
       src='/images/assets/sample-2.webp'
-      alt='sample-2'
+      alt='sample'
       effect={[{ type: 'cursor-pixel' }]}
     />
   </WebGL>
@@ -33,7 +33,7 @@ export const Component = (
 | `decay` | Controls how quickly motion fades from the displacement grid. | `0` fades quickly; values near `1` retain motion longer |
 | `edges` | Controls sampling when displacement moves outside the image. | `'clamp'`, `'wrap'`, or `'mirror'` |
 | `gridSize` | Sets the number of grid cells along each image dimension. | `8`-`64` for a balance of detail and update cost |
-| `influenceRadius` | Sets the cursor's influence radius in grid cells. | `1`-`32` |
+| `radius` | Sets the cursor's influence radius in grid cells. | `1`-`32` |
 | `strength` | Scales the displacement applied from cursor motion. | `0` disables displacement; higher values increase it |
 
 ## API

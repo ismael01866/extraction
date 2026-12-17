@@ -8,7 +8,7 @@ const DEFAULTS = {
   softness: 1,
   strength: 1,
   thickness: 20,
-  trailExpansion: 3,
+  trailSpread: 3,
 } as const;
 
 const SHADER_CONSTANTS = /* glsl */ `
@@ -31,7 +31,7 @@ const SHADER_COORDINATES = /* glsl */ `
 `;
 
 const SHADER_DISPLACEMENT = /* glsl */ `
-    float splatRadius = max(radius * (0.35 + point.z * u_trailExpansion), 1.0);
+    float splatRadius = max(radius * (0.35 + point.z * u_trailSpread), 1.0);
     float distance = distanceToPointer / splatRadius;
     float ringWidth = clamp((u_thickness * 0.5) / splatRadius, 0.08, 0.9);
 

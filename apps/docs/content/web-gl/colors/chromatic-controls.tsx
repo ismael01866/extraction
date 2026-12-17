@@ -17,7 +17,7 @@ export function Controls() {
         <WebGL>
           <WebGL.Canvas />
           <WebGL.Image
-            className="min-h-180 h-full rounded-md"
+            className="min-h-140 h-full rounded-md"
             src="/images/assets/sample-2.webp"
             alt="Sample with chromatic effect"
             effect={[

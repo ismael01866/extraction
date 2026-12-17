@@ -8,7 +8,7 @@ export const Component = (
     <WebGL.Canvas />
     <WebGL.Image
       src='/images/assets/sample-2.webp'
-      alt='sample-2'
+      alt='sample'
       effect={[{ type: 'cursor-ripple' }]}
     />
   </WebGL>
@@ -32,7 +32,7 @@ export const Component = (
 | `type` | Selects the effect. | `'cursor-ripple'` |
 | `decay` | Controls how quickly motion fades from the ripple trail. | `0` fades quickly; values near `1` retain motion longer |
 | `edges` | Controls sampling when displacement moves outside the image. | `'clamp'`, `'wrap'`, or `'mirror'` |
-| `trailExpansion` | Controls how quickly the ripple radius grows as trail points age. | `0` keeps a steady radius; higher values expand it faster |
+| `trailSpread` | Controls how quickly the ripple radius grows as trail points age. | `0` keeps a steady radius; higher values expand it faster |
 | `radiusPx` | Sets the base size used to calculate ripple radius in pixels. | `10`-`200` |
 | `softness` | Controls the shape of the ripple profile. | Values below `1` sharpen the band; higher values soften it |
 | `strength` | Scales the UV displacement caused by the ripple. | `0` disables displacement; higher values increase it |

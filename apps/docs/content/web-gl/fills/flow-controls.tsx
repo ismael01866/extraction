@@ -10,7 +10,7 @@ const INITIAL_COLORS = ['#000000', '#ffffff'];
 
 export function Controls() {
   const [speed, setSpeed] = useState(1);
-  const [distortion, setDistortion] = useState(0.5);
+  const [distortion, setDistortion] = useState(0.2);
   const [scale, setScale] = useState(1);
   const [seed, setSeed] = useState(0);
   const [colors, setColors] = useState(INITIAL_COLORS);
@@ -18,7 +18,7 @@ export function Controls() {
   return (
     <WebGLEffectControlsLayout
       preview={
-        <WebGL className="min-h-180 size-full rounded-md">
+        <WebGL className="min-h-140 size-full rounded-md">
           <WebGL.Canvas />
           <WebGL.Fill
             effect={[
@@ -36,16 +36,6 @@ export function Controls() {
       }
     >
       <ColorControl id="fill-flow-colors" value={colors} onChange={setColors} />
-      <RangeControl
-        id="fill-flow-speed"
-        label="Speed"
-        min={0}
-        max={4}
-        step={0.1}
-        value={speed}
-        formatValue={(value) => value.toFixed(1)}
-        onChange={setSpeed}
-      />
       <RangeControl
         id="fill-flow-distortion"
         label="Distortion"
@@ -75,6 +65,16 @@ export function Controls() {
         value={seed}
         formatValue={(value) => value.toFixed(1)}
         onChange={setSeed}
+      />
+      <RangeControl
+        id="fill-flow-speed"
+        label="Speed"
+        min={0}
+        max={4}
+        step={0.1}
+        value={speed}
+        formatValue={(value) => value.toFixed(1)}
+        onChange={setSpeed}
       />
     </WebGLEffectControlsLayout>
   );

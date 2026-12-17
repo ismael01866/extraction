@@ -5,7 +5,7 @@ const DEFAULTS = {
   decay: 0.9,
   edges: 0,
   radiusPercent: 100,
-  trailExpansion: 10,
+  trailSpread: 10,
   strength: 1,
 } as const;
 
@@ -33,7 +33,7 @@ const SHADER_TRAIL = /* glsl */ `
     }
 
     float age = max(point.z, 0.0);
-    float spread = brushRadius * (1.0 + age * max(u_trailExpansion, 0.0));
+    float spread = brushRadius * (1.0 + age * max(u_trailSpread, 0.0));
     vec2 distanceFromCenter = (v_uv - center) * size / spread;
     float distance = length(distanceFromCenter);
     float fade = 1.0 - smoothstep(${(POINTER_TRAIL_LIFETIME * 0.7).toFixed(3)}, ${POINTER_TRAIL_LIFETIME.toFixed(3)}, age);

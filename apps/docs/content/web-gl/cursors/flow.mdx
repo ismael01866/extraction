@@ -1,0 +1,41 @@
+import { WebGL } from 'extraction-ui';
+
+import { cfg } from './flow';
+import { Controls } from './flow-controls';
+
+export const Component = (
+  <WebGL>
+    <WebGL.Canvas />
+    <WebGL.Image
+      src='/images/assets/sample-2.webp'
+      alt='sample'
+      effect={[{ type: 'cursor-flow' }]}
+    />
+  </WebGL>
+);
+
+# Flow
+
+<br />
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Controls,
+  }}
+  codeUsageOnly
+/>
+
+## Props
+
+| Prop | What it controls | Suggested values |
+| --- | --- | --- |
+| `type` | Selects the effect. | `'cursor-flow'` |
+| `colors` | Sets the colors cycled through by the flow direction. | An array of 2-6 hex colors |
+| `decay` | Controls how quickly the simulated flow field fades. | `0` fades slowest; higher values fade faster |
+| `radiusPx` | Sets the flow brush radius in pixels. | `20`-`300` |
+| `strength` | Controls the strength of the colored flow. | `0` disables the effect; higher values increase it |
+| `trailSpread` | Controls how far the flow trail spreads through the field. | `0` stops advection; higher values carry flow farther |
+
+## API
+
+<Api config={cfg} />

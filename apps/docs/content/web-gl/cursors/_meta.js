@@ -5,6 +5,9 @@ export default {
   dither: {
     title: 'Dither',
   },
+  flow: {
+    title: 'Flow',
+  },
   glitch: {
     title: 'Glitch',
   },
@@ -22,5 +25,8 @@ export default {
   },
   ripple: {
     title: 'Ripple',
+  },
+  shatter: {
+    title: 'Shatter',
   },
 };

@@ -1,0 +1,40 @@
+import { WebGL } from 'extraction-ui';
+
+import { cfg } from './spiral';
+import { Controls } from './spiral-controls';
+
+export const Component = (
+  <WebGL className='size-100'>
+    <WebGL.Canvas />
+    <WebGL.Fill effect={[{ type: 'fill-spiral' }]} />
+  </WebGL>
+);
+
+# Spiral
+
+<br />
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Controls,
+  }}
+  codeUsageOnly
+/>
+
+## Props
+
+| Prop | What it controls | Suggested values |
+| --- | --- | --- |
+| `type` | Selects the effect. | `'fill-spiral'` |
+| `colors` | Sets the colors used for successive spiral bands and gaps. | An array of 2-6 hex colors |
+| `centerX` | Moves the spiral origin horizontally. | `0`-`1` |
+| `centerY` | Moves the spiral origin vertically. | `0`-`1` |
+| `scale` | Controls the number and spacing of spiral turns. | `1`-`15` |
+| `softness` | Controls how softly the spiral edges blend. | `0`-`0.5` |
+| `speed` | Controls the spiral animation speed and direction. | Negative values reverse the animation |
+| `strokeWidth` | Controls the width of the spiral line. | `0`-`0.5` |
+| `strokeTaper` | Narrows the spiral line toward the canvas edge. | `0`-`1` |
+
+## API
+
+<Api config={cfg} />

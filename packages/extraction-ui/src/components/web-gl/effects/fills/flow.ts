@@ -1,13 +1,30 @@
 import { defineWebGLEffect } from '../define-effect';
+import { valueNoiseHelpers } from '../shared/noise';
 
 const DEFAULTS = {
-  distortion: 0.5,
+  distortion: 0.2,
   scale: 1,
   seed: 0,
   speed: 1,
 } as const;
 
 const HELPERS = (index: number) => /* glsl */ `
+  float flowFbm${index}(vec2 point) {
+    float value = 0.0;
+    float amplitude = 0.55;
+    float amplitudeTotal = 0.0;
+    mat2 rotation = mat2(1.62, 1.17, -1.17, 1.62);
+
+    for (int octave = 0; octave < 3; octave++) {
+      value += flowNoise${index}(point) * amplitude;
+      amplitudeTotal += amplitude;
+      point = rotation * point + vec2(8.3, 1.7);
+      amplitude *= 0.5;
+    }
+
+    return value / max(amplitudeTotal, 0.001);
+  }
+
   vec3 flowDecodeColor${index}(float packedColor) {
     return vec3(
       floor(packedColor / 65536.0),
@@ -34,29 +51,6 @@ const HELPERS = (index: number) => /* glsl */ `
     vec3 secondColor = flowPickColor${index}(min(firstIndex + 1.0, colorCount - 1.0));
     return sqrt(mix(firstColor * firstColor, secondColor * secondColor, blend));
   }
-
-  float flowHash${index}(vec3 point) {
-    point = fract(point * 0.1031);
-    point += dot(point, point.yxz + 33.33);
-    return fract((point.x + point.y) * point.z);
-  }
-
-  float flowNoise${index}(vec3 point) {
-    vec3 cell = floor(point);
-    vec3 blend = fract(point);
-    blend = blend * blend * (3.0 - 2.0 * blend);
-    float c000 = flowHash${index}(cell);
-    float c100 = flowHash${index}(cell + vec3(1.0, 0.0, 0.0));
-    float c010 = flowHash${index}(cell + vec3(0.0, 1.0, 0.0));
-    float c110 = flowHash${index}(cell + vec3(1.0, 1.0, 0.0));
-    float c001 = flowHash${index}(cell + vec3(0.0, 0.0, 1.0));
-    float c101 = flowHash${index}(cell + vec3(1.0, 0.0, 1.0));
-    float c011 = flowHash${index}(cell + vec3(0.0, 1.0, 1.0));
-    float c111 = flowHash${index}(cell + vec3(1.0, 1.0, 1.0));
-    float lower = mix(mix(c000, c100, blend.x), mix(c010, c110, blend.x), blend.y);
-    float upper = mix(mix(c001, c101, blend.x), mix(c011, c111, blend.x), blend.y);
-    return mix(lower, upper, blend.z);
-  }
 `;
 
 const SHADER = /* glsl */ `
@@ -65,66 +59,49 @@ const SHADER = /* glsl */ `
 
 const SHADER_COLOR = /* glsl */ `
   if (u_mediaKind > 0.5) {
-    float flowTime = u_time * u_speed * 0.078;
-    float seedOffset = u_seed * 0.18;
+    float flowTime = u_time * u_speed * 0.055;
     float distortion = clamp(u_distortion, 0.0, 2.0);
     float scale = max(u_scale, 0.1);
-    vec2 position = (uv - 0.5) * vec2(size.x / max(size.y, 1.0), 1.0) / scale;
-
-    float rotation = (
-      flowNoise__EFFECT_INDEX__(vec3(position * 0.84, flowTime * 0.38 + seedOffset)) - 0.5
-    ) * 6.28318530718 * distortion;
-    float rotationCos = cos(rotation);
-    float rotationSin = sin(rotation);
-    position = vec2(
-      position.x * rotationCos - position.y * rotationSin,
-      position.x * rotationSin + position.y * rotationCos
-    );
-
-    float shearTime = flowTime * 1.9;
-    position.x += sin(position.y * 4.9 + shearTime) * 0.021 * distortion;
-    position.y += sin(position.x * 7.7 + shearTime) * 0.038 * distortion;
+    vec2 position =
+      (uv - 0.5) * vec2(size.x / max(size.y, 1.0), 1.0) * (2.4 / scale);
+    vec2 seedOffset = vec2(u_seed * 13.1, u_seed * 7.7);
+    vec2 drift = vec2(flowTime * 0.8, -flowTime * 0.55);
 
     vec2 firstWarp = vec2(
-      flowNoise__EFFECT_INDEX__(
-        vec3(position * 1.95 + vec2(5.05, 1.45), flowTime * 0.48 + seedOffset)
-      ),
-      flowNoise__EFFECT_INDEX__(
-        vec3(position * 1.95 + vec2(1.85, 9.05), flowTime * 0.48 + seedOffset)
-      )
-    ) - 0.5;
-    position += firstWarp * 0.48 * distortion;
-
-    vec2 secondWarp = vec2(
-      flowNoise__EFFECT_INDEX__(
-        vec3(position * 1.55 + vec2(8.45, 2.65), flowTime * 0.32 + seedOffset)
-      ),
-      flowNoise__EFFECT_INDEX__(
-        vec3(position * 1.55 + vec2(2.95, 7.55), flowTime * 0.32 + seedOffset)
-      )
-    ) - 0.5;
-    position += secondWarp * 0.38 * distortion;
-
-    float firstBlend = flowNoise__EFFECT_INDEX__(
-      vec3(position * 1.75, flowTime * 0.32 + seedOffset)
+      flowFbm__EFFECT_INDEX__(position + drift + seedOffset),
+      flowFbm__EFFECT_INDEX__(position + vec2(5.2, 1.3) - drift.yx + seedOffset.yx)
     );
-    float edgeHardness = pow(clamp(0.5 + firstWarp.x, 0.0, 1.0), 1.45);
-    float edgeWidth = mix(0.3, 0.01, edgeHardness);
-    float firstZone = smoothstep(0.5 - edgeWidth, 0.5 + edgeWidth, firstBlend);
-    float secondZone = smoothstep(0.5 - edgeWidth, 0.5 + edgeWidth, secondWarp.x + 0.5);
+    vec2 secondWarp = vec2(
+      flowFbm__EFFECT_INDEX__(
+        position + firstWarp * 2.8 + vec2(1.7, 9.2) + drift * 0.65 + seedOffset * 1.7
+      ),
+      flowFbm__EFFECT_INDEX__(
+        position + firstWarp * 2.8 + vec2(8.3, 2.8) - drift * 0.7 + seedOffset.yx * 1.4
+      )
+    );
 
-    float palettePosition = clamp((firstZone + secondZone) * 0.5, 0.0, 1.0);
+    vec2 warpedPosition =
+      position +
+      (firstWarp - 0.5) * (2.4 * distortion) +
+      (secondWarp - 0.5) * (1.8 * distortion);
+    float field = flowFbm__EFFECT_INDEX__(warpedPosition + drift * 0.35);
+    float detail = flowNoise__EFFECT_INDEX__(warpedPosition * 1.9 - drift * 0.65 + seedOffset);
+    float billow = 1.0 - abs(field * 2.0 - 1.0);
+    float vaporRidge = 1.0 - abs(detail * 2.0 - 1.0);
+    float palettePosition = clamp(
+      field * 0.72 + billow * 0.22 + (detail - 0.5) * 0.12,
+      0.0,
+      1.0
+    );
     vec3 gradientColor = vec3(palettePosition);
     if (u_colorCount > 0.5) {
       gradientColor = flowPalette__EFFECT_INDEX__(palettePosition);
     }
 
-    float firstFold = 1.0 - abs(firstZone * 2.0 - 1.0);
-    float secondFold = 1.0 - abs(secondZone * 2.0 - 1.0);
-    float foldHighlight = max(firstFold, secondFold) * edgeHardness;
-    float surfaceLight = 0.92 + (secondWarp.y - 0.5) * 0.13;
-    vec3 litGradientColor =
-      clamp(gradientColor * surfaceLight * (1.0 + foldHighlight * 0.33), 0.0, 1.0);
+    float foldLight = smoothstep(0.45, 0.95, billow) * 0.22;
+    float vaporLight = smoothstep(0.62, 0.98, vaporRidge) * 0.1;
+    float shadow = smoothstep(0.0, 0.5, billow) * 0.12;
+    vec3 litGradientColor = clamp(gradientColor * (0.82 + foldLight + vaporLight - shadow), 0.0, 1.0);
 
     color.rgb = litGradientColor;
     color.a = 1.0;
@@ -136,7 +113,7 @@ export const flow = defineWebGLEffect({
   color: SHADER_COLOR,
   defaults: DEFAULTS,
   glsl: SHADER,
-  helpers: HELPERS,
+  helpers: (index) => `${valueNoiseHelpers('flow', index)}${HELPERS(index)}`,
   stringOptions: {
     colors: 'palette',
   },

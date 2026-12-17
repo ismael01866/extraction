@@ -33,6 +33,36 @@ type BgFlowEffect = {
     colors?: string[] | 'source';
   };
 
+type FillCycleEffect = {
+  type: 'fill-cycle';
+  colors?: string[] | 'source';
+} & NumericOptions<'fill-cycle'>;
+
+type FillMeshEffect = {
+  type: 'fill-mesh';
+  colors?: string[] | 'source';
+} & NumericOptions<'fill-mesh'>;
+
+type FillPlasmaEffect = {
+  type: 'fill-plasma';
+  colors?: string[] | 'source';
+} & NumericOptions<'fill-plasma'>;
+
+type FillRipplesEffect = {
+  type: 'fill-ripples';
+  colors?: string[] | 'source';
+} & NumericOptions<'fill-ripples'>;
+
+type FillSpiralEffect = {
+  type: 'fill-spiral';
+  colors?: string[] | 'source';
+} & NumericOptions<'fill-spiral'>;
+
+type FillStripesEffect = {
+  type: 'fill-stripes';
+  colors?: string[] | 'source';
+} & NumericOptions<'fill-stripes'>;
+
 type CursorChromaticEffect = {
   type: 'cursor-chromatic';
 } & NumericOptions<'cursor-chromatic'>;
@@ -42,6 +72,11 @@ type CursorDitherEffect = {
 } & Omit<NumericOptions<'cursor-dither'>, 'color'> & {
     color?: string;
   };
+
+type CursorFlowEffect = {
+  type: 'cursor-flow';
+  colors?: string[] | 'source';
+} & NumericOptions<'cursor-flow'>;
 
 type CursorGlitchEffect = {
   type: 'cursor-glitch';
@@ -71,18 +106,31 @@ type CursorRippleEffect = {
   edges?: 'clamp' | 'wrap' | 'mirror';
 } & Omit<NumericOptions<'cursor-ripple'>, 'edges'>;
 
+type CursorShatterEffect = {
+  type: 'cursor-shatter';
+  edges?: 'clamp' | 'wrap' | 'mirror';
+} & Omit<NumericOptions<'cursor-shatter'>, 'edges'>;
+
 export type WebGLEffectConfig =
   | BgChromaticEffect
   | FilterDitherEffect
   | BgFlowEffect
+  | FillCycleEffect
+  | FillMeshEffect
+  | FillPlasmaEffect
+  | FillRipplesEffect
+  | FillSpiralEffect
+  | FillStripesEffect
   | FilterGlitchEffect
   | FilterHalftoneEffect
   | DistortionWaveEffect
   | CursorChromaticEffect
   | CursorDitherEffect
+  | CursorFlowEffect
   | CursorGlitchEffect
   | CursorHalftoneEffect
   | CursorLensEffect
   | CursorLiquidEffect
   | CursorPixelEffect
-  | CursorRippleEffect;
+  | CursorRippleEffect
+  | CursorShatterEffect;

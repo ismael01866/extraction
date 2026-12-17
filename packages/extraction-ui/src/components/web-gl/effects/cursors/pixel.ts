@@ -4,7 +4,7 @@ const DEFAULTS = {
   decay: 0.9,
   edges: 0,
   gridSize: 12,
-  influenceRadius: 4,
+  radius: 4,
   strength: 1,
 } as const;
 

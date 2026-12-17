@@ -16,7 +16,7 @@ type EdgeMode = (typeof EDGE_OPTIONS)[number]['value'];
 export function Controls() {
   const [decay, setDecay] = useState(0.9);
   const [edges, setEdges] = useState<EdgeMode>('clamp');
-  const [trailExpansion, setTrailExpansion] = useState(10);
+  const [trailSpread, setTrailSpread] = useState(10);
   const [radiusPercent, setRadiusPercent] = useState(100);
   const [strength, setStrength] = useState(1);
 
@@ -26,12 +26,10 @@ export function Controls() {
         <WebGL className="size-full rounded-md">
           <WebGL.Canvas />
           <WebGL.Image
-            className="min-h-180 h-full rounded-md"
+            className="min-h-140 h-full rounded-md"
             src="/images/assets/sample-2.webp"
             alt="sample"
-            effect={[
-              { type: 'cursor-liquid', decay, edges, radiusPercent, trailExpansion, strength },
-            ]}
+            effect={[{ type: 'cursor-liquid', decay, edges, radiusPercent, trailSpread, strength }]}
           />
         </WebGL>
       }
@@ -54,14 +52,14 @@ export function Controls() {
         onChange={setDecay}
       />
       <RangeControl
-        id="cursor-liquid-trail-expansion"
-        label="Trail expansion"
+        id="cursor-liquid-trail-spread"
+        label="Trail spread"
         min={0}
         max={20}
         step={0.5}
-        value={trailExpansion}
+        value={trailSpread}
         formatValue={(value) => value.toFixed(1)}
-        onChange={setTrailExpansion}
+        onChange={setTrailSpread}
       />
       <RangeControl
         id="cursor-liquid-radius-percent"

@@ -18,7 +18,7 @@ export function Controls() {
         <WebGL className="size-full rounded-md">
           <WebGL.Canvas />
           <WebGL.Image
-            className="min-h-180 h-full rounded-md"
+            className="min-h-140 h-full rounded-md"
             src="/images/assets/sample-2.webp"
             alt="sample"
             effect={[
@@ -34,16 +34,6 @@ export function Controls() {
         </WebGL>
       }
     >
-      <RangeControl
-        id="filter-halftone-dot-frequency"
-        label="Dot frequency"
-        min={10}
-        max={300}
-        step={1}
-        value={dotFrequency}
-        formatValue={(value) => Math.round(value).toString()}
-        onChange={setDotFrequency}
-      />
       <RangeControl
         id="filter-halftone-angle"
         label="Angle"
@@ -63,6 +53,16 @@ export function Controls() {
         value={contrast}
         formatValue={(value) => value.toFixed(2)}
         onChange={setContrast}
+      />
+      <RangeControl
+        id="filter-halftone-dot-frequency"
+        label="Dot frequency"
+        min={10}
+        max={300}
+        step={1}
+        value={dotFrequency}
+        formatValue={(value) => Math.round(value).toString()}
+        onChange={setDotFrequency}
       />
       <RangeControl
         id="filter-halftone-strength"

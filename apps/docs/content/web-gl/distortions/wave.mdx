@@ -8,7 +8,7 @@ export const Component = (
     <WebGL.Canvas />
     <WebGL.Image
       src='/images/assets/sample-2.webp'
-      alt='sample-2'
+      alt='sample'
       effect={[{ type: 'distortion-wave' }]}
     />
   </WebGL>
@@ -31,7 +31,7 @@ export const Component = (
 | --- | --- | --- |
 | `type` | Selects the effect. | `'distortion-wave'` |
 | `angle` | Sets the direction the wave travels across the layer. | Degrees from `0` to `360` |
-| `waveFrequency` | Sets the number of wave cycles across the layer. | Larger values create more closely spaced waves |
+| `frequency` | Sets the number of wave cycles across the layer. | Larger values create more closely spaced waves |
 | `speed` | Controls the wave animation rate. | `0` pauses the wave; larger values move it faster |
 | `strength` | Controls displacement relative to the layer's shorter dimension. | `0` disables displacement; `1` is the maximum |
 | `waveform` | Selects the wave shape. | `'sine'`, `'triangle'`, `'square'`, `'sawtooth'`, or `'bounce'` |

@@ -8,7 +8,7 @@ export const cfg = {
       type: 'number',
       default: '0',
     },
-    'effect.waveFrequency': {
+    'effect.frequency': {
       type: 'number',
       default: '2',
     },

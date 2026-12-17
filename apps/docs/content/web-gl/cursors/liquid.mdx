@@ -8,7 +8,7 @@ export const Component = (
     <WebGL.Canvas />
     <WebGL.Image
       src='/images/assets/sample-2.webp'
-      alt='sample-2'
+      alt='sample'
       effect={[{ type: 'cursor-liquid' }]}
     />
   </WebGL>
@@ -32,7 +32,7 @@ export const Component = (
 | `type` | Selects the effect. | `'cursor-liquid'` |
 | `decay` | Controls how quickly older trail distortion fades. | `0` fades only at the trail lifetime; higher values fade faster |
 | `edges` | Controls sampling when displacement moves outside the image. | `'clamp'`, `'wrap'`, or `'mirror'` |
-| `trailExpansion` | Controls how quickly the trail influence widens as it ages. | `0` keeps its starting size; higher values expand it faster |
+| `trailSpread` | Controls how quickly the trail influence widens as it ages. | `0` keeps its starting size; higher values expand it faster |
 | `radiusPercent` | Scales the brush radius relative to the shorter image dimension. | `100` gives a radius of half that dimension |
 | `strength` | Scales the displacement applied by the liquid trail. | `0` disables distortion; higher values increase it |
 

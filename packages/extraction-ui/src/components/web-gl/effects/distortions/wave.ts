@@ -2,7 +2,7 @@ import { defineWebGLEffect } from '../define-effect';
 
 const DEFAULTS = {
   angle: 0,
-  waveFrequency: 2,
+  frequency: 2,
   speed: 1,
   strength: 0.2,
   waveform: 0,
@@ -22,7 +22,7 @@ const SHADER = /* glsl */ `
   );
 
   float wavePosition = dot(position, direction) / max(2.0 * extent, 1.0);
-  float wavePhase = wavePosition * TWO_PI * u_waveFrequency - time * u_speed;
+  float wavePhase = wavePosition * TWO_PI * u_frequency - time * u_speed;
   float normalizedPhase = fract(wavePhase / TWO_PI);
   float wave = sin(wavePhase);
 

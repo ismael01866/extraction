@@ -7,6 +7,8 @@ type WebGLEffectDefinition = {
   glsl: string;
   helpers?: (index: number, defaults: Record<string, number>) => string;
   stringOptions?: Record<string, WebGLStringOptionSchema>;
+  usesFlowField?: boolean;
+  usesShatterField?: boolean;
   usesPointerTrail?: boolean;
   usesSampledTrail?: boolean;
 };

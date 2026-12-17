@@ -1,0 +1,43 @@
+import { WebGL } from 'extraction-ui';
+
+import { cfg } from './shatter';
+import { Controls } from './shatter-controls';
+
+export const Component = (
+  <WebGL>
+    <WebGL.Canvas />
+    <WebGL.Image
+      src='/images/assets/sample-2.webp'
+      alt='sample'
+      effect={[{ type: 'cursor-shatter' }]}
+    />
+  </WebGL>
+);
+
+# Shatter
+
+<br />
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Controls,
+  }}
+  codeUsageOnly
+/>
+
+## Props
+
+| Prop | What it controls | Suggested values |
+| --- | --- | --- |
+| `type` | Selects the effect. | `'cursor-shatter'` |
+| `decay` | Controls how long displaced shards take to return. | `0.1`-`10` seconds |
+| `edges` | Controls sampling when shards move outside the image. | `'clamp'`, `'wrap'`, or `'mirror'` |
+| `radiusPx` | Sets the cursor influence radius in pixels. | `20`-`400` |
+| `seed` | Selects the deterministic shard layout. | `0`-`50` |
+| `shardCount` | Controls the number of shards; fewer shards are larger. | `8`-`32` |
+| `strength` | Controls how far shards move in response to cursor motion. | `0` disables movement; higher values increase it |
+| `refraction` | Controls how much light bends across shard seams. | `0`-`10` |
+
+## API
+
+<Api config={cfg} />

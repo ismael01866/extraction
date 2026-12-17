@@ -17,7 +17,7 @@ type Waveform = (typeof WAVEFORM_OPTIONS)[number]['value'];
 
 export function Controls() {
   const [angle, setAngle] = useState(0);
-  const [waveFrequency, setWaveFrequency] = useState(2);
+  const [frequency, setFrequency] = useState(2);
   const [speed, setSpeed] = useState(1);
   const [strength, setStrength] = useState(0.2);
   const [waveform, setWaveform] = useState<Waveform>('sine');
@@ -28,10 +28,10 @@ export function Controls() {
         <WebGL className="size-full rounded-md">
           <WebGL.Canvas />
           <WebGL.Image
-            className="min-h-180 h-full rounded-md"
+            className="min-h-140 h-full rounded-md"
             src="/images/assets/sample-2.webp"
             alt="Sample image with a wave distortion"
-            effect={[{ type: 'distortion-wave', angle, waveFrequency, speed, strength, waveform }]}
+            effect={[{ type: 'distortion-wave', angle, frequency, speed, strength, waveform }]}
           />
         </WebGL>
       }
@@ -55,16 +55,6 @@ export function Controls() {
         onChange={setAngle}
       />
       <RangeControl
-        id="distortion-wave-frequency"
-        label="Wave frequency"
-        min={0.1}
-        max={10}
-        step={0.1}
-        value={waveFrequency}
-        formatValue={(value) => value.toFixed(1)}
-        onChange={setWaveFrequency}
-      />
-      <RangeControl
         id="distortion-wave-speed"
         label="Speed"
         min={0}
@@ -83,6 +73,16 @@ export function Controls() {
         value={strength}
         formatValue={(value) => value.toFixed(2)}
         onChange={setStrength}
+      />
+      <RangeControl
+        id="distortion-wave-frequency"
+        label="Frequency"
+        min={0.1}
+        max={10}
+        step={0.1}
+        value={frequency}
+        formatValue={(value) => value.toFixed(1)}
+        onChange={setFrequency}
       />
     </WebGLEffectControlsLayout>
   );

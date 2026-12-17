@@ -12,7 +12,7 @@ export const cfg = {
       type: 'string',
       default: 'clamp',
     },
-    'effect.trailExpansion': {
+    'effect.trailSpread': {
       type: 'number',
       default: '10',
     },

@@ -1,0 +1,40 @@
+import { WebGL } from 'extraction-ui';
+
+import { cfg } from './stripes';
+import { Controls } from './stripes-controls';
+
+export const Component = (
+  <WebGL className='size-100'>
+    <WebGL.Canvas />
+    <WebGL.Fill effect={[{ type: 'fill-stripes' }]} />
+  </WebGL>
+);
+
+# Stripes
+
+<br />
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Controls,
+  }}
+  codeUsageOnly
+/>
+
+## Props
+
+| Prop | What it controls | Suggested values |
+| --- | --- | --- |
+| `type` | Selects the effect. | `'fill-stripes'` |
+| `colors` | Sets the colors used for successive stripes and gaps. | An array of 2-6 hex colors |
+| `angle` | Rotates the stripe direction. | `-180`-`180` degrees |
+| `offset` | Shifts the stripe pattern. | Any number |
+| `scale` | Controls the number and spacing of stripes. | `1`-`30` |
+| `softness` | Controls how softly the stripe edges blend. | `0`-`0.5` |
+| `speed` | Controls the stripe animation speed and direction. | Negative values reverse the animation |
+| `strokeWidth` | Controls the width of each stripe. | `0`-`0.5` |
+| `strokeTaper` | Narrows the stripes toward the fill edges. | `0`-`1` |
+
+## API
+
+<Api config={cfg} />

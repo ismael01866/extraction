@@ -17,7 +17,7 @@ export function Controls() {
   const [decay, setDecay] = useState(1);
   const [edges, setEdges] = useState<EdgeMode>('clamp');
   const [radiusPx, setRadiusPx] = useState(100);
-  const [trailExpansion, setTrailExpansion] = useState(3);
+  const [trailSpread, setTrailSpread] = useState(3);
   const [softness, setSoftness] = useState(1);
   const [strength, setStrength] = useState(1);
   const [thickness, setThickness] = useState(20);
@@ -28,7 +28,7 @@ export function Controls() {
         <WebGL className="size-full min-h-80 rounded-md">
           <WebGL.Canvas />
           <WebGL.Image
-            className="min-h-180 h-full rounded-md"
+            className="min-h-140 h-full rounded-md"
             src="/images/assets/sample-2.webp"
             alt="sample"
             effect={[
@@ -37,7 +37,7 @@ export function Controls() {
                 decay,
                 edges,
                 radiusPx,
-                trailExpansion,
+                trailSpread,
                 softness,
                 strength,
                 thickness,
@@ -65,14 +65,14 @@ export function Controls() {
         onChange={setDecay}
       />
       <RangeControl
-        id="cursor-ripple-trail-expansion"
-        label="Trail expansion"
+        id="cursor-ripple-trail-spread"
+        label="Trail spread"
         min={0}
         max={10}
         step={0.1}
-        value={trailExpansion}
+        value={trailSpread}
         formatValue={(value) => value.toFixed(1)}
-        onChange={setTrailExpansion}
+        onChange={setTrailSpread}
       />
       <RangeControl
         id="cursor-ripple-radius-px"

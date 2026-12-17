@@ -34,6 +34,8 @@ const FRAGMENT_HEADER = /* glsl */ `
   precision highp float;
   uniform sampler2D t_map;
   uniform sampler2D u_pixelGrid;
+  uniform sampler2D u_flowGrid;
+  uniform sampler2D u_shatterGrid;
   uniform vec2 u_mouse;
   uniform vec2 u_cursor;
   uniform vec2 u_origin;
