@@ -235,9 +235,6 @@ export * from './radio-group/radio-group.types';
 export { Rating } from './rating';
 export * from './rating/rating.types';
 
-export { WebGL } from './web-gl';
-export * from './web-gl/web-gl.types';
-
 export { ScrollArea } from './scroll-area';
 export * from './scroll-area/scroll-area.types';
 

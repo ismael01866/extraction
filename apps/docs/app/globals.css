@@ -375,15 +375,6 @@ html.dark .shiki code .rehype-pretty-copy {
 /**  Custom   */
 /** ──────────────────────────── */
 
-.web-gl-color-input {
-  @apply appearance-none overflow-hidden;
-}
-
-.web-gl-color-input::-moz-color-swatch,
-.web-gl-color-input::-webkit-color-swatch {
-  @apply border-none;
-}
-
 .base-container {
   @apply mx-auto flex w-full flex-wrap gap-3 rounded-md p-8;
 

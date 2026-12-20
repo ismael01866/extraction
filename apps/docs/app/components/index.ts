@@ -9,4 +9,3 @@ export * from './motion-in-view';
 export * from './navigation-events';
 export * from './production-analytics';
 export * from './typography';
-export * from './web-gl-effect-controls';
