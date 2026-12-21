@@ -10,7 +10,7 @@ export const AvatarGroup = <T extends ElementType = 'div'>(props: AvatarGroupPro
 
   return (
     <Element
-      as={as as ElementType<any>}
+      as={as as ElementType}
       cssClassName={`ex-avatar-group `}
       data-orientation={orientation}
       {...rest}

@@ -16,7 +16,7 @@ export const CollapsibleRoot = <T extends ElementType = 'div'>(props: Collapsibl
 
   return (
     <Collapsible.Root asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-collapsible">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-collapsible">
         {children}
       </Element>
     </Collapsible.Root>
@@ -32,7 +32,7 @@ export const CollapsibleTrigger = <T extends ElementType = 'div'>(
 
   return (
     <Collapsible.Trigger asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-collapsible-trigger">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-collapsible-trigger">
         {children}
       </Element>
     </Collapsible.Trigger>
@@ -48,7 +48,7 @@ export const CollapsibleContent = <T extends ElementType = 'div'>(
 
   return (
     <Collapsible.Content asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-collapsible-content">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-collapsible-content">
         {children}
       </Element>
     </Collapsible.Content>

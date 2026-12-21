@@ -131,7 +131,7 @@ export const SegmentedControlRoot = <T extends ElementType = 'div'>(
         {...rest}
       >
         <Element
-          as={as as ElementType<any>}
+          as={as as ElementType}
           ref={rootRef}
           asChild={asChild}
           cssClassName="ex-segmented-control"
@@ -187,7 +187,7 @@ export const SegmentedControlItem = <T extends ElementType = 'button'>(
   return (
     <RadioGroup.Item value={stringValue} asChild {...rest}>
       <Element
-        as={as as ElementType<any>}
+        as={as as ElementType}
         asChild={asChild}
         cssClassName="ex-segmented-control-item"
         ref={setItemRef}
@@ -238,7 +238,7 @@ export const SegmentedControlIndicator = <T extends ElementType = 'div'>(
   return (
     <Element
       aria-hidden
-      as={as as ElementType<any>}
+      as={as as ElementType}
       asChild={asChild}
       cssClassName="ex-segmented-control-indicator"
       style={{

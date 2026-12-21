@@ -16,7 +16,7 @@ export const EmptyStateRoot = <T extends ElementType = 'div'>(props: EmptyStateP
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-empty-state" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-empty-state" {...rest}>
       {children}
     </Element>
   );
@@ -30,7 +30,7 @@ export const EmptyStateContent = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-empty-state-content" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-empty-state-content" {...rest}>
       {children}
     </Element>
   );
@@ -44,7 +44,7 @@ export const EmptyStateSection = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-empty-state-section" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-empty-state-section" {...rest}>
       {children}
     </Element>
   );
@@ -56,7 +56,7 @@ export const EmptyStateTitle = <T extends ElementType = 'div'>(props: EmptyState
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-empty-state-title" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-empty-state-title" {...rest}>
       {children}
     </Element>
   );
@@ -70,7 +70,7 @@ export const EmptyStateDescription = <T extends ElementType = 'p'>(
   const { as = 'p', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-empty-state-description" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-empty-state-description" {...rest}>
       {children}
     </Element>
   );
@@ -84,7 +84,7 @@ export const EmptyStateIndicator = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-empty-state-indicator" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-empty-state-indicator" {...rest}>
       {children}
     </Element>
   );

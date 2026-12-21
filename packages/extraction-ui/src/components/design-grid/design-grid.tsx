@@ -20,12 +20,7 @@ export const DesignGrid = <T extends ElementType = 'div'>(props: DesignGridProps
   const totalCells = cols * (rows || 1);
 
   return (
-    <Element
-      as={as as ElementType<any>}
-      cssClassName="ex-design-grid"
-      className={className}
-      {...rest}
-    >
+    <Element as={as as ElementType} cssClassName="ex-design-grid" className={className} {...rest}>
       {Array.from({ length: totalCells }).map((_, index) => (
         <div
           key={`cell-${Math.floor(index / cols)}-${index % cols}`}

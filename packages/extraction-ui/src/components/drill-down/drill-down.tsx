@@ -39,7 +39,7 @@
 //   return (
 //     <DrillDownContext.Provider value={context}>
 //       <Element
-//         as={as as ElementType<any>}
+//         as={as as ElementType}
 //         cssClassName="ex-drill-down"
 //         data-direction={context.direction}
 //         ref={rootRef}
@@ -65,7 +65,7 @@
 //   const { as = 'ul', children, ...rest } = props;
 
 //   return (
-//     <Element as={as as ElementType<any>} cssClassName="ex-drill-down-list" {...rest}>
+//     <Element as={as as ElementType} cssClassName="ex-drill-down-list" {...rest}>
 //       {children}
 //     </Element>
 //   );
@@ -88,7 +88,7 @@
 //   return (
 //     <DrillDownItemContext.Provider value={item}>
 //       <Element
-//         as={as as ElementType<any>}
+//         as={as as ElementType}
 //         asChild={asChild}
 //         cssClassName="ex-drill-down-item"
 //         data-state={item.isOpen ? 'open' : 'closed'}
@@ -123,7 +123,7 @@
 
 //   return (
 //     <Element
-//       as={as as ElementType<any>}
+//       as={as as ElementType}
 //       asChild={asChild}
 //       cssClassName="ex-drill-down-trigger"
 //       id={item.triggerId}
@@ -161,7 +161,7 @@
 //   return createPortal(
 //     <DrillDownLevelContext.Provider value={item.path}>
 //       <Element
-//         as={as as ElementType<any>}
+//         as={as as ElementType}
 //         asChild={asChild}
 //         cssClassName="ex-drill-down-content"
 //         id={item.contentId}
@@ -188,7 +188,7 @@
 //   const { as = 'div', children, ...rest } = props;
 
 //   return (
-//     <Element as={as as ElementType<any>} cssClassName="ex-drill-down-section" {...rest}>
+//     <Element as={as as ElementType} cssClassName="ex-drill-down-section" {...rest}>
 //       {children}
 //     </Element>
 //   );
@@ -201,7 +201,7 @@
 
 //   return (
 //     <Element
-//       as={as as ElementType<any>}
+//       as={as as ElementType}
 //       asChild={asChild}
 //       cssClassName="ex-drill-down-link"
 //       {...rest}
@@ -217,7 +217,7 @@
 //   const { as = 'span', children, ...rest } = props;
 
 //   return (
-//     <Element as={as as ElementType<any>} cssClassName="ex-drill-down-icon" {...rest}>
+//     <Element as={as as ElementType} cssClassName="ex-drill-down-icon" {...rest}>
 //       {children ?? (
 //         <svg className="ex-drill-down-icon-svg" viewBox="0 0 24 24">
 //           <path d="m6 9 6 6 6-6"></path>
@@ -242,7 +242,7 @@
 
 //   return children ? (
 //     <Element
-//       as={as as ElementType<any>}
+//       as={as as ElementType}
 //       asChild={asChild}
 //       cssClassName="ex-drill-down-back"
 //       type={as === 'button' ? 'button' : undefined}

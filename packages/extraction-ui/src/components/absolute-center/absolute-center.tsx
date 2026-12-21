@@ -9,7 +9,7 @@ export const AbsoluteCenter = <T extends ElementType = 'div'>(props: AbsoluteCen
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-absolute-center" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-absolute-center" {...rest}>
       {children}
     </Element>
   );

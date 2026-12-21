@@ -9,7 +9,7 @@ export const Display = <T extends ElementType = 'p'>(props: DisplayProps<T>) => 
   const { as = 'p', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-display" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-display" {...rest}>
       {children}
     </Element>
   );

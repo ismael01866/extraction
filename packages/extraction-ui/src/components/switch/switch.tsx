@@ -27,7 +27,7 @@ export const SwitchThumb = <T extends ElementType = 'span'>(props: SwitchThumbPr
 
   return (
     <Switch.Thumb asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-switch-thumb">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-switch-thumb">
         {children}
       </Element>
     </Switch.Thumb>

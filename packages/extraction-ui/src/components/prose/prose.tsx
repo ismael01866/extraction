@@ -9,7 +9,7 @@ export const Prose = <T extends ElementType = 'div'>(props: ProseProps<T>) => {
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-prose prose" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-prose prose" {...rest}>
       {children}
     </Element>
   );

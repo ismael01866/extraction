@@ -29,7 +29,7 @@ export const MarqueeRoot = <T extends ElementType = 'div'>(props: MarqueeProps<T
   return (
     <MarqueeContext.Provider value={context}>
       <Element
-        as={as as ElementType<any>}
+        as={as as ElementType}
         cssClassName="ex-marquee"
         data-orientation={orientation}
         {...rest}
@@ -80,7 +80,7 @@ export const MarqueeTrack = <T extends ElementType = 'div'>(props: MarqueeTrackP
   return (
     <Element
       ref={mergedRef}
-      as={as as ElementType<any>}
+      as={as as ElementType}
       cssClassName="ex-marquee-track"
       data-draggable={draggable || undefined}
       onDragStart={handleDragStart}
@@ -99,7 +99,7 @@ export const MarqueeItem = <T extends ElementType = 'div'>(props: MarqueeItemPro
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-marquee-item" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-marquee-item" {...rest}>
       {children}
     </Element>
   );

@@ -18,7 +18,7 @@ export const AppLayoutRoot = <T extends ElementType = 'div'>(props: AppLayoutPro
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-app-layout" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-app-layout" {...rest}>
       {children}
     </Element>
   );
@@ -32,7 +32,7 @@ export const AppLayoutHeader = <T extends ElementType = 'header'>(
   const { as = 'header', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-app-layout-header" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-app-layout-header" {...rest}>
       {children}
     </Element>
   );
@@ -44,7 +44,7 @@ export const AppLayoutBody = <T extends ElementType = 'div'>(props: AppLayoutBod
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-app-layout-body" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-app-layout-body" {...rest}>
       {children}
     </Element>
   );
@@ -58,7 +58,7 @@ export const AppLayoutSidenav = <T extends ElementType = 'nav'>(
   const { as = 'nav', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-app-layout-sidenav" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-app-layout-sidenav" {...rest}>
       {children}
     </Element>
   );
@@ -70,7 +70,7 @@ export const AppLayoutMain = <T extends ElementType = 'main'>(props: AppLayoutMa
   const { as = 'main', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-app-layout-main" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-app-layout-main" {...rest}>
       {children}
     </Element>
   );
@@ -82,7 +82,7 @@ export const AppLayoutAside = <T extends ElementType = 'aside'>(props: AppLayout
   const { as = 'aside', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-app-layout-aside" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-app-layout-aside" {...rest}>
       {children}
     </Element>
   );
@@ -96,7 +96,7 @@ export const AppLayoutFooter = <T extends ElementType = 'footer'>(
   const { as = 'footer', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-app-layout-footer" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-app-layout-footer" {...rest}>
       {children}
     </Element>
   );
@@ -110,7 +110,7 @@ export const AppLayoutSection = <T extends ElementType = 'section'>(
   const { as = 'section', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-app-layout-section" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-app-layout-section" {...rest}>
       {children}
     </Element>
   );

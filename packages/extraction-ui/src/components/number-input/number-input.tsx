@@ -81,7 +81,7 @@ export const NumberInputRoot = <T extends ElementType = 'div'>(props: NumberInpu
 
   return (
     <NumberInputContext.Provider value={context}>
-      <Element as={as as ElementType<any>} cssClassName="ex-number-input" {...rest}>
+      <Element as={as as ElementType} cssClassName="ex-number-input" {...rest}>
         {children}
       </Element>
     </NumberInputContext.Provider>
@@ -147,7 +147,7 @@ export const NumberInputField = <T extends ElementType = 'input'>(
       aria-valuemin={min}
       aria-valuemax={max}
       aria-valuenow={value}
-      as={as as ElementType<any>}
+      as={as as ElementType}
       cssClassName="ex-number-input-field"
       inputMode="decimal"
       role="spinbutton"
@@ -168,7 +168,7 @@ export const NumberInputControl = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-number-input-control" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-number-input-control" {...rest}>
       {children}
     </Element>
   );
@@ -193,7 +193,7 @@ export const NumberInputIncrementButton = <T extends ElementType = 'button'>(
 
   return (
     <Element
-      as={as as ElementType<any>}
+      as={as as ElementType}
       aria-label="increment"
       cssClassName="ex-number-input-increment-button"
       disabled={disabled}
@@ -233,7 +233,7 @@ export const NumberInputDecrementButton = <T extends ElementType = 'button'>(
 
   return (
     <Element
-      as={as as ElementType<any>}
+      as={as as ElementType}
       aria-label="decrement"
       cssClassName="ex-number-input-decrement-button"
       disabled={disabled}

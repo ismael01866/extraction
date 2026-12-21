@@ -9,7 +9,7 @@ export const Mark = <T extends ElementType = 'mark'>(props: MarkProps<T>) => {
   const { as = 'mark', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-mark" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-mark" {...rest}>
       {children}
     </Element>
   );

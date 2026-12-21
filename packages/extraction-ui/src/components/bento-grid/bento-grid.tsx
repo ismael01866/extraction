@@ -15,7 +15,7 @@ export const BentoGridRoot = <T extends ElementType = 'div'>(props: BentoGridPro
 
   return (
     <Element
-      as={as as ElementType<any>}
+      as={as as ElementType}
       cssClassName="ex-bento-grid"
       style={{
         ...(minChildWidth && { '--ex-bento-grid-min-child-width': minChildWidth }),
@@ -34,7 +34,7 @@ export const BentoGridCol = <T extends ElementType = 'div'>(props: BentoGridColP
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-bento-grid-col" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-bento-grid-col" {...rest}>
       {children}
     </Element>
   );
@@ -46,7 +46,7 @@ export const BentoGridRow = <T extends ElementType = 'div'>(props: BentoGridRowP
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-bento-grid-row" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-bento-grid-row" {...rest}>
       {children}
     </Element>
   );
@@ -58,7 +58,7 @@ export const BentoGridItem = <T extends ElementType = 'div'>(props: BentoGridIte
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-bento-grid-item" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-bento-grid-item" {...rest}>
       {children}
     </Element>
   );

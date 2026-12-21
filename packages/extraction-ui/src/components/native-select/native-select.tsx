@@ -13,7 +13,7 @@ export const NativeSelectRoot = <T extends ElementType = 'div'>(props: NativeSel
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-native-select" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-native-select" {...rest}>
       {children}
     </Element>
   );
@@ -27,7 +27,7 @@ export const NativeSelectField = <T extends ElementType = 'select'>(
   const { as = 'select', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-native-select-field" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-native-select-field" {...rest}>
       {children}
     </Element>
   );
@@ -41,7 +41,7 @@ export const NativeSelectIcon = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-native-select-icon" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-native-select-icon" {...rest}>
       {children ?? (
         <svg className="ex-native-select-icon-svg" viewBox="0 0 24 24">
           <path d="m6 9 6 6 6-6"></path>

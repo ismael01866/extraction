@@ -9,7 +9,7 @@ export const Center = <T extends ElementType = 'div'>(props: CenterProps<T>) => 
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-center" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-center" {...rest}>
       {children}
     </Element>
   );

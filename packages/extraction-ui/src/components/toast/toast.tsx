@@ -79,7 +79,7 @@ export const ToastRoot = <T extends ElementType = 'div'>(props: ToastProps<T>) =
   return (
     <Toast.Root asChild {...rest}>
       <Element
-        as={as as ElementType<any>}
+        as={as as ElementType}
         asChild={asChild}
         cssClassName="ex-toast"
         data-placement={placement}
@@ -96,7 +96,7 @@ export const ToastViewport = <T extends ElementType = 'div'>(props: ToastViewpor
 
   return (
     <Toast.Viewport asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-toast-viewport">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-toast-viewport">
         {children}
       </Element>
     </Toast.Viewport>
@@ -109,7 +109,7 @@ export const ToastContent = <T extends ElementType = 'div'>(props: ToastContentP
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-toast-content" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-toast-content" {...rest}>
       {children}
     </Element>
   );
@@ -121,7 +121,7 @@ export const ToastIndicator = <T extends ElementType = 'div'>(props: ToastIndica
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-toast-indicator" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-toast-indicator" {...rest}>
       {children ?? (
         <svg className="ex-toast-indicator-svg" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="10"></circle>
@@ -140,7 +140,7 @@ export const ToastTitle = <T extends ElementType = 'div'>(props: ToastTitleProps
 
   return (
     <Toast.Title asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-toast-title">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-toast-title">
         {children}
       </Element>
     </Toast.Title>
@@ -154,7 +154,7 @@ export const ToastDescription = <T extends ElementType = 'p'>(props: ToastDescri
 
   return (
     <Toast.Description asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-toast-description">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-toast-description">
         {children}
       </Element>
     </Toast.Description>
@@ -168,7 +168,7 @@ export const ToastAction = <T extends ElementType = 'div'>(props: ToastActionPro
 
   return (
     <Toast.Action asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-toast-action">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-toast-action">
         {children}
       </Element>
     </Toast.Action>
@@ -183,7 +183,7 @@ export const ToastClose = <T extends ElementType = 'div'>(props: ToastCloseProps
   return (
     <Toast.Close asChild {...rest}>
       {children ? (
-        <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-toast-close">
+        <Element as={as as ElementType} asChild={asChild} cssClassName="ex-toast-close">
           {children}
         </Element>
       ) : (

@@ -32,7 +32,7 @@ export const MenubarRoot = <T extends ElementType = 'div'>(props: MenubarProps<T
 
   return (
     <Menubar.Root asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-menubar">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-menubar">
         {children}
       </Element>
     </Menubar.Root>
@@ -54,7 +54,7 @@ export const MenubarTrigger = <T extends ElementType = 'button'>(props: MenubarT
 
   return (
     <Menubar.Trigger asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-menubar-trigger">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-menubar-trigger">
         {children}
       </Element>
     </Menubar.Trigger>
@@ -83,7 +83,7 @@ export const MenubarContent = <T extends ElementType = 'div'>(props: MenubarCont
 
   return (
     <Menubar.Content asChild alignOffset={alignOffset} sideOffset={sideOffset} {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-menubar-content">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-menubar-content">
         {children}
       </Element>
     </Menubar.Content>
@@ -96,7 +96,7 @@ export const MenubarSection = <T extends ElementType = 'div'>(props: MenubarSect
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-menubar-section" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-menubar-section" {...rest}>
       {children}
     </Element>
   );
@@ -123,7 +123,7 @@ export const MenubarItem = <T extends ElementType = 'div'>(props: MenubarItemPro
 
   return (
     <Menubar.Item asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-menubar-item">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-menubar-item">
         {children}
       </Element>
     </Menubar.Item>
@@ -139,7 +139,7 @@ export const MenubarIndicator = <T extends ElementType = 'div'>(
 
   return (
     <Menubar.ItemIndicator forceMount={forceMount} asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-menubar-indicator">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-menubar-indicator">
         {children}
       </Element>
     </Menubar.ItemIndicator>
@@ -153,7 +153,7 @@ export const MenubarLabel = <T extends ElementType = 'div'>(props: MenubarLabelP
 
   return (
     <Menubar.Label asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-menubar-label">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-menubar-label">
         {children}
       </Element>
     </Menubar.Label>
@@ -166,7 +166,7 @@ export const MenubarCommand = <T extends ElementType = 'div'>(props: MenubarComm
   const { as = 'kbd', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-menubar-command" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-menubar-command" {...rest}>
       {children}
     </Element>
   );
@@ -181,7 +181,7 @@ export const MenubarSeparator = <T extends ElementType = 'div'>(
 
   return (
     <Menubar.Separator asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-menubar-separator">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-menubar-separator">
         {children}
       </Element>
     </Menubar.Separator>
@@ -197,7 +197,7 @@ export const MenubarRadioGroup = <T extends ElementType = 'div'>(
 
   return (
     <Menubar.RadioGroup asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-menubar-radio-group">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-menubar-radio-group">
         {children}
       </Element>
     </Menubar.RadioGroup>
@@ -213,7 +213,7 @@ export const MenubarRadioItem = <T extends ElementType = 'div'>(
 
   return (
     <Menubar.RadioItem asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-menubar-radio-item">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-menubar-radio-item">
         {children}
       </Element>
     </Menubar.RadioItem>
@@ -229,11 +229,7 @@ export const MenubarCheckboxItem = <T extends ElementType = 'div'>(
 
   return (
     <Menubar.CheckboxItem asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-menubar-checkbox-item"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-menubar-checkbox-item">
         {children}
       </Element>
     </Menubar.CheckboxItem>
@@ -247,7 +243,7 @@ export const MenubarSub = <T extends ElementType = 'div'>(props: MenubarSubProps
 
   return (
     <Menubar.Sub asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-menubar-sub">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-menubar-sub">
         {children}
       </Element>
     </Menubar.Sub>
@@ -263,7 +259,7 @@ export const MenubarSubTrigger = <T extends ElementType = 'div'>(
 
   return (
     <Menubar.SubTrigger asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-menubar-sub-trigger">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-menubar-sub-trigger">
         {children}
       </Element>
     </Menubar.SubTrigger>
@@ -279,7 +275,7 @@ export const MenubarSubContent = <T extends ElementType = 'div'>(
 
   return (
     <Menubar.SubContent asChild alignOffset={alignOffset} {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-menubar-sub-content">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-menubar-sub-content">
         {children}
       </Element>
     </Menubar.SubContent>

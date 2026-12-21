@@ -9,7 +9,7 @@ export const InputRoot = <T extends ElementType = 'input'>(props: InputProps<T>)
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-input" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-input" {...rest}>
       {children}
     </Element>
   );
@@ -21,7 +21,7 @@ export const InputField = <T extends ElementType = 'input'>(props: InputFieldPro
   const { as = 'input', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-input-field" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-input-field" {...rest}>
       {children}
     </Element>
   );

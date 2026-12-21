@@ -12,7 +12,7 @@ export const SliderRoot = <T extends ElementType = 'div'>(props: SliderProps<T>)
 
   return (
     <Slider.Root asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-slider">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-slider">
         {children}
       </Element>
     </Slider.Root>
@@ -26,7 +26,7 @@ export const SliderTrack = <T extends ElementType = 'div'>(props: SliderTrackPro
 
   return (
     <Slider.Track asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-slider-track">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-slider-track">
         {children}
       </Element>
     </Slider.Track>
@@ -40,7 +40,7 @@ export const SliderRange = <T extends ElementType = 'div'>(props: SliderRangePro
 
   return (
     <Slider.Range asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-slider-range">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-slider-range">
         {children}
       </Element>
     </Slider.Range>
@@ -54,7 +54,7 @@ export const SliderThumb = <T extends ElementType = 'div'>(props: SliderThumbPro
 
   return (
     <Slider.Thumb asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-slider-thumb">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-slider-thumb">
         {children}
       </Element>
     </Slider.Thumb>

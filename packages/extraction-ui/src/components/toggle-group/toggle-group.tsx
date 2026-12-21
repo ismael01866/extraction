@@ -39,7 +39,7 @@ export const ToggleGroupRoot = <T extends ElementType = 'div'>(props: ToggleGrou
           onValueChange: setActiveValue,
         } as React.ComponentProps<typeof ToggleGroup.Root>)}
       >
-        <Element as={as as ElementType<any>} cssClassName="ex-toggle-group">
+        <Element as={as as ElementType} cssClassName="ex-toggle-group">
           {children}
         </Element>
       </ToggleGroup.Root>
@@ -62,7 +62,7 @@ export const ToggleGroupItem = <T extends ElementType = 'div'>(props: ToggleGrou
 
   return (
     <ToggleGroup.Item asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-toggle-group-item">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-toggle-group-item">
         {children}
       </Element>
     </ToggleGroup.Item>

@@ -9,7 +9,7 @@ export const ColorSwatch = <T extends ElementType = 'div'>(props: ColorSwatchPro
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-color-swatch" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-color-swatch" {...rest}>
       {children}
     </Element>
   );

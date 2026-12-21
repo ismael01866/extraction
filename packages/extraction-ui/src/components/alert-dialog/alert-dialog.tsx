@@ -33,7 +33,7 @@ export const AlertDialogTrigger = <T extends ElementType = 'div'>(
 
   return (
     <AlertDialog.Trigger asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-alert-dialog-trigger">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-alert-dialog-trigger">
         {children}
       </Element>
     </AlertDialog.Trigger>
@@ -57,7 +57,7 @@ export const AlertDialogOverlay = <T extends ElementType = 'div'>(
 
   return (
     <AlertDialog.Overlay asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-alert-dialog-overlay">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-alert-dialog-overlay">
         {children}
       </Element>
     </AlertDialog.Overlay>
@@ -73,7 +73,7 @@ export const AlertDialogContent = <T extends ElementType = 'div'>(
 
   return (
     <AlertDialog.Content asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-alert-dialog-content">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-alert-dialog-content">
         {children}
       </Element>
     </AlertDialog.Content>
@@ -88,7 +88,7 @@ export const AlertDialogSection = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-alert-dialog-section" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-alert-dialog-section" {...rest}>
       {children}
     </Element>
   );
@@ -103,7 +103,7 @@ export const AlertDialogCancel = <T extends ElementType = 'div'>(
 
   return (
     <AlertDialog.Cancel asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-alert-dialog-cancel">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-alert-dialog-cancel">
         {children}
       </Element>
     </AlertDialog.Cancel>
@@ -119,7 +119,7 @@ export const AlertDialogAction = <T extends ElementType = 'div'>(
 
   return (
     <AlertDialog.Action asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-alert-dialog-action">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-alert-dialog-action">
         {children}
       </Element>
     </AlertDialog.Action>
@@ -135,7 +135,7 @@ export const AlertDialogTitle = <T extends ElementType = 'div'>(
 
   return (
     <AlertDialog.Title asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-alert-dialog-title">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-alert-dialog-title">
         {children}
       </Element>
     </AlertDialog.Title>
@@ -151,11 +151,7 @@ export const AlertDialogDescription = <T extends ElementType = 'p'>(
 
   return (
     <AlertDialog.Description asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-alert-dialog-description"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-alert-dialog-description">
         {children}
       </Element>
     </AlertDialog.Description>

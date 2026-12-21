@@ -10,7 +10,7 @@ export const Group = <T extends ElementType = 'div'>(props: GroupProps<T>) => {
 
   return (
     <Element
-      as={as as ElementType<any>}
+      as={as as ElementType}
       cssClassName={`ex-group `}
       data-orientation={orientation}
       {...rest}

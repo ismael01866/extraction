@@ -39,7 +39,7 @@ export const ContextMenuTrigger = <T extends ElementType = 'div'>(
 
   return (
     <ContextMenu.Trigger asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-context-menu-trigger">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-context-menu-trigger">
         {children}
       </Element>
     </ContextMenu.Trigger>
@@ -63,7 +63,7 @@ export const ContextMenuContent = <T extends ElementType = 'div'>(
 
   return (
     <ContextMenu.Content asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-context-menu-content">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-context-menu-content">
         {children}
       </Element>
     </ContextMenu.Content>
@@ -78,7 +78,7 @@ export const ContextMenuSection = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-context-menu-section" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-context-menu-section" {...rest}>
       {children}
     </Element>
   );
@@ -91,7 +91,7 @@ export const ContextMenuItem = <T extends ElementType = 'div'>(props: ContextMen
 
   return (
     <ContextMenu.Item asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-context-menu-item">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-context-menu-item">
         {children}
       </Element>
     </ContextMenu.Item>
@@ -108,7 +108,7 @@ export const ContextMenuIndicator = <T extends ElementType = 'div'>(
   return (
     <ContextMenu.ItemIndicator forceMount={forceMount} asChild {...rest}>
       <Element
-        as={as as ElementType<any>}
+        as={as as ElementType}
         asChild={asChild}
         cssClassName="ex-context-menu-item-indicator"
       >
@@ -127,7 +127,7 @@ export const ContextMenuLabel = <T extends ElementType = 'div'>(
 
   return (
     <ContextMenu.Label asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-context-menu-label">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-context-menu-label">
         {children}
       </Element>
     </ContextMenu.Label>
@@ -142,7 +142,7 @@ export const ContextMenuCommand = <T extends ElementType = 'div'>(
   const { as = 'kbd', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-context-menu-command" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-context-menu-command" {...rest}>
       {children}
     </Element>
   );
@@ -157,11 +157,7 @@ export const ContextMenuSeparator = <T extends ElementType = 'div'>(
 
   return (
     <ContextMenu.Separator asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-context-menu-separator"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-context-menu-separator">
         {children}
       </Element>
     </ContextMenu.Separator>
@@ -177,11 +173,7 @@ export const ContextMenuRadioGroup = <T extends ElementType = 'div'>(
 
   return (
     <ContextMenu.RadioGroup asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-context-menu-radio-group"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-context-menu-radio-group">
         {children}
       </Element>
     </ContextMenu.RadioGroup>
@@ -197,11 +189,7 @@ export const ContextMenuRadioItem = <T extends ElementType = 'div'>(
 
   return (
     <ContextMenu.RadioItem asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-context-menu-radio-item"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-context-menu-radio-item">
         {children}
       </Element>
     </ContextMenu.RadioItem>
@@ -218,7 +206,7 @@ export const ContextMenuCheckboxItem = <T extends ElementType = 'div'>(
   return (
     <ContextMenu.CheckboxItem asChild {...rest}>
       <Element
-        as={as as ElementType<any>}
+        as={as as ElementType}
         asChild={asChild}
         cssClassName="ex-context-menu-checkbox-item"
       >
@@ -235,7 +223,7 @@ export const ContextMenuSub = <T extends ElementType = 'div'>(props: ContextMenu
 
   return (
     <ContextMenu.Sub asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-context-menu-sub">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-context-menu-sub">
         {children}
       </Element>
     </ContextMenu.Sub>
@@ -251,11 +239,7 @@ export const ContextMenuSubTrigger = <T extends ElementType = 'div'>(
 
   return (
     <ContextMenu.SubTrigger asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-context-menu-sub-trigger"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-context-menu-sub-trigger">
         {children}
       </Element>
     </ContextMenu.SubTrigger>
@@ -271,11 +255,7 @@ export const ContextMenuSubContent = <T extends ElementType = 'div'>(
 
   return (
     <ContextMenu.SubContent asChild alignOffset={alignOffset} {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-context-menu-sub-content"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-context-menu-sub-content">
         {children}
       </Element>
     </ContextMenu.SubContent>

@@ -16,7 +16,7 @@ export const CheckboxRoot = <T extends ElementType = 'div'>(props: CheckboxRootP
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-checkbox" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-checkbox" {...rest}>
       {children}
     </Element>
   );
@@ -31,7 +31,7 @@ export const CheckboxControl = <T extends ElementType = 'button'>(
 
   return (
     <Checkbox.Root asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-checkbox-control">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-checkbox-control">
         {children}
       </Element>
     </Checkbox.Root>
@@ -47,7 +47,7 @@ export const CheckboxIndicator = <T extends ElementType = 'div'>(
 
   return (
     <Checkbox.Indicator asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-checkbox-indicator">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-checkbox-indicator">
         {children ?? (
           <svg className="ex-checkbox-indicator-svg" viewBox="0 0 24 24">
             <path d="M20 6 9 17l-5-5"></path>
@@ -64,7 +64,7 @@ export const CheckboxLabel = <T extends ElementType = 'label'>(props: CheckboxLa
   const { as = 'label', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-checkbox-label" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-checkbox-label" {...rest}>
       {children}
     </Element>
   );

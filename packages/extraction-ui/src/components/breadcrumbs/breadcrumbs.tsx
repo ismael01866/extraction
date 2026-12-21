@@ -16,7 +16,7 @@ export const BreadcrumbsRoot = <T extends ElementType = 'nav'>(props: Breadcrumb
   const { as = 'nav', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-breadcrumbs" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-breadcrumbs" {...rest}>
       {children}
     </Element>
   );
@@ -28,7 +28,7 @@ export const BreadcrumbsList = <T extends ElementType = 'div'>(props: Breadcrumb
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-breadcrumbs-list" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-breadcrumbs-list" {...rest}>
       {children}
     </Element>
   );
@@ -40,7 +40,7 @@ export const BreadcrumbsItem = <T extends ElementType = 'div'>(props: Breadcrumb
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-breadcrumbs-item" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-breadcrumbs-item" {...rest}>
       {children}
     </Element>
   );
@@ -52,7 +52,7 @@ export const BreadcrumbsLink = <T extends ElementType = 'a'>(props: BreadcrumbsL
   const { as = 'a', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-breadcrumbs-link" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-breadcrumbs-link" {...rest}>
       {children}
     </Element>
   );
@@ -66,7 +66,7 @@ export const BreadcrumbsCurrentLink = <T extends ElementType = 'a'>(
   const { as = 'a', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-breadcrumbs-current-link" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-breadcrumbs-current-link" {...rest}>
       {children}
     </Element>
   );
@@ -80,7 +80,7 @@ export const BreadcrumbsSeparator = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-breadcrumbs-separator" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-breadcrumbs-separator" {...rest}>
       {children ?? (
         <svg className="ex-breadcrumbs-separator-svg" viewBox="0 0 24 24">
           <path d="m9 18 6-6-6-6"></path>

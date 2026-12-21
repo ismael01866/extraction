@@ -11,12 +11,7 @@ export const BgImage = <T extends ElementType = 'div'>(props: BgImageProps<T>) =
   const combinedStyle = src ? { ...style, backgroundImage: `url('${src}')` } : style;
 
   return (
-    <Element
-      as={as as ElementType<any>}
-      cssClassName={`ex-bg-image`}
-      style={combinedStyle}
-      {...rest}
-    >
+    <Element as={as as ElementType} cssClassName={`ex-bg-image`} style={combinedStyle} {...rest}>
       {children}
     </Element>
   );

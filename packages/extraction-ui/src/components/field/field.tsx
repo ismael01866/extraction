@@ -18,7 +18,7 @@ export const FieldRoot = <T extends ElementType = 'div'>(props: FieldProps<T>) =
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-field" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-field" {...rest}>
       {children}
     </Element>
   );
@@ -31,7 +31,7 @@ export const FieldLabel = <T extends ElementType = 'label'>(props: FieldLabelPro
 
   return (
     <Label.Root asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-field-label">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-field-label">
         {children}
       </Element>
     </Label.Root>
@@ -46,7 +46,7 @@ export const FieldRequiredIndicator = <T extends ElementType = 'span'>(
   const { as = 'span', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-field-required-indicator" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-field-required-indicator" {...rest}>
       {children ?? ' *'}
     </Element>
   );
@@ -58,7 +58,7 @@ export const FieldHelper = <T extends ElementType = 'span'>(props: FieldHelperPr
   const { as = 'span', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-field-helper" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-field-helper" {...rest}>
       {children}
     </Element>
   );
@@ -70,7 +70,7 @@ export const FieldError = <T extends ElementType = 'span'>(props: FieldErrorProp
   const { as = 'span', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-field-error" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-field-error" {...rest}>
       {children}
     </Element>
   );
@@ -82,7 +82,7 @@ export const FieldSuccess = <T extends ElementType = 'span'>(props: FieldSuccess
   const { as = 'span', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-field-success" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-field-success" {...rest}>
       {children}
     </Element>
   );

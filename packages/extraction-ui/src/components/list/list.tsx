@@ -10,7 +10,7 @@ export const ListRoot = <T extends ElementType = 'ul'>(props: ListProps<T>) => {
   const { as = 'ul', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-list" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-list" {...rest}>
       {children}
     </Element>
   );
@@ -22,7 +22,7 @@ export const ListItem = <T extends ElementType = 'li'>(props: ListItemProps<T>) 
   const { as = 'li', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-list-item" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-list-item" {...rest}>
       {children}
     </Element>
   );
@@ -34,7 +34,7 @@ export const ListIndicator = <T extends ElementType = 'div'>(props: ListIndicato
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Icon as={as as ElementType<any>} cssClassName="ex-list-indicator" {...rest}>
+    <Icon as={as as ElementType} cssClassName="ex-list-indicator" {...rest}>
       {children}
     </Icon>
   );

@@ -9,7 +9,7 @@ export const ThemeProvider = <T extends ElementType = 'div'>(props: ThemeProvide
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-theme-provider" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-theme-provider" {...rest}>
       {children}
     </Element>
   );

@@ -16,7 +16,7 @@ export const DecorationsRoot = <T extends ElementType = 'div'>(props: Decoration
   const { as = 'div', indicator, positions = DEFAULT_POSITIONS, children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-decorations" aria-hidden="true" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-decorations" aria-hidden="true" {...rest}>
       {children ??
         positions.map((position) => (
           <DecorationsIndicator key={position} className={position}>
@@ -35,7 +35,7 @@ export const DecorationsIndicator = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-decorations-indicator" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-decorations-indicator" {...rest}>
       {children ?? (
         <svg className="ex-decorations-indicator-svg" viewBox="0 0 24 24">
           <path d="M0 0h24v24H0z"></path>

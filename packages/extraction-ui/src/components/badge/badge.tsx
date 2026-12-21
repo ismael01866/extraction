@@ -9,7 +9,7 @@ export const Badge = <T extends ElementType = 'div'>(props: BadgeProps<T>) => {
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-badge" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-badge" {...rest}>
       {children}
     </Element>
   );

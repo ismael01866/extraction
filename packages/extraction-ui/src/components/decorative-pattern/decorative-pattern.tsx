@@ -47,7 +47,7 @@ export const DecorativePattern = <T extends ElementType = 'div'>(
 
   return (
     <Element
-      as={as as ElementType<any>}
+      as={as as ElementType}
       cssClassName="ex-decorative-pattern"
       ref={mergedRef}
       aria-hidden

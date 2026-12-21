@@ -39,7 +39,7 @@ export const SelectTrigger = <T extends ElementType = 'button'>(props: SelectTri
 
   return (
     <Select.Trigger asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-select-trigger">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-select-trigger">
         {children}
       </Element>
     </Select.Trigger>
@@ -67,7 +67,7 @@ export const SelectIcon = <T extends ElementType = 'div'>(props: SelectIconProps
 
   return (
     <Select.Icon asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-select-icon">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-select-icon">
         {children ?? (
           <svg className="ex-select-icon-svg" viewBox="0 0 24 24">
             <path d="m6 9 6 6 6-6"></path>
@@ -93,7 +93,7 @@ export const SelectContent = <T extends ElementType = 'div'>(props: SelectConten
 
   return (
     <Select.Content asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-select-content">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-select-content">
         {children}
       </Element>
     </Select.Content>
@@ -106,7 +106,7 @@ export const SelectSection = <T extends ElementType = 'div'>(props: SelectSectio
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-select-section" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-select-section" {...rest}>
       {children}
     </Element>
   );
@@ -133,7 +133,7 @@ export const SelectGroup = <T extends ElementType = 'div'>(props: SelectGroupPro
 
   return (
     <Select.Group asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-select-group">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-select-group">
         {children}
       </Element>
     </Select.Group>
@@ -147,7 +147,7 @@ export const SelectItem = <T extends ElementType = 'div'>(props: SelectItemProps
 
   return (
     <Select.Item asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-select-item">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-select-item">
         {children}
       </Element>
     </Select.Item>
@@ -161,7 +161,7 @@ export const SelectItemText = <T extends ElementType = 'div'>(props: SelectItemT
 
   return (
     <Select.ItemText asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-select-item-text">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-select-item-text">
         {children}
       </Element>
     </Select.ItemText>
@@ -177,11 +177,7 @@ export const SelectItemIndicator = <T extends ElementType = 'div'>(
 
   return (
     <Select.ItemIndicator asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-select-item-indicator"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-select-item-indicator">
         {children ?? (
           <svg className="ex-select-item-indicator-svg" viewBox="0 0 24 24">
             <path d="M20 6 9 17l-5-5"></path>
@@ -199,7 +195,7 @@ export const SelectLabel = <T extends ElementType = 'div'>(props: SelectLabelPro
 
   return (
     <Select.Label asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-select-label">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-select-label">
         {children}
       </Element>
     </Select.Label>
@@ -213,7 +209,7 @@ export const SelectSeparator = <T extends ElementType = 'div'>(props: SelectSepa
 
   return (
     <Select.Separator asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-select-separator">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-select-separator">
         {children}
       </Element>
     </Select.Separator>

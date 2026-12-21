@@ -9,7 +9,7 @@ export const IconButton = <T extends ElementType = 'button'>(props: IconButtonPr
   const { as = 'button', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-icon-button" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-icon-button" {...rest}>
       {children}
     </Element>
   );

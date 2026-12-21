@@ -9,7 +9,7 @@ export const Section = <T extends ElementType = 'section'>(props: SectionProps<T
   const { as = 'section', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-section" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-section" {...rest}>
       {children}
     </Element>
   );

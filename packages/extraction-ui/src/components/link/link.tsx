@@ -9,7 +9,7 @@ export const Link = <T extends ElementType = 'a'>(props: LinkProps<T>) => {
   const { as = 'a', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-link" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-link" {...rest}>
       {children}
     </Element>
   );

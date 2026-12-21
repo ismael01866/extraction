@@ -15,7 +15,7 @@ export const CalloutRoot = <T extends ElementType = 'div'>(props: CalloutProps<T
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-callout" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-callout" {...rest}>
       {children}
     </Element>
   );
@@ -27,7 +27,7 @@ export const CalloutContent = <T extends ElementType = 'div'>(props: CalloutCont
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-callout-content" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-callout-content" {...rest}>
       {children}
     </Element>
   );
@@ -41,7 +41,7 @@ export const CalloutIndicator = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-callout-indicator" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-callout-indicator" {...rest}>
       {children ?? (
         <svg className="ex-callout-indicator-svg" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="10"></circle>
@@ -59,7 +59,7 @@ export const CalloutTitle = <T extends ElementType = 'div'>(props: CalloutTitleP
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-callout-title" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-callout-title" {...rest}>
       {children}
     </Element>
   );
@@ -73,7 +73,7 @@ export const CalloutDescription = <T extends ElementType = 'p'>(
   const { as = 'p', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-callout-description" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-callout-description" {...rest}>
       {children}
     </Element>
   );

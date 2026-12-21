@@ -22,7 +22,7 @@ export const AccordionRoot = <T extends ElementType = 'div'>(props: AccordionPro
 
   return (
     <Accordion.Root asChild type={type} {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-accordion">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-accordion">
         {children}
       </Element>
     </Accordion.Root>
@@ -36,7 +36,7 @@ export const AccordionItem = <T extends ElementType = 'div'>(props: AccordionIte
 
   return (
     <Accordion.Item value={value} asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-accordion-item">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-accordion-item">
         {children}
       </Element>
     </Accordion.Item>
@@ -50,7 +50,7 @@ export const AccordionHeader = <T extends ElementType = 'div'>(props: AccordionH
 
   return (
     <Accordion.Header asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-accordion-header">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-accordion-header">
         {children}
       </Element>
     </Accordion.Header>
@@ -66,7 +66,7 @@ export const AccordionTrigger = <T extends ElementType = 'button'>(
 
   return (
     <Accordion.Trigger asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-accordion-trigger">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-accordion-trigger">
         {children}
       </Element>
     </Accordion.Trigger>
@@ -82,7 +82,7 @@ export const AccordionContent = <T extends ElementType = 'div'>(
 
   return (
     <Accordion.Content asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-accordion-content">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-accordion-content">
         {children}
       </Element>
     </Accordion.Content>
@@ -97,7 +97,7 @@ export const AccordionSection = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-accordion-section" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-accordion-section" {...rest}>
       {children}
     </Element>
   );
@@ -109,7 +109,7 @@ export const AccordionIcon = <T extends ElementType = 'div'>(props: AccordionIco
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-accordion-icon" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-accordion-icon" {...rest}>
       {children ?? (
         <svg className="ex-accordion-icon-svg" viewBox="0 0 24 24">
           <path d="m6 9 6 6 6-6"></path>
@@ -125,7 +125,7 @@ export const AccordionTitle = <T extends ElementType = 'div'>(props: AccordionTi
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-accordion-title" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-accordion-title" {...rest}>
       {children}
     </Element>
   );
@@ -139,7 +139,7 @@ export const AccordionDescription = <T extends ElementType = 'p'>(
   const { as = 'p', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-accordion-description" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-accordion-description" {...rest}>
       {children}
     </Element>
   );

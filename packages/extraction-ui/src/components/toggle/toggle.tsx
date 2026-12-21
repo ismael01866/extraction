@@ -45,7 +45,7 @@ export const ToggleRoot = <T extends ElementType = 'div'>(props: ToggleProps<T>)
         onPressedChange={setActiveValue}
         {...rest}
       >
-        <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-toggle">
+        <Element as={as as ElementType} asChild={asChild} cssClassName="ex-toggle">
           {children}
         </Element>
       </Toggle.Root>

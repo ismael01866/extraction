@@ -41,11 +41,7 @@ export const DropdownMenuTrigger = <T extends ElementType = 'div'>(
 
   return (
     <DropdownMenu.Trigger asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-dropdown-menu-trigger"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dropdown-menu-trigger">
         {children}
       </Element>
     </DropdownMenu.Trigger>
@@ -69,11 +65,7 @@ export const DropdownMenuContent = <T extends ElementType = 'div'>(
 
   return (
     <DropdownMenu.Content asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-dropdown-menu-content"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dropdown-menu-content">
         {children}
       </Element>
     </DropdownMenu.Content>
@@ -88,7 +80,7 @@ export const DropdownMenuSection = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-dropdown-menu-section" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-dropdown-menu-section" {...rest}>
       {children}
     </Element>
   );
@@ -117,7 +109,7 @@ export const DropdownMenuItem = <T extends ElementType = 'div'>(
 
   return (
     <DropdownMenu.Item asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-dropdown-menu-item">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dropdown-menu-item">
         {children}
       </Element>
     </DropdownMenu.Item>
@@ -134,7 +126,7 @@ export const DropdownMenuIndicator = <T extends ElementType = 'div'>(
   return (
     <DropdownMenu.ItemIndicator forceMount={forceMount} asChild {...rest}>
       <Element
-        as={as as ElementType<any>}
+        as={as as ElementType}
         asChild={asChild}
         cssClassName="ex-dropdown-menu-item-indicator"
       >
@@ -153,7 +145,7 @@ export const DropdownMenuLabel = <T extends ElementType = 'div'>(
 
   return (
     <DropdownMenu.Label asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-dropdown-menu-label">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dropdown-menu-label">
         {children}
       </Element>
     </DropdownMenu.Label>
@@ -168,7 +160,7 @@ export const DropdownMenuCommand = <T extends ElementType = 'div'>(
   const { as = 'kbd', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-dropdown-menu-command" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-dropdown-menu-command" {...rest}>
       {children}
     </Element>
   );
@@ -183,11 +175,7 @@ export const DropdownMenuSeparator = <T extends ElementType = 'div'>(
 
   return (
     <DropdownMenu.Separator asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-dropdown-menu-separator"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dropdown-menu-separator">
         {children}
       </Element>
     </DropdownMenu.Separator>
@@ -203,11 +191,7 @@ export const DropdownMenuRadioGroup = <T extends ElementType = 'div'>(
 
   return (
     <DropdownMenu.RadioGroup asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-dropdown-menu-radio-group"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dropdown-menu-radio-group">
         {children}
       </Element>
     </DropdownMenu.RadioGroup>
@@ -223,11 +207,7 @@ export const DropdownMenuRadioItem = <T extends ElementType = 'div'>(
 
   return (
     <DropdownMenu.RadioItem asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-dropdown-menu-radio-item"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dropdown-menu-radio-item">
         {children}
       </Element>
     </DropdownMenu.RadioItem>
@@ -244,7 +224,7 @@ export const DropdownMenuCheckboxItem = <T extends ElementType = 'div'>(
   return (
     <DropdownMenu.CheckboxItem asChild {...rest}>
       <Element
-        as={as as ElementType<any>}
+        as={as as ElementType}
         asChild={asChild}
         cssClassName="ex-dropdown-menu-checkbox-item"
       >
@@ -261,7 +241,7 @@ export const DropdownMenuSub = <T extends ElementType = 'div'>(props: DropdownMe
 
   return (
     <DropdownMenu.Sub asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-dropdown-menu-sub">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dropdown-menu-sub">
         {children}
       </Element>
     </DropdownMenu.Sub>
@@ -277,11 +257,7 @@ export const DropdownMenuSubTrigger = <T extends ElementType = 'div'>(
 
   return (
     <DropdownMenu.SubTrigger asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-dropdown-menu-sub-trigger"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dropdown-menu-sub-trigger">
         {children}
       </Element>
     </DropdownMenu.SubTrigger>
@@ -297,11 +273,7 @@ export const DropdownMenuSubContent = <T extends ElementType = 'div'>(
 
   return (
     <DropdownMenu.SubContent asChild alignOffset={alignOffset} {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-dropdown-menu-sub-content"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dropdown-menu-sub-content">
         {children}
       </Element>
     </DropdownMenu.SubContent>

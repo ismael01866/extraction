@@ -32,7 +32,7 @@ export const PasswordInput = <T extends ElementType = 'input'>(props: PasswordIn
   return (
     <Password.Input asChild {...rest}>
       <Element
-        as={as as ElementType<any>}
+        as={as as ElementType}
         asChild={asChild}
         autoCapitalize={autoCapitalize}
         cssClassName="ex-password-input"
@@ -50,7 +50,7 @@ export const PasswordToggle = <T extends ElementType = 'button'>(props: Password
 
   return (
     <Password.Toggle asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-password-toggle">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-password-toggle">
         {children}
       </Element>
     </Password.Toggle>
@@ -83,7 +83,7 @@ export const PasswordIcon = <T extends ElementType = 'span'>(props: PasswordIcon
     if (React.isValidElement(content)) return content;
 
     return (
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-password-toggle">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-password-toggle">
         {content}
       </Element>
     );

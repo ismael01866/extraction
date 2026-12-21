@@ -9,7 +9,7 @@ export const NavLink = <T extends ElementType = 'a'>(props: NavLinkProps<T>) => 
   const { as = 'a', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-nav-link" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-nav-link" {...rest}>
       {children}
     </Element>
   );

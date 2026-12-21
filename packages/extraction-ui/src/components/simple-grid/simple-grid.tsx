@@ -10,7 +10,7 @@ export const SimpleGrid = <T extends ElementType = 'div'>(props: SimpleGridProps
 
   return (
     <Element
-      as={as as ElementType<any>}
+      as={as as ElementType}
       cssClassName="ex-simple-grid"
       style={{
         ...(minChildWidth && { '--ex-simple-grid-min-child-width': minChildWidth }),

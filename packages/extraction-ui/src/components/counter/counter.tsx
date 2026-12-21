@@ -70,7 +70,7 @@ export const Counter = <T extends ElementType = 'span'>(props: CounterProps<T>) 
   const content = formatter ? formatter(displayValue) : displayValue.toFixed(decimals);
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-counter" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-counter" {...rest}>
       {content}
     </Element>
   );

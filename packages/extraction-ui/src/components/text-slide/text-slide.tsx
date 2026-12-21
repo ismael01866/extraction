@@ -13,7 +13,7 @@ export const TextSlideRoot = <T extends ElementType = 'div'>(props: TextSlidePro
   );
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-text-slide" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-text-slide" {...rest}>
       {isCompound ? (
         children
       ) : (
@@ -32,7 +32,7 @@ export const TextSlideTrack = <T extends ElementType = 'div'>(props: TextSlideTr
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-text-slide-track" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-text-slide-track" {...rest}>
       {children}
     </Element>
   );
@@ -44,7 +44,7 @@ export const TextSlideItem = <T extends ElementType = 'div'>(props: TextSlideIte
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-text-slide-item" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-text-slide-item" {...rest}>
       {children}
     </Element>
   );

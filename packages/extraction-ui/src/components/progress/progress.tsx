@@ -13,7 +13,7 @@ export const ProgressRoot = <T extends ElementType = 'div'>(props: ProgressProps
   return (
     <Progress.Root asChild {...rest}>
       <Element
-        as={as as ElementType<any>}
+        as={as as ElementType}
         asChild={asChild}
         cssClassName="ex-progress"
         data-orientation={orientation}
@@ -33,7 +33,7 @@ export const ProgressIndicator = <T extends ElementType = 'div'>(
 
   return (
     <Progress.Indicator asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-progress-indicator">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-progress-indicator">
         {children}
       </Element>
     </Progress.Indicator>

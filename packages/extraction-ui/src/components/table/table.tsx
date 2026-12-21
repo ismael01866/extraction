@@ -18,7 +18,7 @@ export const TableRoot = <T extends ElementType = 'table'>(props: TableProps<T>)
   const { as = 'table', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-table" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-table" {...rest}>
       {children}
     </Element>
   );
@@ -30,7 +30,7 @@ export const TableCaption = <T extends ElementType = 'caption'>(props: TableCapt
   const { as = 'caption', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-table-caption" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-table-caption" {...rest}>
       {children}
     </Element>
   );
@@ -42,7 +42,7 @@ export const TableHead = <T extends ElementType = 'thead'>(props: TableHeadProps
   const { as = 'thead', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-table-head" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-table-head" {...rest}>
       {children}
     </Element>
   );
@@ -54,7 +54,7 @@ export const TableBody = <T extends ElementType = 'tbody'>(props: TableBodyProps
   const { as = 'tbody', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-table-body" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-table-body" {...rest}>
       {children}
     </Element>
   );
@@ -66,7 +66,7 @@ export const TableFoot = <T extends ElementType = 'tfoot'>(props: TableFootProps
   const { as = 'tfoot', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-table-foot" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-table-foot" {...rest}>
       {children}
     </Element>
   );
@@ -78,7 +78,7 @@ export const TableRow = <T extends ElementType = 'tr'>(props: TableRowProps<T>) 
   const { as = 'tr', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-table-row" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-table-row" {...rest}>
       {children}
     </Element>
   );
@@ -90,7 +90,7 @@ export const TableHeader = <T extends ElementType = 'th'>(props: TableHeaderProp
   const { as = 'th', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-table-header" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-table-header" {...rest}>
       {children}
     </Element>
   );
@@ -102,7 +102,7 @@ export const TableCell = <T extends ElementType = 'td'>(props: TableCellProps<T>
   const { as = 'td', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-table-cell" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-table-cell" {...rest}>
       {children}
     </Element>
   );

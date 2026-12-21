@@ -27,7 +27,7 @@ export const NavigationMenuRoot = <T extends ElementType = 'nav'>(
 
   return (
     <NavigationMenu.Root asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-navigation-menu">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-navigation-menu">
         {children}
       </Element>
     </NavigationMenu.Root>
@@ -43,7 +43,7 @@ export const NavigationMenuList = <T extends ElementType = 'div'>(
 
   return (
     <NavigationMenu.List asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-navigation-menu-list">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-navigation-menu-list">
         {children}
       </Element>
     </NavigationMenu.List>
@@ -59,7 +59,7 @@ export const NavigationMenuItem = <T extends ElementType = 'div'>(
 
   return (
     <NavigationMenu.Item asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-navigation-menu-item">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-navigation-menu-item">
         {children}
       </Element>
     </NavigationMenu.Item>
@@ -75,11 +75,7 @@ export const NavigationMenuTrigger = <T extends ElementType = 'button'>(
 
   return (
     <NavigationMenu.Trigger asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-navigation-menu-trigger"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-navigation-menu-trigger">
         {children}
       </Element>
     </NavigationMenu.Trigger>
@@ -95,7 +91,7 @@ export const NavigationMenuLink = <T extends ElementType = 'a'>(
 
   return (
     <NavigationMenu.Link asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-navigation-menu-link">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-navigation-menu-link">
         {children}
       </Element>
     </NavigationMenu.Link>
@@ -111,11 +107,7 @@ export const NavigationMenuContent = <T extends ElementType = 'div'>(
 
   return (
     <NavigationMenu.Content asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-navigation-menu-content"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-navigation-menu-content">
         {children}
       </Element>
     </NavigationMenu.Content>
@@ -130,7 +122,7 @@ export const NavigationMenuSection = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-navigation-menu-section" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-navigation-menu-section" {...rest}>
       {children}
     </Element>
   );
@@ -145,11 +137,7 @@ export const NavigationMenuIndicator = <T extends ElementType = 'div'>(
 
   return (
     <NavigationMenu.Indicator asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-navigation-menu-indicator"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-navigation-menu-indicator">
         {children ?? (
           <svg
             className="ex-navigation-menu-indicator-icon"
@@ -173,11 +161,7 @@ export const NavigationMenuViewportAnchor = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element
-      as={as as ElementType<any>}
-      cssClassName="ex-navigation-menu-viewport-anchor"
-      {...rest}
-    >
+    <Element as={as as ElementType} cssClassName="ex-navigation-menu-viewport-anchor" {...rest}>
       {children}
     </Element>
   );
@@ -208,7 +192,7 @@ export const NavigationMenuSub = <T extends ElementType = 'div'>(
 
   return (
     <NavigationMenu.Sub asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-navigation-menu-sub">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-navigation-menu-sub">
         {children}
       </Element>
     </NavigationMenu.Sub>

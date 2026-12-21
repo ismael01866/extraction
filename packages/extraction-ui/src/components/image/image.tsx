@@ -9,7 +9,7 @@ export const Image = <T extends ElementType = 'img'>(props: ImageProps<T>) => {
   const { as = 'img', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-image" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-image" {...rest}>
       {children}
     </Element>
   );

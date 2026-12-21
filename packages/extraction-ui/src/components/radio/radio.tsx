@@ -16,7 +16,7 @@ export const RadioItem = <T extends ElementType = 'div'>(props: RadioItemProps<T
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-radio" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-radio" {...rest}>
       {children}
     </Element>
   );
@@ -29,7 +29,7 @@ export const RadioControl = <T extends ElementType = 'button'>(props: RadioContr
 
   return (
     <RadioGroup.Item asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-radio-control">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-radio-control">
         {children}
       </Element>
     </RadioGroup.Item>
@@ -43,7 +43,7 @@ export const RadioIndicator = <T extends ElementType = 'div'>(props: RadioIndica
 
   return (
     <RadioGroup.Indicator asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-radio-indicator">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-radio-indicator">
         {children ?? (
           <svg className="ex-radio-indicator-svg" viewBox="0 0 24 24">
             <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"></path>
@@ -60,7 +60,7 @@ export const RadioLabel = <T extends ElementType = 'label'>(props: RadioLabelPro
   const { as = 'label', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-radio-label" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-radio-label" {...rest}>
       {children}
     </Element>
   );
