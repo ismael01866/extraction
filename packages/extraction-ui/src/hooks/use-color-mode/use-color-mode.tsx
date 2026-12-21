@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 
 import { ColorMode, UseColorModeOptions } from './use-color-mode.types';
 
@@ -19,8 +19,6 @@ function disableTransitions(callback: () => void) {
 }
 
 function getDomColorMode(): ColorMode {
-  if (typeof document === 'undefined') return 'light';
-
   const html = document.documentElement;
 
   if (html.classList.contains('dark')) return 'dark';
@@ -30,8 +28,6 @@ function getDomColorMode(): ColorMode {
 }
 
 function applyDomColorMode(mode: ColorMode) {
-  if (typeof document === 'undefined') return;
-
   disableTransitions(() => {
     const html = document.documentElement;
 
@@ -40,15 +36,35 @@ function applyDomColorMode(mode: ColorMode) {
   });
 }
 
+function subscribe(onStoreChange: () => void) {
+  const observer = new MutationObserver(onStoreChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  media.addEventListener('change', onStoreChange);
+
+  return () => {
+    observer.disconnect();
+    media.removeEventListener('change', onStoreChange);
+  };
+}
+
+const getServerSnapshot = (): ColorMode => 'light';
+
 export const useColorMode = (options: UseColorModeOptions = {}) => {
   const { useClassList = true, onChange } = options;
 
-  const colorMode = getDomColorMode();
+  const domColorMode = useSyncExternalStore(subscribe, getDomColorMode, getServerSnapshot);
+  const [localColorMode, setLocalColorMode] = useState<ColorMode | null>(null);
+
+  const colorMode = useClassList ? domColorMode : (localColorMode ?? domColorMode);
 
   const setColorMode = useCallback(
     (mode: ColorMode) => {
       if (useClassList) {
         applyDomColorMode(mode);
+      } else {
+        setLocalColorMode(mode);
       }
 
       onChange?.(mode);
@@ -57,10 +73,10 @@ export const useColorMode = (options: UseColorModeOptions = {}) => {
   );
 
   const toggleColorMode = useCallback(() => {
-    const next = getDomColorMode() === 'dark' ? 'light' : 'dark';
+    const current = useClassList ? getDomColorMode() : (localColorMode ?? getDomColorMode());
 
-    setColorMode(next);
-  }, [setColorMode]);
+    setColorMode(current === 'dark' ? 'light' : 'dark');
+  }, [setColorMode, useClassList, localColorMode]);
 
   return {
     colorMode,

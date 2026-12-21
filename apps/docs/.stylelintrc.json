@@ -1,8 +1,7 @@
 {
   "extends": ["../../.stylelintrc.json"],
-  "ignoreFiles": ["public/**/*.css", ".next/**/*.css", "node_modules/**/*.css"],
+  "ignoreFiles": ["public/**/*.css", ".next/**/*.css", "out/**/*.css"],
   "rules": {
-    "no-descending-specificity": null,
-    "selector-class-pattern": null
+    "no-descending-specificity": null
   }
 }

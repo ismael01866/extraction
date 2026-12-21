@@ -161,6 +161,49 @@ describe('useInViewProgress', () => {
     expect(onProgress).toHaveBeenCalledWith(0.25, element);
   });
 
+  it('does not move away from the target when the first animation timestamp is earlier', () => {
+    top = 718;
+    let frameCallback: ((timestamp: number) => void) | undefined;
+    const onProgress = vi.fn();
+
+    vi.stubGlobal(
+      'requestAnimationFrame',
+      vi.fn((callback: (timestamp: number) => void) => {
+        frameCallback = callback;
+
+        return 1;
+      }),
+    );
+
+    render({ onProgress, smooth: 0.2 });
+
+    act(() => {
+      top = 700;
+      window.dispatchEvent(new Event('scroll'));
+    });
+
+    expect(frameCallback).toBeDefined();
+
+    act(() => {
+      frameCallback?.(0);
+    });
+
+    expect(onProgress).toHaveBeenLastCalledWith(expect.closeTo(50 / 868), element);
+  });
+
+  it('checks reduced motion once per smoothed update', () => {
+    const getComputedStyle = vi.spyOn(window, 'getComputedStyle');
+
+    render({ smooth: 0.2 });
+    getComputedStyle.mockClear();
+
+    act(() => {
+      window.dispatchEvent(new Event('scroll'));
+    });
+
+    expect(getComputedStyle).toHaveBeenCalledTimes(1);
+  });
+
   it('jumps directly when disabled', () => {
     top = 718;
     const onProgress = vi.fn();

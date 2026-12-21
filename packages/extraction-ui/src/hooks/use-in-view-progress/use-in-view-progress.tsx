@@ -4,6 +4,9 @@ import { useEffect, useRef } from 'react';
 
 import type { UseInViewProgressOptions } from './use-in-view-progress.types';
 
+const MILLISECONDS_PER_SECOND = 1000;
+const PROGRESS_SETTLE_EPSILON = 0.0005;
+
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 const toRatio = (value: string) => {
@@ -79,7 +82,7 @@ export const useInViewProgress = ({
       if (el) progressRef.current?.(current, el);
     };
 
-    const measure = () => {
+    const measure = (reduced: boolean) => {
       const el = ref.current;
       if (!el) return;
 
@@ -91,7 +94,7 @@ export const useInViewProgress = ({
 
       raw = from === to ? Number(rect.top <= from) : clamp((from - rect.top) / (from - to));
 
-      target = isReduced() ? (reducedMotion as number) : raw;
+      target = reduced ? (reducedMotion as number) : raw;
 
       const previous = previousRef.current;
       const callbacks = callbacksRef.current;
@@ -114,12 +117,12 @@ export const useInViewProgress = ({
     };
 
     const tick = (now: number) => {
-      const delta = (now - last) / 1000;
+      const delta = Math.max(0, (now - last) / MILLISECONDS_PER_SECOND);
       last = now;
 
       current += (target - current) * (1 - Math.exp(-delta / smooth));
 
-      if (Math.abs(target - current) < 0.0005) {
+      if (Math.abs(target - current) < PROGRESS_SETTLE_EPSILON) {
         current = target;
       }
 
@@ -129,9 +132,10 @@ export const useInViewProgress = ({
     };
 
     const update = () => {
-      measure();
+      const reduced = isReduced();
+      measure(reduced);
 
-      if (!smooth || first || isReduced()) {
+      if (!smooth || first || reduced) {
         first = false;
         jump();
         return;
@@ -144,7 +148,7 @@ export const useInViewProgress = ({
     };
 
     if (!enabled) {
-      measure();
+      measure(isReduced());
       jump();
       return;
     }
