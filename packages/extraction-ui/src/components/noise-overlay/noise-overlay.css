@@ -31,4 +31,9 @@
       animation-play-state: var(--ex-play);
     }
   }
+
+  .ex-noise-overlay::before {
+    animation-duration: calc(var(--ex-duration) * (1 - var(--ex-options-reduced-motion, 0)));
+    animation-fill-mode: none;
+  }
 }

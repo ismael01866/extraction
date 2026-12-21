@@ -2,6 +2,7 @@
 
 import { PointerEvent, RefObject, useCallback, useEffect, useRef } from 'react';
 
+import { prefersReducedMotion, subscribeToReducedMotionChange } from '../../utils';
 import { Axis, DragMomentumHandlers, UseDragMomentumOptions } from './use-drag-momentum.types';
 
 const AXIS_POS = {
@@ -55,6 +56,11 @@ export function useDragMomentum(
   const runMomentum = useCallback(() => {
     const el = elRef.current;
     if (!el) return;
+
+    if (prefersReducedMotion()) {
+      onSettle?.(el, getOffset(el, axis));
+      return;
+    }
 
     const step = () => {
       if (Math.abs(velocity.current) < minVelocity) {
@@ -131,6 +137,16 @@ export function useDragMomentum(
   const onPointerCancel = useCallback(() => endDrag(), [endDrag]);
 
   useEffect(() => stopMomentum, [stopMomentum]);
+
+  useEffect(() => {
+    return subscribeToReducedMotionChange((reducedMotion) => {
+      const el = elRef.current;
+      if (!reducedMotion || rafId.current === null || !el) return;
+
+      stopMomentum();
+      onSettle?.(el, getOffset(el, axis));
+    });
+  }, [axis, elRef, getOffset, onSettle, stopMomentum]);
 
   return { onPointerDown, onPointerMove, onPointerUp, onPointerCancel };
 }

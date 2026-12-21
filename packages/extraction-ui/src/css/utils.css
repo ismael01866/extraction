@@ -173,6 +173,14 @@
   @apply duration-(--ex-options-transition-duration-slowest);
 }
 
+@utility motion-duration {
+  transition-duration: calc(
+    var(--ex-duration, var(--ex-options-duration-normal)) *
+      var(--ex-options-enable-transitions, 1) *
+      (1 - var(--ex-options-reduced-motion, 0))
+  );
+}
+
 @utility transition {
   :where(&) {
     @apply duration-normal;

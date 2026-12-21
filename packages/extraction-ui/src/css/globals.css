@@ -14,19 +14,25 @@
   }
 
   :root {
+    color-scheme: light dark;
     --ex-colors-body: var(--ex-options-body-color);
     --ex-colors-panel-body: var(--ex-options-panel-body-color);
     --ex-colors-foreground: var(--ex-options-foreground-color);
   }
 
+  :root:where(.light) {
+    color-scheme: light;
+  }
+
   :root:where(.dark) {
+    color-scheme: dark;
     --ex-colors-body: var(--ex-options-body-color-dark);
     --ex-colors-panel-body: var(--ex-options-panel-body-color-dark);
     --ex-colors-foreground: var(--ex-options-foreground-color-dark);
   }
 
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:where(:not(.light, .dark)) {
       --ex-colors-body: var(--ex-options-body-color-dark);
       --ex-colors-panel-body: var(--ex-options-panel-body-color-dark);
       --ex-colors-foreground: var(--ex-options-foreground-color-dark);

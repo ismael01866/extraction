@@ -30,7 +30,7 @@
       @apply animate-out fade-out;
     }
 
-    @apply transition-[width,height] duration-200;
+    @apply transition-[width,height] motion-duration;
   }
 
   .ex-navigation-menu-sub {
@@ -190,7 +190,7 @@
       @apply animate-out fade-out;
     }
 
-    @apply transition-[width,height] duration-200;
+    @apply transition-[width,height] motion-duration;
   }
 }
 

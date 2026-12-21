@@ -8,6 +8,7 @@
 
   --ex-options-enable-transitions: 1;
   --ex-options-enable-reduced-motion: 1;
+  --ex-options-reduced-motion: 0;
 
   --ex-options-duration-fastest: 50ms;
   --ex-options-duration-faster: 100ms;
@@ -81,26 +82,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --ex-options-transition-duration-fastest: calc(
-      var(--ex-options-duration-fastest) * (1 - var(--ex-options-enable-reduced-motion, 1))
-    );
-    --ex-options-transition-duration-faster: calc(
-      var(--ex-options-duration-faster) * (1 - var(--ex-options-enable-reduced-motion, 1))
-    );
-    --ex-options-transition-duration-fast: calc(
-      var(--ex-options-duration-fast) * (1 - var(--ex-options-enable-reduced-motion, 1))
-    );
-    --ex-options-transition-duration-normal: calc(
-      var(--ex-options-duration-normal) * (1 - var(--ex-options-enable-reduced-motion, 1))
-    );
-    --ex-options-transition-duration-slow: calc(
-      var(--ex-options-duration-slow) * (1 - var(--ex-options-enable-reduced-motion, 1))
-    );
-    --ex-options-transition-duration-slower: calc(
-      var(--ex-options-duration-slower) * (1 - var(--ex-options-enable-reduced-motion, 1))
-    );
-    --ex-options-transition-duration-slowest: calc(
-      var(--ex-options-duration-slowest) * (1 - var(--ex-options-enable-reduced-motion, 1))
-    );
+    --ex-options-reduced-motion: var(--ex-options-enable-reduced-motion, 1);
   }
 }

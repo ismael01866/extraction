@@ -10,7 +10,10 @@
 
   .ex-loader {
     @apply inline-flex size-[1em] shrink-0 animate-spin select-none items-center justify-center self-center font-normal text-inherit;
-    @apply [animation-duration:var(--ex-duration)] [font-size:var(--ex-font-size)];
+    @apply [font-size:var(--ex-font-size)];
+
+    animation-duration: calc(var(--ex-duration) * (1 - var(--ex-options-reduced-motion, 0)));
+    animation-fill-mode: none;
 
     :where(svg) {
       @apply relative size-[1em];

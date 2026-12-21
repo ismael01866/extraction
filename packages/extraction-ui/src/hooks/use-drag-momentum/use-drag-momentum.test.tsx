@@ -203,6 +203,51 @@ describe('useDragMomentum', () => {
     expect(rafCallbacks).toHaveLength(1);
   });
 
+  it('settles immediately without momentum when reduced motion is enabled', () => {
+    const media = Object.assign(new EventTarget(), { matches: true });
+    vi.stubGlobal('matchMedia', vi.fn(() => media));
+    getOffset.mockReturnValue(25);
+
+    const { result, unmount } = render();
+
+    act(() => {
+      result.current.onPointerDown(pointerEvent());
+      result.current.onPointerMove(pointerEvent({ clientX: 120 }));
+      result.current.onPointerUp(pointerEvent());
+    });
+
+    expect(onDragMove).toHaveBeenCalled();
+    expect(onSettle).toHaveBeenCalledWith(element, 25);
+    expect(requestAnimationFrame).not.toHaveBeenCalled();
+    unmount();
+    vi.unstubAllGlobals();
+  });
+
+  it('stops momentum when reduced motion is enabled during a fling', () => {
+    const media = Object.assign(new EventTarget(), { matches: false });
+    vi.stubGlobal('matchMedia', vi.fn(() => media));
+    vi.spyOn(performance, 'now').mockReturnValueOnce(0).mockReturnValueOnce(10);
+    getOffset.mockReturnValue(25);
+
+    const { result, unmount } = render();
+
+    act(() => {
+      result.current.onPointerDown(pointerEvent());
+      result.current.onPointerMove(pointerEvent({ clientX: 110 }));
+      result.current.onPointerUp(pointerEvent());
+    });
+
+    act(() => {
+      media.matches = true;
+      media.dispatchEvent(new Event('change'));
+    });
+
+    expect(cancelAnimationFrame).toHaveBeenCalled();
+    expect(onSettle).toHaveBeenCalledWith(element, 25);
+    unmount();
+    vi.unstubAllGlobals();
+  });
+
   it('applies momentum on animation frames', () => {
     vi.spyOn(performance, 'now').mockReturnValueOnce(0).mockReturnValueOnce(10);
 

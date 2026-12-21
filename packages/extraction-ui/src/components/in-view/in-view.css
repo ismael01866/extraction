@@ -9,6 +9,6 @@
   }
 
   .ex-in-view {
-    @apply delay-(--ex-delay) duration-(--ex-duration) ease-(--ex-ease) transition-all;
+    @apply delay-(--ex-delay) motion-duration ease-(--ex-ease) transition-all;
   }
 }

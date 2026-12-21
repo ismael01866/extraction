@@ -42,7 +42,9 @@ export const MarqueeRoot = <T extends ElementType = 'div'>(props: MarqueeProps<T
 
 MarqueeRoot.displayName = 'Marquee';
 export const MarqueeTrack = <T extends ElementType = 'div'>(props: MarqueeTrackProps<T>) => {
-  const { as = 'div', children, ref: forwardedRef, ...rest } = props;
+  const {
+    as = 'div', children, ref: forwardedRef, onKeyDown, onBlur, onFocus, onPointerDown, ...rest
+  } = props;
 
   const context = useContext(MarqueeContext);
 
@@ -55,19 +57,52 @@ export const MarqueeTrack = <T extends ElementType = 'div'>(props: MarqueeTrackP
   const trackRef = useRef<HTMLDivElement>(null);
   const mergedRef = useMemo(() => mergeRefs(trackRef, forwardedRef), [forwardedRef]);
 
-  const dragHandlers = useMarqueeDrag(trackRef, {
+  const { moveBy, finishKeyboardMove, ...dragHandlers } = useMarqueeDrag(trackRef, {
     orientation,
     enabled: draggable,
   });
 
-  const duplicatedChildren = React.Children.map(children, (child, index) =>
-    React.isValidElement(child)
-      ? React.cloneElement(child as React.ReactElement<any>, {
-          'aria-hidden': true,
-          key: child.key ? `${child.key}-duplicate` : `marquee-dup-${index}`,
-        })
-      : child,
-  );
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    onKeyDown?.(event);
+    if (event.defaultPrevented || !draggable || event.target !== event.currentTarget) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+    const backward = orientation === 'horizontal' ? 'ArrowLeft' : 'ArrowUp';
+    const forward = orientation === 'horizontal' ? 'ArrowRight' : 'ArrowDown';
+    if (event.key !== backward && event.key !== forward) return;
+
+    event.preventDefault();
+    const viewport = event.currentTarget.parentElement;
+    const size = orientation === 'horizontal' ? viewport?.clientWidth : viewport?.clientHeight;
+    moveBy((event.key === forward ? -1 : 1) * Math.max(40, (size || 0) / 4));
+  };
+
+  const handleBlur = (event: React.FocusEvent<HTMLElement>) => {
+    onBlur?.(event);
+    if (!event.currentTarget.contains(event.relatedTarget)) finishKeyboardMove();
+  };
+
+  const handleFocus = (event: React.FocusEvent<HTMLElement>) => {
+    onFocus?.(event);
+    if (event.target === event.currentTarget) return;
+
+    const viewport = event.currentTarget.parentElement?.getBoundingClientRect();
+    const target = event.target.getBoundingClientRect();
+    if (viewport && (target.left < viewport.left || target.right > viewport.right ||
+      target.top < viewport.top || target.bottom > viewport.bottom)) {
+      event.target.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    }
+  };
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLElement>) => {
+    onPointerDown?.(event);
+    if (event.defaultPrevented) return;
+    const target = event.target;
+    if (target instanceof globalThis.Element && target.closest(
+      'a[href], button, input, select, textarea, [contenteditable="true"], [role="button"]',
+    )) return;
+    dragHandlers.onPointerDown(event);
+  };
 
   const handleDragStart = (e: React.DragEvent) => {
     const target = e.target;
@@ -83,12 +118,19 @@ export const MarqueeTrack = <T extends ElementType = 'div'>(props: MarqueeTrackP
       as={as as ElementType}
       cssClassName="ex-marquee-track"
       data-draggable={draggable || undefined}
+      {...(draggable ? { tabIndex: 0, role: 'group', 'aria-label': 'Marquee track' } : {})}
       onDragStart={handleDragStart}
       {...(draggable ? dragHandlers : {})}
       {...rest}
+      onKeyDown={handleKeyDown}
+      onBlur={handleBlur}
+      onFocus={handleFocus}
+      onPointerDown={handlePointerDown}
     >
       {children}
-      {duplicatedChildren}
+      <Element cssClassName="ex-marquee-duplicate" inert aria-hidden="true">
+        {children}
+      </Element>
     </Element>
   );
 };

@@ -16,7 +16,10 @@
   .ex-skeleton {
     &:where(.ex-skeleton-loading) {
       @apply pointer-events-none w-full flex-shrink-0 cursor-default select-none border-0;
-      @apply rounded-(--ex-radius) animate-pulse [animation-duration:var(--ex-duration)];
+      @apply rounded-(--ex-radius) animate-pulse;
+
+      animation-duration: calc(var(--ex-duration) * (1 - var(--ex-options-reduced-motion, 0)));
+      animation-fill-mode: none;
 
       *,
       &::after,
