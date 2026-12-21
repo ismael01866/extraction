@@ -11,7 +11,7 @@ import markdown from '@eslint/markdown';
 
 export default defineConfig([
   {
-    ignores: ['node_modules/**', '.next/**', 'dist/**', 'public/**', '**/next-env.d.ts'],
+    ignores: ['node_modules/**', '.next/**', 'out/**', 'dist/**', 'public/**', '**/next-env.d.ts'],
   },
   {
     files: ['**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],

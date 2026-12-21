@@ -123,8 +123,8 @@ const footer = (
             Documentation
           </Title>
           <List className="list-none gap-3">
-            {DOCUMENTATION.map(({ label, href }, i) => (
-              <List.Item key={i}>
+            {DOCUMENTATION.map(({ label, href }) => (
+              <List.Item key={href}>
                 <a href={href}>{label}</a>
               </List.Item>
             ))}
@@ -136,8 +136,8 @@ const footer = (
             Developers
           </Title>
           <List className="list-none gap-3">
-            {DEVELOPERS.map(({ label, href }, i) => (
-              <List.Item key={i}>
+            {DEVELOPERS.map(({ label, href }) => (
+              <List.Item key={href}>
                 <a href={href}>{label}</a>
               </List.Item>
             ))}
@@ -149,8 +149,8 @@ const footer = (
             About
           </Title>
           <List className="list-none gap-3">
-            {ABOUT.map(({ label, href }, i) => (
-              <List.Item key={i}>
+            {ABOUT.map(({ label, href }) => (
+              <List.Item key={href}>
                 <a href={href}>{label}</a>
               </List.Item>
             ))}

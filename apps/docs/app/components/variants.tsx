@@ -11,8 +11,8 @@ export function Variants({ color }: { color?: string }) {
       <BaseContainer className="flex-col items-start">
         Solid
         <Grid className="mbs-2 w-full grid-cols-2 gap-2 sm:grid-cols-3">
-          {shadesValues.map((shade, index) => (
-            <Button key={index} className={`palette-${color} shade-${shade} variant-solid`}>
+          {shadesValues.map((shade) => (
+            <Button key={shade} className={`palette-${color} shade-${shade} variant-solid`}>
               {shade}
             </Button>
           ))}
@@ -36,9 +36,9 @@ export function Variants({ color }: { color?: string }) {
         <Grid className="mbs-2 grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {variantsValues
             .filter((variant) => !['solid', 'plain', 'link', 'flushed'].includes(variant))
-            .map((variant, index) => (
-              <VStack key={index} className="items-stretch">
-                <Button key={index} className={`palette-${color} variant-${variant}`}>
+            .map((variant) => (
+              <VStack key={variant} className="items-stretch">
+                <Button className={`palette-${color} variant-${variant}`}>
                   {capitalize(variant)}
                 </Button>
               </VStack>

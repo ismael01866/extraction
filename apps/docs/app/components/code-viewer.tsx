@@ -58,7 +58,7 @@ export function CodeViewer({
     return () => {
       cancelled = true;
     };
-  }, [lang, sourceUrl, themes?.dark, themes?.light, words.join(',')]);
+  }, [lang, sourceUrl, themes, themes?.dark, themes?.light, words]);
 
   return (
     <div className="relative">

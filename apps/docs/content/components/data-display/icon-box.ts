@@ -6,7 +6,9 @@ export const cfg = {
   colorPaletteClass: 'palette',
   sizes: sizeValues.filter((size) => ['sm', 'md', 'lg', 'xl'].includes(size as string)),
   sizeClass: 'icon-box',
-  variants: variantsValues.filter((variant) => !['plain', 'ghost', 'link', 'flushed'].includes(variant)),
+  variants: variantsValues.filter(
+    (variant) => !['plain', 'ghost', 'link', 'flushed'].includes(variant),
+  ),
   api: {
     as: {
       type: 'ElementType',

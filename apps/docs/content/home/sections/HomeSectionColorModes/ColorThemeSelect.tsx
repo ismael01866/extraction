@@ -23,9 +23,9 @@ export const ColorThemeSelect = () => {
         className="select-trigger-lg text-fluid-base variant-outline tonal-white h-14 px-8"
       >
         <HStack className="me-2 gap-0 -space-x-1.5">
-          {selectedTheme?.colors.map((color, index) => (
+          {selectedTheme?.colors.map((color) => (
             <ColorSwatch
-              key={index}
+              key={color}
               className="color-swatch-sm rounded-full shadow-sm"
               style={{ backgroundColor: color }}
             />
@@ -46,9 +46,9 @@ export const ColorThemeSelect = () => {
               {THEMES.map(({ value, name, colors }) => (
                 <Select.Item value={value} key={value}>
                   <HStack className="me-2 gap-0 -space-x-1.5 py-1">
-                    {colors.map((color, index) => (
+                    {colors.map((color) => (
                       <ColorSwatch
-                        key={`${value}-${index}`}
+                        key={`${value}-${color}`}
                         className="color-swatch-sm rounded-full shadow-sm"
                         style={{ backgroundColor: color }}
                       />
