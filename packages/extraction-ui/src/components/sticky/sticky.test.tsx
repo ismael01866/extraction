@@ -4,7 +4,7 @@ import { vi } from 'vitest';
 
 import { Sticky } from './index';
 
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 describe('Sticky', () => {
@@ -13,6 +13,8 @@ describe('Sticky', () => {
   let observe: ReturnType<typeof vi.fn>;
   let unobserve: ReturnType<typeof vi.fn>;
   let disconnect: ReturnType<typeof vi.fn>;
+  let resizeObserve: ReturnType<typeof vi.fn>;
+  let resizeDisconnect: ReturnType<typeof vi.fn>;
 
   let callback: (entries: IntersectionObserverEntry[], observer: IntersectionObserver) => void;
   let observerOptions: {
@@ -53,6 +55,8 @@ describe('Sticky', () => {
     observe = vi.fn();
     unobserve = vi.fn();
     disconnect = vi.fn();
+    resizeObserve = vi.fn();
+    resizeDisconnect = vi.fn();
 
     observerInstances = 0;
 
@@ -76,6 +80,13 @@ describe('Sticky', () => {
     }
 
     vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = resizeObserve;
+        disconnect = resizeDisconnect;
+      },
+    );
   });
 
   afterEach(() => {
@@ -306,6 +317,25 @@ describe('Sticky', () => {
 
     expect(observerInstances).toBe(2);
     expect(observerOptions.rootMargin).toBe('-41px 0px 0px 0px');
+  });
+
+  it('recreates the observer when the computed top changes without a window resize', async () => {
+    render(<Sticky>Content</Sticky>);
+
+    screen.getByText(/content/i).setAttribute('style', 'top: 40px');
+
+    await waitFor(() => expect(observerInstances).toBe(2));
+    expect(observerOptions.rootMargin).toBe('-41px 0px 0px 0px');
+  });
+
+  it('observes and disconnects the sticky element and root for resizes', () => {
+    const root = document.createElement('div');
+    const { unmount } = render(<Sticky root={root}>Content</Sticky>);
+
+    expect(resizeObserve).toHaveBeenCalledWith(screen.getByText(/content/i));
+    expect(resizeObserve).toHaveBeenCalledWith(root);
+    unmount();
+    expect(resizeDisconnect).toHaveBeenCalled();
   });
 
   it('keeps the observer on window resize when the computed top is unchanged', () => {

@@ -34,7 +34,9 @@ export const useStuck = <T extends HTMLElement>(
 
       observer = new IntersectionObserver(
         ([entry]) => {
-          const line = entry.rootBounds?.top ?? top + 1;
+          const line =
+            entry.rootBounds?.top ??
+            (root instanceof Element ? root.getBoundingClientRect().top : 0) + top + 1;
           setStuck(entry.intersectionRatio < 1 && entry.boundingClientRect.top <= line);
         },
         { root: root ?? null, rootMargin: `-${top + 1}px 0px 0px 0px`, threshold: [1] },
@@ -44,10 +46,25 @@ export const useStuck = <T extends HTMLElement>(
     };
 
     observe();
+    const mutationObserver = new MutationObserver(observe);
+    let ancestor: HTMLElement | null = element;
+    while (ancestor) {
+      mutationObserver.observe(ancestor, {
+        attributes: true,
+        attributeFilter: ['class', 'style'],
+      });
+      ancestor = ancestor.parentElement;
+    }
+
+    const resizeObserver = new ResizeObserver(observe);
+    resizeObserver.observe(element);
+    if (root instanceof Element) resizeObserver.observe(root);
     window.addEventListener('resize', observe);
 
     return () => {
       observer?.disconnect();
+      mutationObserver.disconnect();
+      resizeObserver.disconnect();
       window.removeEventListener('resize', observe);
     };
   }, [root]);
