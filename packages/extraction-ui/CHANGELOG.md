@@ -1,5 +1,11 @@
 # extraction-ui
 
+## 0.9.1
+
+### Patch Changes
+
+- Added Decorations component. Fix on scrollbar component.
+
 ## 0.9.0
 
 ### Minor Changes
