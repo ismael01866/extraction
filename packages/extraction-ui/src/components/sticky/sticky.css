@@ -5,8 +5,4 @@
   .ex-sticky {
     @apply sticky top-0;
   }
-
-  .ex-sticky-sentinel {
-    @apply pointer-events-none relative -mb-px h-px;
-  }
 }

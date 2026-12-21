@@ -1,9 +1,10 @@
 'use client';
 
-import React, { ElementType, useContext, useRef } from 'react';
+import React, { ElementType, useContext, useMemo, useRef } from 'react';
 
 import './marquee.css';
 
+import { mergeRefs } from '../../utils';
 import { Element } from '../element';
 import { MarqueeContext } from './marquee.context';
 import {
@@ -41,7 +42,7 @@ export const MarqueeRoot = <T extends ElementType = 'div'>(props: MarqueeProps<T
 
 MarqueeRoot.displayName = 'Marquee';
 export const MarqueeTrack = <T extends ElementType = 'div'>(props: MarqueeTrackProps<T>) => {
-  const { as = 'div', children, ...rest } = props;
+  const { as = 'div', children, ref: forwardedRef, ...rest } = props;
 
   const context = useContext(MarqueeContext);
 
@@ -52,6 +53,7 @@ export const MarqueeTrack = <T extends ElementType = 'div'>(props: MarqueeTrackP
   const { draggable, orientation } = context;
 
   const trackRef = useRef<HTMLDivElement>(null);
+  const mergedRef = useMemo(() => mergeRefs(trackRef, forwardedRef), [forwardedRef]);
 
   const dragHandlers = useMarqueeDrag(trackRef, {
     orientation,
@@ -77,7 +79,7 @@ export const MarqueeTrack = <T extends ElementType = 'div'>(props: MarqueeTrackP
 
   return (
     <Element
-      ref={trackRef}
+      ref={mergedRef}
       as={as as ElementType<any>}
       cssClassName="ex-marquee-track"
       data-draggable={draggable || undefined}

@@ -237,6 +237,7 @@ export const SegmentedControlIndicator = <T extends ElementType = 'div'>(
 
   return (
     <Element
+      aria-hidden
       as={as as ElementType<any>}
       asChild={asChild}
       cssClassName="ex-segmented-control-indicator"
@@ -245,7 +246,6 @@ export const SegmentedControlIndicator = <T extends ElementType = 'div'>(
         ...(ready ? {} : { transition: 'none' }),
         ...style,
       }}
-      aria-hidden
       {...rest}
     />
   );

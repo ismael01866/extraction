@@ -9,3 +9,6 @@ export * from './use-in-view/use-in-view.types';
 
 export { useInViewProgress } from './use-in-view-progress';
 export * from './use-in-view-progress/use-in-view-progress.types';
+
+export { useStuck } from './use-stuck';
+export * from './use-stuck/use-stuck.types';

@@ -1,0 +1,90 @@
+import { Box, Center, Decorations } from 'extraction-ui';
+
+import data from '../data.json';
+import { cfg, indicatorCfg } from './decorations';
+
+export const Component = <Decorations />;
+
+export const ComponentIndicator = (
+  <Decorations
+    indicator={
+      <svg viewBox='0 0 24 24' fill='currentColor' className='size-2'>
+        <path d='M12 0 24 12 12 24 0 12Z' />
+      </svg>
+    }
+  />
+);
+
+export const ComponentPositions = (
+  <Decorations positions={['pos-out-start', 'pos-out-top', 'pos-out-end', 'pos-out-bottom']} />
+);
+
+export const ComponentCompound = (
+  <Decorations>
+    <Decorations.Indicator className='pos-out-top-start'>
+      <span className='size-2 rounded-full bg-current' />
+    </Decorations.Indicator>
+    <Decorations.Indicator className='pos-out-bottom-end'>
+      <span className='size-2 rounded-full bg-current' />
+    </Decorations.Indicator>
+  </Decorations>
+);
+
+export const Wrapper = ({ children }) => (
+  <Box className='palette-neutral variant-surface relative h-40 w-full'>
+    <Center>{children}</Center>
+  </Box>
+);
+
+# Decorations
+
+{data.decorations.description} 
+
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Custom Indicator
+
+Use the `indicator` prop to change the decorations appereance. Any React node can be used as a custom indicator.
+
+<Usage
+  components={{
+    usage: ComponentIndicator,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Custom Positions
+
+Use the `positions` prop to control the markers placement. Values can include {cfg?.positions?.map((position, index) => <code key={index} className='nextra-code mx-0.5'>pos-{position}</code>)}
+
+<Usage
+  components={{
+    usage: ComponentPositions,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Compound Version
+
+<Usage
+  components={{
+    usage: ComponentCompound,
+    wrapper: Wrapper,
+  }}
+  compound
+/>
+
+## API
+
+### Decorations
+
+<Api config={cfg} />
+
+### Decorations Indicator
+
+<Api config={indicatorCfg} />

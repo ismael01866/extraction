@@ -76,11 +76,14 @@ export * from './context-menu/context-menu.types';
 export { Counter } from './counter';
 export * from './counter/counter.types';
 
-export { Description } from './description';
-export * from './description/description.types';
+export { Decorations } from './decorations';
+export * from './decorations/decorations.types';
 
 export { DecorativePattern } from './decorative-pattern';
 export * from './decorative-pattern/decorative-pattern.types';
+
+export { Description } from './description';
+export * from './description/description.types';
 
 export { DesignGrid } from './design-grid';
 export * from './design-grid/design-grid.types';

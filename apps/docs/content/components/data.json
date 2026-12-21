@@ -99,10 +99,15 @@
     "category": "data-display",
     "description": "An effect component that displays numerical values with animated transitions during value changes."
   },
+  "decorations": {
+    "category": "decorative",
+    "description": "A decorative component that positions visual markers around a container."
+  },
   "decorative-pattern": {
     "category": "decorative",
     "description": "A decorative component that renders visual patterns or textures."
   },
+
   "description": {
     "category": "typography",
     "description": "A typography component designed for secondary or descriptive prose with standard spacing and hierarchy."
