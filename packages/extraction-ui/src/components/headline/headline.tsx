@@ -9,7 +9,7 @@ export const Headline = <T extends ElementType = 'p'>(props: HeadlineProps<T>) =
   const { as = 'p', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-headline" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-headline" {...rest}>
       {children}
     </Element>
   );

@@ -30,6 +30,6 @@
 
   .ex-progress-indicator {
     @apply variant size-full;
-    @apply transition-[width,height] duration-200;
+    @apply transition-[width,height] motion-duration;
   }
 }

@@ -28,6 +28,14 @@
     @apply flex items-center justify-center;
   }
 
+  .ex-marquee-duplicate {
+    display: contents;
+  }
+
+  .ex-marquee-track:focus-within {
+    animation-play-state: paused !important;
+  }
+
   .ex-marquee-track {
     @apply flex will-change-transform;
     @apply gap-x-(--ex-gap-x) gap-y-(--ex-gap-y);
@@ -67,5 +75,10 @@
     &:where(:active) {
       @apply cursor-grabbing;
     }
+  }
+
+  .ex-marquee .ex-marquee-track {
+    animation-duration: calc(var(--ex-duration) * (1 - var(--ex-options-reduced-motion, 0)));
+    animation-fill-mode: none;
   }
 }

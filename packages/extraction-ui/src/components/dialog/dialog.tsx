@@ -26,12 +26,12 @@ export const DialogRoot = (props: DialogProps) => {
 
 DialogRoot.displayName = 'Dialog';
 
-export const DialogTrigger = <T extends ElementType = 'div'>(props: DialogTriggerProps<T>) => {
-  const { as = 'div', asChild = false, children, ...rest } = props;
+export const DialogTrigger = <T extends ElementType = 'button'>(props: DialogTriggerProps<T>) => {
+  const { as = 'button', asChild = false, children, ...rest } = props;
 
   return (
     <Dialog.Trigger asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-dialog-trigger">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dialog-trigger">
         {children}
       </Element>
     </Dialog.Trigger>
@@ -53,7 +53,7 @@ export const DialogOverlay = <T extends ElementType = 'div'>(props: DialogOverla
 
   return (
     <Dialog.Overlay asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-dialog-overlay">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dialog-overlay">
         {children}
       </Element>
     </Dialog.Overlay>
@@ -67,7 +67,7 @@ export const DialogContent = <T extends ElementType = 'div'>(props: DialogConten
 
   return (
     <Dialog.Content asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-dialog-content">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dialog-content">
         {children}
       </Element>
     </Dialog.Content>
@@ -80,7 +80,7 @@ export const DialogSection = <T extends ElementType = 'div'>(props: DialogSectio
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-dialog-section" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-dialog-section" {...rest}>
       {children}
     </Element>
   );
@@ -93,7 +93,7 @@ export const DialogTitle = <T extends ElementType = 'div'>(props: DialogTitlePro
 
   return (
     <Dialog.Title asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-dialog-title">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dialog-title">
         {children}
       </Element>
     </Dialog.Title>
@@ -109,7 +109,7 @@ export const DialogDescription = <T extends ElementType = 'p'>(
 
   return (
     <Dialog.Description asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-dialog-description">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dialog-description">
         {children}
       </Element>
     </Dialog.Description>
@@ -124,7 +124,7 @@ export const DialogClose = <T extends ElementType = 'div'>(props: DialogClosePro
   return (
     <Dialog.Close asChild {...rest}>
       {children ? (
-        <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-dialog-close">
+        <Element as={as as ElementType} asChild={asChild} cssClassName="ex-dialog-close">
           {children}
         </Element>
       ) : (

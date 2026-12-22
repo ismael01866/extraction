@@ -9,7 +9,7 @@ export const Description = <T extends ElementType = 'p'>(props: DescriptionProps
   const { as = 'p', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-description" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-description" {...rest}>
       {children}
     </Element>
   );

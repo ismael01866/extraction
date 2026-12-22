@@ -30,7 +30,7 @@ describe('DrawerRoot', () => {
 });
 
 describe('DrawerTrigger', () => {
-  it('renders default div and class', () => {
+  it('renders default button and class', () => {
     render(
       <DrawerRoot>
         <DrawerTrigger>Trigger</DrawerTrigger>
@@ -38,7 +38,7 @@ describe('DrawerTrigger', () => {
     );
 
     const el = screen.getByText(/trigger/i);
-    expect(el.tagName).toBe('DIV');
+    expect(el.tagName).toBe('BUTTON');
     expect(el).toHaveClass('ex-drawer-trigger');
   });
 

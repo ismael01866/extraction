@@ -12,7 +12,7 @@ export const Skeleton = <T extends ElementType = 'div'>(props: SkeletonProps<T>)
   const classes = cn('ex-skeleton', loading && 'ex-skeleton-loading');
 
   return (
-    <Element as={as as ElementType<any>} cssClassName={classes} {...rest}>
+    <Element as={as as ElementType} cssClassName={classes} {...rest}>
       {children}
     </Element>
   );

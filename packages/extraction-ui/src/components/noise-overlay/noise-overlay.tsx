@@ -11,7 +11,7 @@ export const NoiseOverlay = <T extends ElementType = 'div'>(props: NoiseOverlayP
 
   return (
     <Element
-      as={as as ElementType<any>}
+      as={as as ElementType}
       cssClassName="ex-noise-overlay"
       style={{ '--ex-bg-image-url': `url(${noisePng})`, ...style }}
       {...rest}

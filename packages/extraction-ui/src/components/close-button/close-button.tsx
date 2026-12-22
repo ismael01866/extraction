@@ -9,7 +9,7 @@ export const CloseButton = <T extends ElementType = 'button'>(props: CloseButton
   const { as = 'button', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-close-button" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-close-button" {...rest}>
       {children ?? (
         <svg className="ex-close-button-svg" viewBox="0 0 24 24">
           <path d="M18 6 6 18"></path>

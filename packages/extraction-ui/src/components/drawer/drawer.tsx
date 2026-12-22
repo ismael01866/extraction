@@ -26,12 +26,12 @@ export const DrawerRoot = (props: DrawerProps) => {
 
 DrawerRoot.displayName = 'Drawer';
 
-export const DrawerTrigger = <T extends ElementType = 'div'>(props: DrawerTriggerProps<T>) => {
-  const { as = 'div', asChild = false, children, ...rest } = props;
+export const DrawerTrigger = <T extends ElementType = 'button'>(props: DrawerTriggerProps<T>) => {
+  const { as = 'button', asChild = false, children, ...rest } = props;
 
   return (
     <Dialog.Trigger asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-drawer-trigger">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-drawer-trigger">
         {children}
       </Element>
     </Dialog.Trigger>
@@ -53,7 +53,7 @@ export const DrawerOverlay = <T extends ElementType = 'div'>(props: DrawerOverla
 
   return (
     <Dialog.Overlay asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-drawer-overlay">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-drawer-overlay">
         {children}
       </Element>
     </Dialog.Overlay>
@@ -68,7 +68,7 @@ export const DrawerContent = <T extends ElementType = 'div'>(props: DrawerConten
   return (
     <Dialog.Content asChild {...rest}>
       <Element
-        as={as as ElementType<any>}
+        as={as as ElementType}
         asChild={asChild}
         cssClassName="ex-drawer-content"
         data-placement={placement}
@@ -85,7 +85,7 @@ export const DrawerSection = <T extends ElementType = 'div'>(props: DrawerSectio
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-drawer-section" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-drawer-section" {...rest}>
       {children}
     </Element>
   );
@@ -98,7 +98,7 @@ export const DrawerTitle = <T extends ElementType = 'div'>(props: DrawerTitlePro
 
   return (
     <Dialog.Title asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-drawer-title">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-drawer-title">
         {children}
       </Element>
     </Dialog.Title>
@@ -114,7 +114,7 @@ export const DrawerDescription = <T extends ElementType = 'p'>(
 
   return (
     <Dialog.Description asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-drawer-description">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-drawer-description">
         {children}
       </Element>
     </Dialog.Description>
@@ -129,7 +129,7 @@ export const DrawerClose = <T extends ElementType = 'div'>(props: DrawerClosePro
   return (
     <Dialog.Close asChild {...rest}>
       {children ? (
-        <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-drawer-close">
+        <Element as={as as ElementType} asChild={asChild} cssClassName="ex-drawer-close">
           {children}
         </Element>
       ) : (

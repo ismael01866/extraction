@@ -30,7 +30,7 @@ describe('DialogRoot', () => {
 });
 
 describe('DialogTrigger', () => {
-  it('renders default div and class', () => {
+  it('renders default button and class', () => {
     render(
       <DialogRoot>
         <DialogTrigger>Trigger</DialogTrigger>
@@ -38,7 +38,7 @@ describe('DialogTrigger', () => {
     );
 
     const el = screen.getByText(/trigger/i);
-    expect(el.tagName).toBe('DIV');
+    expect(el.tagName).toBe('BUTTON');
     expect(el).toHaveClass('ex-dialog-trigger');
   });
 

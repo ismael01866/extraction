@@ -32,7 +32,7 @@ export const HoverCardTrigger = <T extends ElementType = 'div'>(
 
   return (
     <HoverCard.Trigger asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-hover-card-trigger">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-hover-card-trigger">
         {children}
       </Element>
     </HoverCard.Trigger>
@@ -56,7 +56,7 @@ export const HoverCardContent = <T extends ElementType = 'div'>(
 
   return (
     <HoverCard.Content asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-hover-card-content">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-hover-card-content">
         {children}
       </Element>
     </HoverCard.Content>
@@ -71,7 +71,7 @@ export const HoverCardSection = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-hover-card-section" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-hover-card-section" {...rest}>
       {children}
     </Element>
   );
@@ -97,7 +97,7 @@ export const HoverCardTitle = <T extends ElementType = 'div'>(props: HoverCardTi
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-hover-card-title" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-hover-card-title" {...rest}>
       {children}
     </Element>
   );
@@ -111,7 +111,7 @@ export const HoverCardDescription = <T extends ElementType = 'p'>(
   const { as = 'p', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-hover-card-description" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-hover-card-description" {...rest}>
       {children}
     </Element>
   );

@@ -15,7 +15,7 @@ export const CardRoot = <T extends ElementType = 'div'>(props: CardProps<T>) => 
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-card" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-card" {...rest}>
       {children}
     </Element>
   );
@@ -27,7 +27,7 @@ export const CardContent = <T extends ElementType = 'div'>(props: CardContentPro
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-card-content" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-card-content" {...rest}>
       {children}
     </Element>
   );
@@ -39,7 +39,7 @@ export const CardSection = <T extends ElementType = 'div'>(props: CardSectionPro
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-card-section" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-card-section" {...rest}>
       {children}
     </Element>
   );
@@ -51,7 +51,7 @@ export const CardTitle = <T extends ElementType = 'div'>(props: CardTitleProps<T
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-card-title" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-card-title" {...rest}>
       {children}
     </Element>
   );
@@ -63,7 +63,7 @@ export const CardDescription = <T extends ElementType = 'p'>(props: CardDescript
   const { as = 'p', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-card-description" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-card-description" {...rest}>
       {children}
     </Element>
   );

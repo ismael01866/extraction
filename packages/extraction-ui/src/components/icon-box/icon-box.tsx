@@ -9,7 +9,7 @@ export const IconBox = <T extends ElementType = 'div'>(props: IconBoxProps<T>) =
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-icon-box" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-icon-box" {...rest}>
       {children}
     </Element>
   );

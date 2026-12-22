@@ -1,12 +1,16 @@
 import React from 'react';
 
 export const cloneWithClass = (element, className) =>
-  React.cloneElement(element, {
+  React.createElement(element.type, {
+    ...element.props,
     className: `${element.props.className ?? ''} ${className}`.trim(),
+    key: element.key,
+    ref: element.ref,
   });
 
 export const unwrap = (node) => {
   if (node.type === React.Fragment) {
+    // eslint-disable-next-line react-x/no-children-to-array
     return React.Children.toArray(node.props.children);
   }
   return node;
@@ -144,10 +148,7 @@ export const wrapUsageElement = ({ usage, wrapper }) => {
 
   try {
     const out = wrapper({
-      children:
-        element?.props?.children !== undefined
-          ? element
-          : React.cloneElement(element, element.props),
+      children: element,
     });
 
     if (Array.isArray(out)) {

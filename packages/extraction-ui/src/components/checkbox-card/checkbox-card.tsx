@@ -20,7 +20,7 @@ export const CheckboxCardRoot = <T extends ElementType = 'button'>(
 
   return (
     <Checkbox.Root asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-checkbox-card">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-checkbox-card">
         {children}
       </Element>
     </Checkbox.Root>
@@ -36,11 +36,7 @@ export const CheckboxCardIndicator = <T extends ElementType = 'div'>(
 
   return (
     <Checkbox.Indicator forceMount={forceMount} asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-checkbox-card-indicator"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-checkbox-card-indicator">
         {children ?? (
           <svg className="ex-checkbox-card-indicator-svg" viewBox="0 0 24 24">
             <path d="M20 6 9 17l-5-5"></path>
@@ -59,7 +55,7 @@ export const CheckboxCardContent = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-checkbox-card-content" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-checkbox-card-content" {...rest}>
       {children}
     </Element>
   );
@@ -73,7 +69,7 @@ export const CheckboxCardLabel = <T extends ElementType = 'label'>(
   const { as = 'label', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-checkbox-card-label" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-checkbox-card-label" {...rest}>
       {children}
     </Element>
   );
@@ -87,7 +83,7 @@ export const CheckboxCardDescription = <T extends ElementType = 'p'>(
   const { as = 'p', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-checkbox-card-description" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-checkbox-card-description" {...rest}>
       {children}
     </Element>
   );

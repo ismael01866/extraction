@@ -1,5 +1,6 @@
 import { ComponentProps, ElementType } from 'react';
 
+import { ButtonProps } from '../button';
 import { ElementProps, MergeElementProps } from '../element';
 
 import * as Dialog from '@radix-ui/react-dialog';
@@ -9,7 +10,7 @@ export type DrawerPlacement = 'start' | 'end' | 'top' | 'bottom';
 export type DrawerProps = ComponentProps<typeof Dialog.Root>;
 
 export type DrawerTriggerProps<T extends ElementType> = MergeElementProps<
-  ElementProps<T>,
+  ButtonProps<T>,
   Omit<ComponentProps<typeof Dialog.Trigger>, 'as' | 'asChild' | 'className' | 'children'>
 >;
 

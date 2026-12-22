@@ -12,7 +12,7 @@ export const TabsRoot = <T extends ElementType = 'div'>(props: TabsProps<T>) => 
 
   return (
     <Tabs.Root asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-tabs">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-tabs">
         {children}
       </Element>
     </Tabs.Root>
@@ -26,7 +26,7 @@ export const TabsList = <T extends ElementType = 'div'>(props: TabsListProps<T>)
 
   return (
     <Tabs.List asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-tabs-list">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-tabs-list">
         {children}
       </Element>
     </Tabs.List>
@@ -40,7 +40,7 @@ export const TabsTrigger = <T extends ElementType = 'button'>(props: TabsTrigger
 
   return (
     <Tabs.Trigger asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-tabs-trigger">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-tabs-trigger">
         {children}
       </Element>
     </Tabs.Trigger>
@@ -54,7 +54,7 @@ export const TabsContent = <T extends ElementType = 'div'>(props: TabsContentPro
 
   return (
     <Tabs.Content asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-tabs-content">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-tabs-content">
         {children}
       </Element>
     </Tabs.Content>

@@ -2,6 +2,7 @@
 node_modules/
 .pnp.*
 *.log
+*.tsbuildinfo
 
 # Next.js
 .next/

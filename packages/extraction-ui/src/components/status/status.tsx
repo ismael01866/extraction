@@ -9,7 +9,7 @@ export const Status = <T extends ElementType = 'div'>(props: StatusProps<T>) => 
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-status" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-status" {...rest}>
       {children}
     </Element>
   );

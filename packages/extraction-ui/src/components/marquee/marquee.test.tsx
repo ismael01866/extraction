@@ -5,13 +5,17 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MarqueeItem, MarqueeRoot, MarqueeTrack } from './marquee';
 import * as marqueeDrag from './use-marquee-drag';
 
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+
+const keyboard = vi.hoisted(() => ({ moveBy: vi.fn(), finishKeyboardMove: vi.fn() }));
 
 vi.mock('./use-marquee-drag', () => ({
   useMarqueeDrag: vi.fn(() => ({
     onPointerDown: vi.fn(),
     onPointerMove: vi.fn(),
     onPointerUp: vi.fn(),
+    onPointerCancel: vi.fn(),
+    ...keyboard,
   })),
 }));
 
@@ -19,6 +23,7 @@ const mockedUseMarqueeDrag = vi.mocked(marqueeDrag.useMarqueeDrag);
 
 beforeEach(() => {
   mockedUseMarqueeDrag.mockClear();
+  vi.clearAllMocks();
 });
 
 describe('MarqueeRoot', () => {
@@ -88,6 +93,41 @@ describe('MarqueeRoot', () => {
 });
 
 describe('MarqueeTrack', () => {
+  it('makes the duplicate inert, including nested controls and text', () => {
+    render(
+      <MarqueeRoot>
+        <MarqueeTrack>
+          Text <MarqueeItem><a href="#details">Details</a></MarqueeItem>
+        </MarqueeTrack>
+      </MarqueeRoot>,
+    );
+
+    const duplicate = document.querySelector('.ex-marquee-duplicate');
+    expect(duplicate).toHaveAttribute('inert');
+    expect(duplicate).toHaveAttribute('aria-hidden', 'true');
+    expect(within(duplicate as HTMLElement).getByText('Details')).toBeInTheDocument();
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+  });
+
+  it('moves a draggable track with its orientation keys', () => {
+    render(
+      <MarqueeRoot draggable orientation="vertical">
+        <MarqueeTrack><button>Action</button></MarqueeTrack>
+      </MarqueeRoot>,
+    );
+
+    const track = screen.getByRole('group', { name: 'Marquee track' });
+    expect(track).toHaveAttribute('tabindex', '0');
+    fireEvent.keyDown(track, { key: 'ArrowDown' });
+    fireEvent.keyDown(track, { key: 'ArrowUp' });
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Action' }), { key: 'ArrowDown' });
+    expect(keyboard.moveBy).toHaveBeenCalledTimes(2);
+    expect(keyboard.moveBy).toHaveBeenNthCalledWith(1, -40);
+    expect(keyboard.moveBy).toHaveBeenNthCalledWith(2, 40);
+    fireEvent.blur(track);
+    expect(keyboard.finishKeyboardMove).toHaveBeenCalled();
+  });
+
   it('renders a div by default', () => {
     render(
       <MarqueeRoot>

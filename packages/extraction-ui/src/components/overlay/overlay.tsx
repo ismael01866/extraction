@@ -9,7 +9,7 @@ export const Overlay = <T extends ElementType = 'div'>(props: OverlayProps<T>) =
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-overlay" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-overlay" {...rest}>
       {children}
     </Element>
   );

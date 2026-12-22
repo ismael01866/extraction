@@ -8,31 +8,40 @@ export const useInView = <T extends Element = HTMLElement>(options: UseInViewOpt
   const { root, rootMargin, threshold, once = false, initialInView = false } = options;
 
   const ref = useRef<T>(null);
+  const hasEntered = useRef(false);
 
   const [isInView, setIsInView] = useState(initialInView);
   const [entry, setEntry] = useState<IntersectionObserverEntry | null>(null);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsInView(entry.isIntersecting);
-        setEntry(entry);
+  const thresholdKey = Array.isArray(threshold) ? threshold.join(',') : threshold;
 
-        if (once) {
-          if (entry.isIntersecting) {
-            observer.unobserve(entry.target);
-          }
+  useEffect(() => {
+    const target = ref.current;
+
+    if (!target || (once && hasEntered.current)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const latest = entries[entries.length - 1];
+
+        setEntry(latest);
+
+        if (once && (hasEntered.current || entries.some((entry) => entry.isIntersecting))) {
+          hasEntered.current = true;
+          setIsInView(true);
+          observer.disconnect();
+          return;
         }
+
+        setIsInView(latest.isIntersecting);
       },
       { root, rootMargin, threshold },
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
+    observer.observe(target);
 
     return () => observer.disconnect();
-  }, []);
+  }, [root, rootMargin, thresholdKey, once]);
 
   return { ref, isInView, entry };
 };

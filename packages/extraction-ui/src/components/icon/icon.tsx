@@ -9,7 +9,7 @@ export const Icon = <T extends ElementType = 'span'>(props: IconProps<T>) => {
   const { as = 'span', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-icon" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-icon" {...rest}>
       {children}
     </Element>
   );

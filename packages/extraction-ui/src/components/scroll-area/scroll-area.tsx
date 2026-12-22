@@ -20,7 +20,7 @@ export const ScrollAreaRoot = <T extends ElementType = 'div'>(props: ScrollAreaP
 
   return (
     <ScrollArea.Root asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-scroll-area">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-scroll-area">
         {children}
       </Element>
     </ScrollArea.Root>
@@ -52,11 +52,7 @@ export const ScrollAreaScrollbar = <T extends ElementType = 'div'>(
 
   return (
     <ScrollArea.Scrollbar asChild {...rest}>
-      <Element
-        as={as as ElementType<any>}
-        asChild={asChild}
-        cssClassName="ex-scroll-area-scrollbar"
-      >
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-scroll-area-scrollbar">
         {children}
       </Element>
     </ScrollArea.Scrollbar>
@@ -70,7 +66,7 @@ export const ScrollAreaThumb = <T extends ElementType = 'div'>(props: ScrollArea
 
   return (
     <ScrollArea.Thumb asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-scroll-area-thumb">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-scroll-area-thumb">
         {children}
       </Element>
     </ScrollArea.Thumb>
@@ -86,7 +82,7 @@ export const ScrollAreaCorner = <T extends ElementType = 'div'>(
 
   return (
     <ScrollArea.Corner asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-scroll-area-corner">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-scroll-area-corner">
         {children}
       </Element>
     </ScrollArea.Corner>
@@ -101,7 +97,7 @@ export const ScrollAreaContent = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-scroll-area-content" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-scroll-area-content" {...rest}>
       {children}
     </Element>
   );

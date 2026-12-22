@@ -96,7 +96,7 @@ export const Wrapper = ({ children }) => children;
 
 ## Draggable
 
-Use the `draggable` prop to activate the drag behavior.
+Use the `draggable` prop to activate pointer dragging and keyboard control. When the track is focused, use the left/right arrow keys for horizontal marquees or the up/down arrow keys for vertical marquees.
 
 <Usage
   components={{
@@ -180,7 +180,6 @@ You can set directly the CSS variables to control the animation behavior.
   --ex-marquee-ease: linear;
   --ex-marquee-duration: 20s;
 
-  --ex-marquee-fill: forwards;
   --ex-marquee-direction: normal;
 
   --ex-marquee-count: infinite;

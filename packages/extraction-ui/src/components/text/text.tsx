@@ -9,7 +9,7 @@ export const Text = <T extends ElementType = 'span'>(props: TextProps<T>) => {
   const { as = 'span', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-text" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-text" {...rest}>
       {children}
     </Element>
   );

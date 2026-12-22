@@ -9,7 +9,7 @@ export const Highlight = <T extends ElementType = 'mark'>(props: HighlightProps<
   const { as = 'mark', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-highlight" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-highlight" {...rest}>
       {children}
     </Element>
   );

@@ -16,7 +16,7 @@ export const BrowserFrameRoot = <T extends ElementType = 'div'>(props: BrowserFr
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-browser-frame" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-browser-frame" {...rest}>
       {children}
     </Element>
   );
@@ -30,7 +30,7 @@ export const BrowserFrameToolbar = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-browser-frame-toolbar" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-browser-frame-toolbar" {...rest}>
       {children}
     </Element>
   );
@@ -44,7 +44,7 @@ export const BrowserFrameControls = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-browser-frame-controls" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-browser-frame-controls" {...rest}>
       {children ?? (
         <>
           <svg className="ex-browser-frame-controls-svg" viewBox="0 0 24 24">
@@ -75,7 +75,7 @@ export const BrowserFrameActions = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-browser-frame-actions" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-browser-frame-actions" {...rest}>
       {children ?? (
         <svg className="ex-browser-frame-actions-svg" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="1"></circle>
@@ -95,7 +95,7 @@ export const BrowserFrameAddress = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-browser-frame-address" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-browser-frame-address" {...rest}>
       {children}
     </Element>
   );
@@ -109,7 +109,7 @@ export const BrowserFrameContent = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-browser-frame-content" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-browser-frame-content" {...rest}>
       {children}
     </Element>
   );

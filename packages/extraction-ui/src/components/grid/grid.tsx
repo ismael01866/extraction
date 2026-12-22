@@ -9,7 +9,7 @@ export const Grid = <T extends ElementType = 'div'>(props: GridProps<T>) => {
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-grid" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-grid" {...rest}>
       {children}
     </Element>
   );

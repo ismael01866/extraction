@@ -1,6 +1,6 @@
 import * as mdx from 'eslint-plugin-mdx';
 import prettier from 'eslint-plugin-prettier';
-import pluginReact from 'eslint-plugin-react';
+import reactX from 'eslint-plugin-react-x';
 import { defineConfig } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -11,7 +11,7 @@ import markdown from '@eslint/markdown';
 
 export default defineConfig([
   {
-    ignores: ['node_modules/**', '.next/**', 'dist/**', 'public/**', '**/next-env.d.ts'],
+    ignores: ['node_modules/**', '.next/**', 'out/**', 'dist/**', 'public/**', '**/next-env.d.ts'],
   },
   {
     files: ['**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
@@ -26,17 +26,7 @@ export default defineConfig([
   ...tseslint.configs.recommended,
   {
     files: ['**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
-    ...pluginReact.configs.flat.recommended,
-    settings: {
-      react: {
-        version: 'detect',
-      },
-    },
-    rules: {
-      ...pluginReact.configs.flat.recommended.rules,
-      'react/prop-types': 'off',
-      'react/react-in-jsx-scope': 'off',
-    },
+    ...reactX.configs.recommended,
   },
   {
     files: ['**/*.json'],
@@ -62,16 +52,9 @@ export default defineConfig([
   {
     files: ['**/*.mdx'],
     ...mdx.flat,
-    plugins: {
-      ...mdx.flat.plugins,
-      react: pluginReact,
-    },
     rules: {
       '@typescript-eslint/no-unused-vars': ['error', { varsIgnorePattern: '^React$' }],
       '@typescript-eslint/no-unused-expressions': 'off',
-      'react/jsx-uses-vars': 'error',
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
     },
   },
 ]);

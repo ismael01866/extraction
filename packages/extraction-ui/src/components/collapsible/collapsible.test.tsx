@@ -1,9 +1,9 @@
 import React from 'react';
 
+import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger } from './collapsible';
+
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-
-import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger } from './collapsible';
 
 describe('CollapsibleRoot', () => {
   it('renders default div and class', () => {
@@ -28,7 +28,7 @@ describe('CollapsibleRoot', () => {
 });
 
 describe('CollapsibleTrigger', () => {
-  it('renders default div and class inside CollapsibleRoot', async () => {
+  it('renders default button and class inside CollapsibleRoot', async () => {
     const user = userEvent.setup();
     const onClick = vi.fn();
 
@@ -39,7 +39,7 @@ describe('CollapsibleTrigger', () => {
     );
 
     const el = screen.getByText(/toggle/i);
-    expect(el.tagName).toBe('DIV');
+    expect(el.tagName).toBe('BUTTON');
     expect(el).toHaveClass('ex-collapsible-trigger');
     await user.click(el);
     expect(onClick).toHaveBeenCalled();

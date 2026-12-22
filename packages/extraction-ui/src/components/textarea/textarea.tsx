@@ -9,7 +9,7 @@ export const TextareaRoot = <T extends ElementType = 'textarea'>(props: Textarea
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-textarea" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-textarea" {...rest}>
       {children}
     </Element>
   );
@@ -21,7 +21,7 @@ export const TextareaField = <T extends ElementType = 'textarea'>(props: Textare
   const { as = 'textarea', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-textarea-field" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-textarea-field" {...rest}>
       {children}
     </Element>
   );

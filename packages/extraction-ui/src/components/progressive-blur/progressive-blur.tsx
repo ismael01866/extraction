@@ -10,7 +10,7 @@ export const ProgressiveBlur = <T extends ElementType = 'div'>(props: Progressiv
 
   return (
     <Element
-      as={as as ElementType<any>}
+      as={as as ElementType}
       cssClassName="ex-progressive-blur"
       data-side={side}
       style={{

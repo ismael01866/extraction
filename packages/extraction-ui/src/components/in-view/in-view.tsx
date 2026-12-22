@@ -59,7 +59,7 @@ export const InView = <T extends ElementType = 'div'>(props: InViewProps<T>) => 
   return (
     <Element
       ref={mergedRef}
-      as={as as ElementType<any>}
+      as={as as ElementType}
       className={classes}
       cssClassName="ex-in-view"
       onTransitionEnd={handleTransitionEnd}

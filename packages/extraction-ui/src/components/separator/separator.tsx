@@ -22,7 +22,7 @@ export const SeparatorRoot = <T extends ElementType = 'div'>(props: SeparatorPro
   return (
     <Separator.Root asChild orientation={orientation} {...rest}>
       <Element
-        as={as as ElementType<any>}
+        as={as as ElementType}
         asChild={asChild}
         cssClassName="ex-separator"
         data-align={hasChildren ? align : undefined}

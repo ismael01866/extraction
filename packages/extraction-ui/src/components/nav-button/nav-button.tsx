@@ -9,7 +9,7 @@ export const NavButton = <T extends ElementType = 'button'>(props: NavButtonProp
   const { as = 'button', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-nav-button" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-nav-button" {...rest}>
       {children}
     </Element>
   );

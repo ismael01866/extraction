@@ -33,7 +33,7 @@ export const PopoverTrigger = <T extends ElementType = 'div'>(props: PopoverTrig
 
   return (
     <Popover.Trigger asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-popover-trigger">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-popover-trigger">
         {children}
       </Element>
     </Popover.Trigger>
@@ -63,7 +63,7 @@ export const PopoverContent = <T extends ElementType = 'div'>(props: PopoverCont
 
   return (
     <Popover.Content asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-popover-content">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-popover-content">
         {children}
       </Element>
     </Popover.Content>
@@ -76,7 +76,7 @@ export const PopoverSection = <T extends ElementType = 'div'>(props: PopoverSect
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-popover-section" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-popover-section" {...rest}>
       {children}
     </Element>
   );
@@ -102,7 +102,7 @@ export const PopoverTitle = <T extends ElementType = 'div'>(props: PopoverTitleP
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-popover-title" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-popover-title" {...rest}>
       {children}
     </Element>
   );
@@ -116,7 +116,7 @@ export const PopoverDescription = <T extends ElementType = 'p'>(
   const { as = 'p', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-popover-description" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-popover-description" {...rest}>
       {children}
     </Element>
   );
@@ -130,7 +130,7 @@ export const PopoverClose = <T extends ElementType = 'div'>(props: PopoverCloseP
   return (
     <Popover.Close asChild {...rest}>
       {children ? (
-        <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-popover-close">
+        <Element as={as as ElementType} asChild={asChild} cssClassName="ex-popover-close">
           {children}
         </Element>
       ) : (

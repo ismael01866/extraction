@@ -41,7 +41,7 @@ export const dropdownMenuTriggerCfg = {
   api: {
     as: {
       type: 'ElementType',
-      default: 'div',
+      default: 'button',
     },
     asChild: {
       type: 'boolean',

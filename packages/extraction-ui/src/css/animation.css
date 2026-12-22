@@ -1,7 +1,10 @@
 :root {
   --tw-transition-delay: 0s;
   --tw-transition-direction: normal;
-  --tw-transition-duration: var(--ex-options-transition-duration-normal);
+  --tw-transition-duration: calc(
+    var(--ex-options-duration-normal) * var(--ex-options-enable-transitions, 1) *
+      (1 - var(--ex-options-reduced-motion, 0))
+  );
   --tw-transition-ease: ease;
   --tw-transition-fill-mode: none;
   --tw-transition-iteration-count: 1;

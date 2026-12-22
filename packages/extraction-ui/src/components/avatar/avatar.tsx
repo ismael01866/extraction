@@ -12,7 +12,7 @@ export const AvatarRoot = <T extends ElementType = 'div'>(props: AvatarProps<T>)
 
   return (
     <Avatar.Root asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-avatar">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-avatar">
         {children}
       </Element>
     </Avatar.Root>
@@ -26,7 +26,7 @@ export const AvatarImage = <T extends ElementType = 'img'>(props: AvatarImagePro
 
   return (
     <Avatar.Image asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-avatar-image">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-avatar-image">
         {children}
       </Element>
     </Avatar.Image>
@@ -40,7 +40,7 @@ export const AvatarFallback = <T extends ElementType = 'div'>(props: AvatarFallb
 
   return (
     <Avatar.Fallback asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-avatar-fallback">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-avatar-fallback">
         {children}
       </Element>
     </Avatar.Fallback>

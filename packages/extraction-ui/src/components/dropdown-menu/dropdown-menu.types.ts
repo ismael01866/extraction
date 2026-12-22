@@ -1,5 +1,6 @@
 import { ComponentProps, ElementType } from 'react';
 
+import { ButtonProps } from '../button';
 import { ElementProps, MergeElementProps } from '../element';
 
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
@@ -9,7 +10,7 @@ export type DropdownMenuArrowProps = ComponentProps<typeof DropdownMenu.Arrow>;
 export type DropdownMenuPortalProps = ComponentProps<typeof DropdownMenu.Portal>;
 
 export type DropdownMenuTriggerProps<T extends ElementType> = MergeElementProps<
-  ElementProps<T>,
+  ButtonProps<T>,
   Omit<ComponentProps<typeof DropdownMenu.Trigger>, 'as' | 'asChild' | 'className' | 'children'>
 >;
 

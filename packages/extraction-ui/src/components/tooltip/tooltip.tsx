@@ -36,7 +36,7 @@ export const TooltipTrigger = <T extends ElementType = 'div'>(props: TooltipTrig
 
   return (
     <Tooltip.Trigger asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-tooltip-trigger">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-tooltip-trigger">
         {children}
       </Element>
     </Tooltip.Trigger>
@@ -58,7 +58,7 @@ export const TooltipContent = <T extends ElementType = 'div'>(props: TooltipCont
 
   return (
     <Tooltip.Content asChild {...rest}>
-      <Element as={as as ElementType<any>} asChild={asChild} cssClassName="ex-tooltip-content">
+      <Element as={as as ElementType} asChild={asChild} cssClassName="ex-tooltip-content">
         {children}
       </Element>
     </Tooltip.Content>

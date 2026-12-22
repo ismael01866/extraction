@@ -12,6 +12,10 @@ export const marqueeCfg = {
       type: 'boolean',
       default: 'false',
     },
+    draggable: {
+      type: 'boolean',
+      default: 'false',
+    },
     orientation: {
       type: 'enum of ["horizontal", "vertical"]',
       default: 'horizontal',

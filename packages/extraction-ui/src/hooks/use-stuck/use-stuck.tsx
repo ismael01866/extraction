@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+import { observeStickyAncestors } from './observe-sticky-ancestors';
 import { UseStuckCallback } from './use-stuck.types';
 
 export const useStuck = <T extends HTMLElement>(
@@ -46,15 +47,7 @@ export const useStuck = <T extends HTMLElement>(
     };
 
     observe();
-    const mutationObserver = new MutationObserver(observe);
-    let ancestor: HTMLElement | null = element;
-    while (ancestor) {
-      mutationObserver.observe(ancestor, {
-        attributes: true,
-        attributeFilter: ['class', 'style'],
-      });
-      ancestor = ancestor.parentElement;
-    }
+    const stopObservingAncestors = observeStickyAncestors(element, observe);
 
     const resizeObserver = new ResizeObserver(observe);
     resizeObserver.observe(element);
@@ -63,7 +56,7 @@ export const useStuck = <T extends HTMLElement>(
 
     return () => {
       observer?.disconnect();
-      mutationObserver.disconnect();
+      stopObservingAncestors();
       resizeObserver.disconnect();
       window.removeEventListener('resize', observe);
     };

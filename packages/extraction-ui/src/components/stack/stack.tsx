@@ -29,7 +29,7 @@ export const Stack = <T extends ElementType = 'div'>(props: StackProps<T>) => {
   const { as = 'div', children, separator, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-stack" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-stack" {...rest}>
       {withSeparators(children, separator)}
     </Element>
   );
@@ -41,7 +41,7 @@ export const HStack = <T extends ElementType = 'div'>(props: StackProps<T>) => {
   const { as = 'div', children, separator, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-hstack" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-hstack" {...rest}>
       {withSeparators(children, separator)}
     </Element>
   );
@@ -53,7 +53,7 @@ export const VStack = <T extends ElementType = 'div'>(props: StackProps<T>) => {
   const { as = 'div', children, separator, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-vstack" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-vstack" {...rest}>
       {withSeparators(children, separator)}
     </Element>
   );

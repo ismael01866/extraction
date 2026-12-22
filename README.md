@@ -1,14 +1,12 @@
 # Extraction
 
-A modern monorepo for React component library and demo applications, built with TypeScript, Tailwind CSS, and Turbo.
+A modern monorepo for a React component library and its documentation, built with TypeScript, Tailwind CSS, and Turbo. Demo applications are maintained in a separate sibling workspace.
 
 ## Overview
 
-This is a monorepo containing:
+This workspace contains:
 
-- **app/demos** — Demo templates to test the component library
-- **app/docs** — Documentation site
-- **packages/components** — Shared components
+- **apps/docs** — Documentation site
 - **packages/extraction-ui** — Main component library
 - **packages/utils** — Shared utilities
 
@@ -28,14 +26,8 @@ This is a monorepo containing:
 ```
 extraction/
 ├── apps/
-│   ├── demos/
-│   │   ├── astro/          # Astro demo app
-│   │   ├── gatsby/         # Gatsby demo app
-│   │   ├── next/           # Next.js demo app
-│   │   ├── vite/           # Vite demo app
-│   │   └── docs/           # Documentation site
+│   └── docs/               # Documentation site
 ├── packages/
-│   ├── components/         # Shared React components
 │   ├── extraction-ui/      # Main component library
 │   └── utils/              # Shared utilities
 ├── package.json            # Root workspace configuration
@@ -110,13 +102,6 @@ pnpm install
 ```bash
 # Edit files in packages/extraction-ui/src/
 pnpm --filter=extraction-ui dev
-```
-
-3. Use in demo apps:
-
-```bash
-# Changes are immediately available in development
-pnpm --filter=next dev
 ```
 
 ### Testing

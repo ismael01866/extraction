@@ -1,8 +1,10 @@
-import { RefObject, useCallback } from 'react';
+import { RefObject, useCallback, useRef } from 'react';
 
 import { useDragMomentum } from '../../hooks';
+import { prefersReducedMotion } from '../../utils';
 
 function wrapOffset(offset: number, loopSize: number) {
+  if (loopSize <= 0) return 0;
   return -(((-offset % loopSize) + loopSize) % loopSize);
 }
 
@@ -20,6 +22,7 @@ export function useMarqueeDrag(
     minVelocity?: number;
   },
 ) {
+  const keyboardOffset = useRef<number | null>(null);
   const getLoopSize = useCallback(
     (el: HTMLElement) => {
       const styles = getComputedStyle(el);
@@ -51,6 +54,13 @@ export function useMarqueeDrag(
 
   const resync = useCallback(
     (el: HTMLElement, offset: number) => {
+      if (prefersReducedMotion()) {
+        el.style.animationName = '';
+        el.style.animationDelay = '';
+        el.style.animationPlayState = '';
+        return;
+      }
+
       const styles = getComputedStyle(el);
 
       const gap =
@@ -60,6 +70,13 @@ export function useMarqueeDrag(
 
       const size = orientation === 'horizontal' ? el.scrollWidth : el.scrollHeight;
       const loopSize = size / 2 + gap / 2;
+
+      if (loopSize <= 0) {
+        el.style.animationName = '';
+        el.style.transform = '';
+        el.style.animationPlayState = '';
+        return;
+      }
 
       let progress = (((-offset % loopSize) + loopSize) % loopSize) / loopSize;
 
@@ -82,11 +99,39 @@ export function useMarqueeDrag(
   );
 
   const onDragStart = useCallback((el: HTMLElement) => {
+    keyboardOffset.current = null;
     el.style.animationName = 'none';
     el.style.animationPlayState = 'paused';
   }, []);
 
-  return useDragMomentum(trackRef, {
+  const moveBy = useCallback(
+    (delta: number) => {
+      const el = trackRef.current;
+      if (!enabled || !el) return;
+
+      if (keyboardOffset.current === null) {
+        const transform = getComputedStyle(el).transform;
+        const matrix = new DOMMatrixReadOnly(transform === 'none' ? undefined : transform);
+        keyboardOffset.current = orientation === 'horizontal' ? matrix.m41 : matrix.m42;
+        el.style.animationName = 'none';
+        el.style.animationPlayState = 'paused';
+      }
+
+      keyboardOffset.current += delta;
+      applyWrappedOffset(el, keyboardOffset.current, orientation);
+    },
+    [applyWrappedOffset, enabled, orientation, trackRef],
+  );
+
+  const finishKeyboardMove = useCallback(() => {
+    const el = trackRef.current;
+    if (el && keyboardOffset.current !== null) {
+      resync(el, keyboardOffset.current);
+      keyboardOffset.current = null;
+    }
+  }, [resync, trackRef]);
+
+  const handlers = useDragMomentum(trackRef, {
     axis: orientation,
     enabled,
     friction,
@@ -95,4 +140,6 @@ export function useMarqueeDrag(
     onDragStart,
     onSettle: resync,
   });
+
+  return { ...handlers, moveBy, finishKeyboardMove };
 }

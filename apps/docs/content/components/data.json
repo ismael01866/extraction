@@ -204,6 +204,10 @@
     "category": "fx",
     "description": "An effect component that triggers entrance transitions or animations when it passes into the viewport."
   },
+  "in-view-progress": {
+    "category": "fx",
+    "description": "An effect component that maps an element's viewport traversal progress to CSS custom properties."
+  },
   "kbd": {
     "category": "content",
     "description": "A typography component that formats keyboard inputs, shortcuts, or hotkeys."

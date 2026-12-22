@@ -9,7 +9,7 @@ export const Kbd = <T extends ElementType = 'div'>(props: KbdProps<T>) => {
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-kbd" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-kbd" {...rest}>
       {children}
     </Element>
   );

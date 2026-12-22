@@ -2,7 +2,6 @@ import js from '@eslint/js';
 import tsPlugin from '@typescript-eslint/eslint-plugin';
 import parser from '@typescript-eslint/parser';
 import vitest from '@vitest/eslint-plugin';
-import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
@@ -29,7 +28,6 @@ export default [
 
     plugins: {
       '@typescript-eslint': tsPlugin,
-      react: reactPlugin,
       'react-hooks': reactHooksPlugin,
     },
 

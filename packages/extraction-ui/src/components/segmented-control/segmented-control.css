@@ -40,7 +40,7 @@
       @apply pointer-events-none absolute content-[''] [transform:translateZ(0)];
       @apply bg-[var(--border)] dark:bg-[var(--border-dark)];
 
-      @apply transition-opacity duration-200;
+      @apply transition-opacity motion-duration;
     }
 
     &[data-orientation='horizontal']::before {
@@ -63,6 +63,6 @@
   .ex-segmented-control-indicator {
     @apply -z-1 variant-solid tonal-white pointer-events-none absolute left-0 top-0;
     @apply rounded-(--ex-radius) shadow-[var(--ex-shadow)];
-    @apply transition-[transform,width,height] duration-200;
+    @apply transition-[transform,width,height] motion-duration;
   }
 }

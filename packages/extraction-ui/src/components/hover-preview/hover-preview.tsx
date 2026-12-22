@@ -107,7 +107,7 @@ export const HoverPreviewRoot = <T extends ElementType = 'div'>(props: HoverPrev
 
   return (
     <Element
-      as={as as ElementType<any>}
+      as={as as ElementType}
       cssClassName="ex-hover-preview"
       onPointerEnter={handleEnter}
       onPointerMove={handleMove}
@@ -128,12 +128,7 @@ export const HoverPreviewContent = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element
-      as={as as ElementType<any>}
-      cssClassName="ex-hover-preview-content"
-      aria-hidden
-      {...rest}
-    >
+    <Element as={as as ElementType} cssClassName="ex-hover-preview-content" aria-hidden {...rest}>
       {children}
     </Element>
   );

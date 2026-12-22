@@ -4,6 +4,7 @@ import React, { ElementType, useEffect, useRef, useState } from 'react';
 
 import './counter.css';
 
+import { prefersReducedMotion, subscribeToReducedMotionChange } from '../../utils';
 import { Element } from '../element';
 import { CounterProps } from './counter.types';
 
@@ -32,9 +33,26 @@ export const Counter = <T extends ElementType = 'span'>(props: CounterProps<T>) 
     const cleanup = () => {
       if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
       if (timeoutRef.current !== null) clearTimeout(timeoutRef.current);
+      frameRef.current = null;
+      timeoutRef.current = null;
     };
 
     cleanup();
+
+    const finish = () => {
+      cleanup();
+      displayValueRef.current = endValue;
+      setDisplayValue(endValue);
+    };
+
+    const unsubscribeFromMotionChanges = subscribeToReducedMotionChange((reducedMotion) => {
+      if (reducedMotion) finish();
+    });
+
+    if (prefersReducedMotion() || duration <= 0) {
+      finish();
+      return unsubscribeFromMotionChanges;
+    }
 
     const startAnimation = () => {
       const startTime = performance.now();
@@ -64,13 +82,16 @@ export const Counter = <T extends ElementType = 'span'>(props: CounterProps<T>) 
       startAnimation();
     }
 
-    return cleanup;
+    return () => {
+      cleanup();
+      unsubscribeFromMotionChanges();
+    };
   }, [value, duration, delay]);
 
   const content = formatter ? formatter(displayValue) : displayValue.toFixed(decimals);
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-counter" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-counter" {...rest}>
       {content}
     </Element>
   );

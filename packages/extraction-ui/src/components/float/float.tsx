@@ -9,7 +9,7 @@ export const Float = <T extends ElementType = 'div'>(props: FloatProps<T>) => {
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-float" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-float" {...rest}>
       {children}
     </Element>
   );

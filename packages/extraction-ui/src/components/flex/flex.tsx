@@ -29,7 +29,7 @@ export const Flex = <T extends ElementType = 'div'>(props: FlexProps<T>) => {
   const { as = 'div', children, separator, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-flex" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-flex" {...rest}>
       {withSeparators(children, separator)}
     </Element>
   );

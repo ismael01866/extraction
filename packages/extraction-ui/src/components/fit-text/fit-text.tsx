@@ -39,7 +39,7 @@ export const FitTextRoot = <T extends ElementType = 'svg'>(props: FitTextProps<T
   return (
     <FitTextContext.Provider value={textRef}>
       <Element
-        as={as as ElementType<any>}
+        as={as as ElementType}
         cssClassName="ex-fit-text"
         {...rest}
         viewBox={size ? `0 0 ${size.width} ${size.height}` : '0 0 100 100'}
@@ -66,7 +66,7 @@ export const FitTextContent = <T extends ElementType = 'foreignObject'>(
 
   return (
     <Element
-      as={as as ElementType<any>}
+      as={as as ElementType}
       cssClassName="ex-fit-text-content"
       width="100%"
       height="100%"
@@ -88,12 +88,7 @@ export const FitTextTarget = <T extends ElementType = 'div'>(props: FitTextTarge
   const mergedRef = useMemo(() => mergeRefs(textRef, forwardedRef), [forwardedRef, textRef]);
 
   return (
-    <Element
-      as={as as ElementType<any>}
-      cssClassName="ex-fit-text-target"
-      ref={mergedRef}
-      {...rest}
-    >
+    <Element as={as as ElementType} cssClassName="ex-fit-text-target" ref={mergedRef} {...rest}>
       {children}
     </Element>
   );

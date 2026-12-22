@@ -4,6 +4,9 @@ import { useEffect, useRef } from 'react';
 
 import type { UseInViewProgressOptions } from './use-in-view-progress.types';
 
+const MILLISECONDS_PER_SECOND = 1000;
+const PROGRESS_SETTLE_EPSILON = 0.0005;
+
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 const toRatio = (value: string) => {
@@ -61,6 +64,7 @@ export const useInViewProgress = ({
     let target = 0;
     let current = 0;
     let frame = 0;
+    let measurementFrame = 0;
     let last = 0;
     let first = true;
 
@@ -79,7 +83,7 @@ export const useInViewProgress = ({
       if (el) progressRef.current?.(current, el);
     };
 
-    const measure = () => {
+    const measure = (reduced: boolean) => {
       const el = ref.current;
       if (!el) return;
 
@@ -91,7 +95,7 @@ export const useInViewProgress = ({
 
       raw = from === to ? Number(rect.top <= from) : clamp((from - rect.top) / (from - to));
 
-      target = isReduced() ? (reducedMotion as number) : raw;
+      target = reduced ? (reducedMotion as number) : raw;
 
       const previous = previousRef.current;
       const callbacks = callbacksRef.current;
@@ -114,12 +118,12 @@ export const useInViewProgress = ({
     };
 
     const tick = (now: number) => {
-      const delta = (now - last) / 1000;
+      const delta = Math.max(0, (now - last) / MILLISECONDS_PER_SECOND);
       last = now;
 
       current += (target - current) * (1 - Math.exp(-delta / smooth));
 
-      if (Math.abs(target - current) < 0.0005) {
+      if (Math.abs(target - current) < PROGRESS_SETTLE_EPSILON) {
         current = target;
       }
 
@@ -129,9 +133,10 @@ export const useInViewProgress = ({
     };
 
     const update = () => {
-      measure();
+      const reduced = isReduced();
+      measure(reduced);
 
-      if (!smooth || first || isReduced()) {
+      if (!smooth || first || reduced) {
         first = false;
         jump();
         return;
@@ -143,18 +148,26 @@ export const useInViewProgress = ({
       }
     };
 
+    const scheduleUpdate = () => {
+      if (measurementFrame) return;
+      measurementFrame = requestAnimationFrame(() => {
+        measurementFrame = 0;
+        update();
+      });
+    };
+
     if (!enabled) {
-      measure();
+      measure(isReduced());
       jump();
       return;
     }
 
     update();
 
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
 
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleUpdate) : null;
 
     if (observer) {
       if (ref.current) observer.observe(ref.current);
@@ -163,10 +176,11 @@ export const useInViewProgress = ({
 
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(measurementFrame);
       observer?.disconnect();
 
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
     };
   }, [ref, enabled, start, end, smooth, reducedMotion]);
 };

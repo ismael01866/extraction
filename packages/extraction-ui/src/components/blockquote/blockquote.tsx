@@ -16,7 +16,7 @@ export const BlockquoteRoot = <T extends ElementType = 'figure'>(props: Blockquo
   const { as = 'figure', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-blockquote" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-blockquote" {...rest}>
       {children}
     </Element>
   );
@@ -30,7 +30,7 @@ export const BlockquoteContent = <T extends ElementType = 'div'>(
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-blockquote-content" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-blockquote-content" {...rest}>
       {children}
     </Element>
   );
@@ -44,7 +44,7 @@ export const BlockquoteDescription = <T extends ElementType = 'blockquote'>(
   const { as = 'blockquote', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-blockquote-description" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-blockquote-description" {...rest}>
       {children}
     </Element>
   );
@@ -58,7 +58,7 @@ export const BlockquoteCaption = <T extends ElementType = 'figcaption'>(
   const { as = 'figcaption', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-blockquote-caption" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-blockquote-caption" {...rest}>
       {children}
     </Element>
   );
@@ -70,7 +70,7 @@ export const BlockquoteCite = <T extends ElementType = 'cite'>(props: Blockquote
   const { as = 'cite', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-blockquote-cite" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-blockquote-cite" {...rest}>
       {children}
     </Element>
   );
@@ -82,7 +82,7 @@ export const BlockquoteIcon = <T extends ElementType = 'div'>(props: BlockquoteI
   const { as = 'div', children, ...rest } = props;
 
   return (
-    <Element as={as as ElementType<any>} cssClassName="ex-blockquote-icon" {...rest}>
+    <Element as={as as ElementType} cssClassName="ex-blockquote-icon" {...rest}>
       {children ?? (
         <svg className="ex-blockquote-icon-svg" viewBox="0 0 24 24">
           <path d="M4.58341 17.3211C3.55316 16.2274 3 15 3 13.0103C3 9.51086 5.45651 6.37366 9.03059 4.82318L9.92328 6.20079C6.58804 8.00539 5.93618 10.346 5.67564 11.822C6.21263 11.5443 6.91558 11.4466 7.60471 11.5105C9.40908 11.6778 10.8312 13.159 10.8312 15C10.8312 16.933 9.26416 18.5 7.33116 18.5C6.2581 18.5 5.23196 18.0095 4.58341 17.3211ZM14.5834 17.3211C13.5532 16.2274 13 15 13 13.0103C13 9.51086 15.4565 6.37366 19.0306 4.82318L19.9233 6.20079C16.588 8.00539 15.9362 10.346 15.6756 11.822C16.2126 11.5443 16.9156 11.4466 17.6047 11.5105C19.4091 11.6778 20.8312 13.159 20.8312 15C20.8312 16.933 19.2642 18.5 17.3312 18.5C16.2581 18.5 15.232 18.0095 14.5834 17.3211Z"></path>
