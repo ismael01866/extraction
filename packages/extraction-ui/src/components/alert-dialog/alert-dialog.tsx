@@ -26,10 +26,10 @@ export const AlertDialogRoot = (props: AlertDialogProps) => {
 
 AlertDialogRoot.displayName = 'AlertDialog';
 
-export const AlertDialogTrigger = <T extends ElementType = 'div'>(
+export const AlertDialogTrigger = <T extends ElementType = 'button'>(
   props: AlertDialogTriggerProps<T>,
 ) => {
-  const { as = 'div', asChild = false, children, ...rest } = props;
+  const { as = 'button', asChild = false, children, ...rest } = props;
 
   return (
     <AlertDialog.Trigger asChild {...rest}>

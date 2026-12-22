@@ -1,5 +1,6 @@
 import { ComponentProps, ElementType } from 'react';
 
+import { ButtonProps } from '../button';
 import { ElementProps, MergeElementProps } from '../element';
 
 import * as ContextMenu from '@radix-ui/react-context-menu';
@@ -8,7 +9,7 @@ export type ContextMenuProps = ComponentProps<typeof ContextMenu.Root>;
 export type ContextMenuPortalProps = ComponentProps<typeof ContextMenu.Portal>;
 
 export type ContextMenuTriggerProps<T extends ElementType> = MergeElementProps<
-  ElementProps<T>,
+  ButtonProps<T>,
   Omit<ComponentProps<typeof ContextMenu.Trigger>, 'as' | 'asChild' | 'className' | 'children'>
 >;
 

@@ -64,6 +64,12 @@ describe('useInViewProgress', () => {
     );
   };
 
+  const scroll = () => {
+    window.dispatchEvent(new Event('scroll'));
+    const callback = vi.mocked(requestAnimationFrame).mock.calls.at(-1)?.[0];
+    callback?.(performance.now());
+  };
+
   it('reports the initial progress', () => {
     top = 718;
     const onProgress = vi.fn();
@@ -95,10 +101,28 @@ describe('useInViewProgress', () => {
 
     act(() => {
       top = 718;
-      window.dispatchEvent(new Event('scroll'));
+      scroll();
     });
 
     expect(onProgress).toHaveBeenLastCalledWith(expect.closeTo(50 / 868), element);
+  });
+
+  it('coalesces scroll events into one measurement per frame', () => {
+    const onProgress = vi.fn();
+    render({ onProgress });
+    onProgress.mockClear();
+
+    act(() => {
+      window.dispatchEvent(new Event('scroll'));
+      window.dispatchEvent(new Event('scroll'));
+      window.dispatchEvent(new Event('resize'));
+    });
+
+    expect(requestAnimationFrame).toHaveBeenCalledTimes(1);
+    expect(onProgress).not.toHaveBeenCalled();
+
+    act(() => vi.mocked(requestAnimationFrame).mock.calls[0][0](performance.now()));
+    expect(onProgress).toHaveBeenCalledTimes(1);
   });
 
   it('fires enter, leave, enter-back, and leave-back callbacks', () => {
@@ -112,25 +136,25 @@ describe('useInViewProgress', () => {
 
     act(() => {
       top = 718;
-      window.dispatchEvent(new Event('scroll'));
+      scroll();
     });
     expect(onEnter).toHaveBeenCalledWith(element);
 
     act(() => {
       top = -100;
-      window.dispatchEvent(new Event('scroll'));
+      scroll();
     });
     expect(onLeave).toHaveBeenCalledWith(element);
 
     act(() => {
       top = -50;
-      window.dispatchEvent(new Event('scroll'));
+      scroll();
     });
     expect(onEnterBack).toHaveBeenCalledWith(element);
 
     act(() => {
       top = 768;
-      window.dispatchEvent(new Event('scroll'));
+      scroll();
     });
     expect(onLeaveBack).toHaveBeenCalledWith(element);
   });
@@ -180,6 +204,7 @@ describe('useInViewProgress', () => {
     act(() => {
       top = 700;
       window.dispatchEvent(new Event('scroll'));
+      frameCallback?.(0);
     });
 
     expect(frameCallback).toBeDefined();
@@ -198,7 +223,7 @@ describe('useInViewProgress', () => {
     getComputedStyle.mockClear();
 
     act(() => {
-      window.dispatchEvent(new Event('scroll'));
+      scroll();
     });
 
     expect(getComputedStyle).toHaveBeenCalledTimes(1);

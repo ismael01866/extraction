@@ -194,7 +194,13 @@ export default async function RootLayout({ children }) {
   const pageMap = getNavigationPageMap(await getPageMap());
 
   return (
-    <html lang="en" dir="ltr" className={`${geistSans.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      dir="ltr"
+      className={`${geistSans.variable}`}
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+    >
       <Head>
         {/* <Script
           src="//unpkg.com/react-scan/dist/auto.global.js"

@@ -32,7 +32,7 @@ export const collapsibleTriggerCfg = {
   api: {
     as: {
       type: 'ElementType',
-      default: 'div',
+      default: 'button',
     },
     asChild: {
       type: 'boolean',

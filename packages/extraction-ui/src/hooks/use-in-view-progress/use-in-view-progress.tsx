@@ -64,6 +64,7 @@ export const useInViewProgress = ({
     let target = 0;
     let current = 0;
     let frame = 0;
+    let measurementFrame = 0;
     let last = 0;
     let first = true;
 
@@ -147,6 +148,14 @@ export const useInViewProgress = ({
       }
     };
 
+    const scheduleUpdate = () => {
+      if (measurementFrame) return;
+      measurementFrame = requestAnimationFrame(() => {
+        measurementFrame = 0;
+        update();
+      });
+    };
+
     if (!enabled) {
       measure(isReduced());
       jump();
@@ -155,10 +164,10 @@ export const useInViewProgress = ({
 
     update();
 
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
 
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleUpdate) : null;
 
     if (observer) {
       if (ref.current) observer.observe(ref.current);
@@ -167,10 +176,11 @@ export const useInViewProgress = ({
 
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(measurementFrame);
       observer?.disconnect();
 
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
     };
   }, [ref, enabled, start, end, smooth, reducedMotion]);
 };

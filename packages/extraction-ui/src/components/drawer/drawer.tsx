@@ -26,8 +26,8 @@ export const DrawerRoot = (props: DrawerProps) => {
 
 DrawerRoot.displayName = 'Drawer';
 
-export const DrawerTrigger = <T extends ElementType = 'div'>(props: DrawerTriggerProps<T>) => {
-  const { as = 'div', asChild = false, children, ...rest } = props;
+export const DrawerTrigger = <T extends ElementType = 'button'>(props: DrawerTriggerProps<T>) => {
+  const { as = 'button', asChild = false, children, ...rest } = props;
 
   return (
     <Dialog.Trigger asChild {...rest}>

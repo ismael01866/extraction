@@ -23,7 +23,7 @@ export const alertDialogTriggerCfg = {
   api: {
     as: {
       type: 'ElementType',
-      default: 'div',
+      default: 'button',
     },
     asChild: {
       type: 'boolean',

@@ -1,5 +1,6 @@
 import { ComponentProps, ElementType } from 'react';
 
+import { ButtonProps } from '../button';
 import { ElementProps, MergeElementProps } from '../element';
 
 import * as Dialog from '@radix-ui/react-dialog';
@@ -7,7 +8,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 export type DialogProps = ComponentProps<typeof Dialog.Root>;
 
 export type DialogTriggerProps<T extends ElementType> = MergeElementProps<
-  ElementProps<T>,
+  ButtonProps<T>,
   Omit<ComponentProps<typeof Dialog.Trigger>, 'as' | 'asChild' | 'className' | 'children'>
 >;
 

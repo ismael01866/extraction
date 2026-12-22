@@ -25,10 +25,10 @@ export const CollapsibleRoot = <T extends ElementType = 'div'>(props: Collapsibl
 
 CollapsibleRoot.displayName = 'Collapsible';
 
-export const CollapsibleTrigger = <T extends ElementType = 'div'>(
+export const CollapsibleTrigger = <T extends ElementType = 'button'>(
   props: CollapsibleTriggerProps<T>,
 ) => {
-  const { as = 'div', asChild = false, children, ...rest } = props;
+  const { as = 'button', asChild = false, children, ...rest } = props;
 
   return (
     <Collapsible.Trigger asChild {...rest}>

@@ -32,10 +32,10 @@ export const ContextMenuRoot = (props: ContextMenuProps) => {
 
 ContextMenuRoot.displayName = 'ContextMenu';
 
-export const ContextMenuTrigger = <T extends ElementType = 'div'>(
+export const ContextMenuTrigger = <T extends ElementType = 'button'>(
   props: ContextMenuTriggerProps<T>,
 ) => {
-  const { as = 'div', asChild = false, children, ...rest } = props;
+  const { as = 'button', asChild = false, children, ...rest } = props;
 
   return (
     <ContextMenu.Trigger asChild {...rest}>

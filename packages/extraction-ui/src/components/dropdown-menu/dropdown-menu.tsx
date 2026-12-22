@@ -34,10 +34,10 @@ export const DropdownMenuRoot = (props: DropdownMenuProps) => {
 
 DropdownMenuRoot.displayName = 'DropdownMenu';
 
-export const DropdownMenuTrigger = <T extends ElementType = 'div'>(
+export const DropdownMenuTrigger = <T extends ElementType = 'button'>(
   props: DropdownMenuTriggerProps<T>,
 ) => {
-  const { as = 'div', asChild = false, children, ...rest } = props;
+  const { as = 'button', asChild = false, children, ...rest } = props;
 
   return (
     <DropdownMenu.Trigger asChild {...rest}>

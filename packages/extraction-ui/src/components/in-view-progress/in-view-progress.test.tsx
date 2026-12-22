@@ -55,4 +55,5 @@ describe('InViewProgress', () => {
     expect(element.style.getPropertyValue('--opacity')).toBe('0.5');
     expect(onProgress).toHaveBeenCalledWith(0.5, element);
   });
+
 });

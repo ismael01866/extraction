@@ -26,8 +26,8 @@ export const DialogRoot = (props: DialogProps) => {
 
 DialogRoot.displayName = 'Dialog';
 
-export const DialogTrigger = <T extends ElementType = 'div'>(props: DialogTriggerProps<T>) => {
-  const { as = 'div', asChild = false, children, ...rest } = props;
+export const DialogTrigger = <T extends ElementType = 'button'>(props: DialogTriggerProps<T>) => {
+  const { as = 'button', asChild = false, children, ...rest } = props;
 
   return (
     <Dialog.Trigger asChild {...rest}>

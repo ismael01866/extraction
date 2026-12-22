@@ -32,6 +32,7 @@ export const InViewProgress = <T extends ElementType = 'div'>(props: InViewProgr
 
   const ref = useRef<HTMLElement>(null);
   const { ref: inViewRef, isInView } = useInView({ rootMargin });
+
   const mergedRef = useMemo(
     () => mergeRefs(ref, inViewRef, forwardedRef),
     [forwardedRef, inViewRef],
@@ -66,12 +67,7 @@ export const InViewProgress = <T extends ElementType = 'div'>(props: InViewProgr
   });
 
   return (
-    <Element
-      as={as as ElementType}
-      cssClassName="ex-in-view-progress"
-      ref={mergedRef}
-      {...rest}
-    >
+    <Element as={as as ElementType} cssClassName="ex-in-view-progress" ref={mergedRef} {...rest}>
       {children}
     </Element>
   );

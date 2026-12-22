@@ -25,6 +25,19 @@ export function App() {
 }
 ```
 
+## Browser Support
+
+The library uses Tailwind CSS v4. Its browser targets are listed below.
+
+| Browser | Minimum version |
+| ------- | --------------- |
+| Chrome  | 111+            |
+| Edge    | 111+            |
+| Safari  | 16.4+           |
+| Firefox | 128+            |
+
+These targets follow [Tailwind CSS v4's browser requirements](https://tailwindcss.com/docs/upgrade-guide#browser-requirements). Older browsers are outside the support target. Component behavior at these minimum versions has not been verified in browser tests.
+
 ## Development
 
 ### Prerequisites
