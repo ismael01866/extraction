@@ -1,7 +1,5 @@
 import React from 'react';
 
-import { render, screen } from '@testing-library/react';
-
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -10,6 +8,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from './dropdown-menu';
+
+import { render, screen } from '@testing-library/react';
 
 describe('DropdownMenuRoot', () => {
   it('passes children through correctly', () => {
@@ -28,7 +28,7 @@ describe('DropdownMenuRoot', () => {
 });
 
 describe('DropdownMenuTrigger', () => {
-  it('renders default div and class', () => {
+  it('renders default button and class', () => {
     render(
       <DropdownMenuRoot>
         <DropdownMenuTrigger>Trigger</DropdownMenuTrigger>
@@ -36,7 +36,7 @@ describe('DropdownMenuTrigger', () => {
     );
 
     const el = screen.getByText(/trigger/i);
-    expect(el.tagName).toBe('DIV');
+    expect(el.tagName).toBe('BUTTON');
     expect(el).toHaveClass('ex-dropdown-menu-trigger');
   });
 });

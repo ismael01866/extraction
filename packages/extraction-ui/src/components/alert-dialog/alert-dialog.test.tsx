@@ -31,7 +31,7 @@ describe('AlertDialogRoot', () => {
 });
 
 describe('AlertDialogTrigger', () => {
-  it('renders default div and class', () => {
+  it('renders default button and class', () => {
     render(
       <AlertDialogRoot>
         <AlertDialogTrigger>Trigger</AlertDialogTrigger>
@@ -39,7 +39,7 @@ describe('AlertDialogTrigger', () => {
     );
 
     const el = screen.getByText(/trigger/i);
-    expect(el.tagName).toBe('DIV');
+    expect(el.tagName).toBe('BUTTON');
     expect(el).toHaveClass('ex-alert-dialog-trigger');
   });
 

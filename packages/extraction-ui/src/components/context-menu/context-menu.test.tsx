@@ -1,7 +1,5 @@
 import React from 'react';
 
-import { render, screen } from '@testing-library/react';
-
 import {
   ContextMenuContent,
   ContextMenuIndicator,
@@ -11,6 +9,8 @@ import {
   ContextMenuSection,
   ContextMenuTrigger,
 } from './context-menu';
+
+import { render, screen } from '@testing-library/react';
 
 describe('ContextMenuRoot', () => {
   it('passes children through correctly', () => {
@@ -29,7 +29,7 @@ describe('ContextMenuRoot', () => {
 });
 
 describe('ContextMenuTrigger', () => {
-  it('renders default div and class', () => {
+  it('renders default button and class', () => {
     render(
       <ContextMenuRoot>
         <ContextMenuTrigger>Trigger</ContextMenuTrigger>
@@ -37,7 +37,7 @@ describe('ContextMenuTrigger', () => {
     );
 
     const el = screen.getByText(/trigger/i);
-    expect(el.tagName).toBe('DIV');
+    expect(el.tagName).toBe('BUTTON');
     expect(el).toHaveClass('ex-context-menu-trigger');
   });
 });
