@@ -8,13 +8,21 @@ export const cfg = {
 
 export const dialogCfg = {
   api: {
-    as: {
-      type: 'ElementType',
-      default: 'div',
-    },
-    asChild: {
+    defaultOpen: {
       type: 'boolean',
       default: 'false',
+    },
+    modal: {
+      type: 'boolean',
+      default: 'true',
+    },
+    open: {
+      type: 'boolean',
+      default: '',
+    },
+    onOpenChange: {
+      type: 'function',
+      default: '',
     },
   },
 };

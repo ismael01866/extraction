@@ -743,6 +743,46 @@
   --ex-font-size: var(--ex-code-font-size-lg, var(--text-sm));
 }
 
+@utility color-picker-content-sm {
+  --ex-max-width: var(--ex-color-picker-max-width-sm, calc(var(--spacing) * 32));
+
+  --ex-radius: var(--ex-color-picker-radius-sm, var(--radius-sm));
+  --ex-shadow: var(--ex-color-picker-shadow-sm, var(--shadow-sm));
+
+  --ex-size: var(--ex-color-picker-slider-height-sm, calc(var(--spacing) * 2.5));
+
+  .ex-color-picker-section {
+    --ex-px: var(--ex-color-picker-section-px-sm, calc(var(--spacing) * 4));
+    --ex-py: var(--ex-color-picker-section-py-sm, calc(var(--spacing) * 4));
+
+    --ex-gap-x: var(--ex-color-picker-section-gap-x-sm, calc(var(--spacing) * 2));
+    --ex-gap-y: var(--ex-color-picker-section-gap-y-sm, calc(var(--spacing) * 2));
+  }
+
+  .ex-color-picker-slider {
+    --ex-height: var(--ex-color-picker-slider-height-sm, calc(var(--spacing) * 2.5));
+  }
+}
+
+@utility color-picker-content-md {
+  --ex-max-width: var(--ex-color-picker-max-width-md, calc(var(--spacing) * 40));
+
+  --ex-radius: var(--ex-color-picker-radius-md, var(--radius-sm));
+  --ex-shadow: var(--ex-color-picker-shadow-md, var(--shadow-sm));
+
+  .ex-color-picker-section {
+    --ex-px: var(--ex-color-picker-section-px-md, calc(var(--spacing) * 5));
+    --ex-py: var(--ex-color-picker-section-py-md, calc(var(--spacing) * 5));
+
+    --ex-gap-x: var(--ex-color-picker-section-gap-x-md, calc(var(--spacing) * 2.5));
+    --ex-gap-y: var(--ex-color-picker-section-gap-y-md, calc(var(--spacing) * 2.5));
+  }
+
+  .ex-color-picker-slider {
+    --ex-height: var(--ex-color-picker-slider-height-md, calc(var(--spacing) * 3));
+  }
+}
+
 @utility color-swatch-sm {
   --ex-size: var(--ex-color-swatch-size-sm, var(--ex-size-2xs));
   --ex-radius: var(--ex-color-swatch-radius-sm, var(--radius-sm));

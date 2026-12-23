@@ -24,7 +24,7 @@
     --ex-cursor: var(--ex-checkbox-cursor, default);
 
     @apply flex select-none items-center justify-center [transform:translateZ(0)];
-    @apply rounded-(--ex-radius) size-[var(--ex-size)] cursor-[var(--ex-cursor)];
+    @apply rounded-(--ex-radius) size-(--ex-size) cursor-(--ex-cursor);
   }
 
   .ex-checkbox-indicator {

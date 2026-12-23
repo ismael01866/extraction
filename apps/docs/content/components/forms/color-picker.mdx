@@ -1,0 +1,227 @@
+import { ColorPicker } from 'extraction-ui';
+
+import data from '../data.json';
+import {
+  colorPickerAlphaSliderCfg,
+  colorPickerAreaCfg,
+  colorPickerCfg,
+  colorPickerContentCfg,
+  colorPickerFormatCfg,
+  colorPickerHueSliderCfg,
+  colorPickerInputCfg,
+  colorPickerPortalCfg,
+  colorPickerSectionCfg,
+  colorPickerSwatchCfg,
+  colorPickerTriggerCfg,
+} from './color-picker';
+import {
+  ColorPickerControlledExample,
+  ColorPickerUncontrolledExample,
+} from './examples/color-picker-example';
+
+export const Component = (
+  <ColorPicker>
+    <ColorPicker.Trigger aria-label='Choose a color'>
+      <ColorPicker.Swatch />
+    </ColorPicker.Trigger>
+    <ColorPicker.Portal>
+      <ColorPicker.Content>
+        <ColorPicker.Section>
+          <ColorPicker.Area />
+          <ColorPicker.HueSlider />
+          <ColorPicker.AlphaSlider />
+          <ColorPicker.Input />
+          <ColorPicker.Format />
+        </ColorPicker.Section>
+      </ColorPicker.Content>
+    </ColorPicker.Portal>
+  </ColorPicker>
+);
+
+export const ComponentDisabled = (
+  <ColorPicker disabled>
+    <ColorPicker.Trigger aria-label='Choose a color'>
+      <ColorPicker.Swatch />
+    </ColorPicker.Trigger>
+    <ColorPicker.Portal>
+      <ColorPicker.Content>
+        <ColorPicker.Section>
+          <ColorPicker.Area />
+          <ColorPicker.HueSlider />
+          <ColorPicker.AlphaSlider />
+          <ColorPicker.Input />
+          <ColorPicker.Format />
+        </ColorPicker.Section>
+      </ColorPicker.Content>
+    </ColorPicker.Portal>
+  </ColorPicker>
+);
+
+export const ComponentInline = (
+  <ColorPicker>
+    <ColorPicker.Content>
+      <ColorPicker.Section>
+        <ColorPicker.Area />
+        <ColorPicker.HueSlider />
+        <ColorPicker.AlphaSlider />
+        <ColorPicker.Input aria-label='color' />
+        <ColorPicker.Format aria-label='format' />
+      </ColorPicker.Section>
+    </ColorPicker.Content>
+  </ColorPicker>
+);
+
+export const Wrapper = ({ children }) => children;
+
+# Color Picker
+
+{data['color-picker'].description} 
+
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Disabled
+
+Use the `disabled` attr to disable the component.
+
+<Usage
+  components={{
+    usage: ComponentDisabled,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Inline
+
+`ColorPicker.Content` renders inline when it is not wrapped in `ColorPicker.Portal`.
+
+<Usage
+  components={{
+    usage: ComponentInline,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Controlled
+
+Use the `value` and `onValueChange` props when you need to control the value externally.
+
+<Usage
+  components={{
+    usage: <ColorPickerControlledExample />,
+    wrapper: Wrapper,
+  }}
+  serializedCode={`const Example = () => {
+    const [value, setValue] = useState("#6366f1");
+    return (
+      <ColorPicker value={value} onValueChange={setValue}>
+        <ColorPicker.Trigger aria-label='Choose a color'>
+          <ColorPicker.Swatch />
+        </ColorPicker.Trigger>
+        <ColorPicker.Portal>
+          <ColorPicker.Content>
+          <ColorPicker.Section>
+            <ColorPicker.Area />
+            <ColorPicker.HueSlider />
+            <ColorPicker.AlphaSlider />
+            <ColorPicker.Input />
+          </ColorPicker.Section>
+        </ColorPicker.Content>
+        </ColorPicker.Portal>
+      </ColorPicker>
+    );
+
+};`} />
+
+## Uncontrolled
+
+Use the `name` prop to include the value in the form submission.
+
+<Usage
+  components={{
+    usage: <ColorPickerUncontrolledExample />,
+    wrapper: Wrapper,
+  }}
+  serializedCode={`const Example = () => {
+    return (
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          const formData = new FormData(event.currentTarget);
+          console.log(formData.get("color"));
+        }}
+      >
+        <ColorPicker defaultValue="#6366f1" name="color">
+          <ColorPicker.Trigger aria-label='Choose a color'>
+            <ColorPicker.Swatch />
+          </ColorPicker.Trigger>
+          <ColorPicker.Portal>
+            <ColorPicker.Content>
+            <ColorPicker.Section>
+              <ColorPicker.Area />
+              <ColorPicker.HueSlider />
+              <ColorPicker.AlphaSlider />
+              <ColorPicker.Format />
+              <ColorPicker.Input />
+            </ColorPicker.Section>
+          </ColorPicker.Content>
+          </ColorPicker.Portal>
+        </ColorPicker>
+        <br />
+        <Button type="submit" className="palette-neutral variant-surface">
+          Submit
+        </Button>
+      </form>
+    );
+};`}
+/>
+
+## API
+
+### Color Picker
+
+<Api config={colorPickerCfg} />
+
+### Color Picker Trigger
+
+<Api config={colorPickerTriggerCfg} />
+
+### Color Picker Portal
+
+<Api config={colorPickerPortalCfg} />
+
+### Color Picker Content
+
+<Api config={colorPickerContentCfg} />
+
+### Color Picker Section
+
+<Api config={colorPickerSectionCfg} />
+
+### Color Picker Swatch
+
+<Api config={colorPickerSwatchCfg} />
+
+### Color Picker Area
+
+<Api config={colorPickerAreaCfg} />
+
+### Color Picker Hue Slider
+
+<Api config={colorPickerHueSliderCfg} />
+
+### Color Picker Alpha Slider
+
+<Api config={colorPickerAlphaSliderCfg} />
+
+### Color Picker Input
+
+<Api config={colorPickerInputCfg} />
+
+### Color Picker Format
+
+<Api config={colorPickerFormatCfg} />

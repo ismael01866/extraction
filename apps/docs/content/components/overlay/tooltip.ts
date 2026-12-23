@@ -27,14 +27,6 @@ export const tooltipProviderCfg = {
 
 export const tooltipCfg = {
   api: {
-    as: {
-      type: 'ElementType',
-      default: 'div',
-    },
-    asChild: {
-      type: 'boolean',
-      default: 'false',
-    },
     defaultOpen: {
       type: 'boolean',
       default: 'false',

@@ -23,6 +23,7 @@ export const RatingRoot = <T extends React.ElementType = 'div'>(props: RatingPro
     children,
     count,
     defaultValue,
+    disabled,
     fractions,
     name,
     readOnly = false,
@@ -108,6 +109,7 @@ export const RatingRoot = <T extends React.ElementType = 'div'>(props: RatingPro
       <RadioGroup.Root
         value={String(activeValue ?? '')}
         onValueChange={setActiveValue}
+        disabled={disabled}
         onMouseLeave={() => setHoveredValue(null)}
         asChild
         {...rest}
@@ -121,7 +123,9 @@ export const RatingRoot = <T extends React.ElementType = 'div'>(props: RatingPro
           {items}
         </Element>
       </RadioGroup.Root>
-      {name ? <input type="hidden" name={name} value={String(activeValue ?? '')} /> : null}
+      {name ? (
+        <input type="hidden" name={name} value={String(activeValue ?? '')} disabled={disabled} />
+      ) : null}
     </RatingContext.Provider>
   );
 };

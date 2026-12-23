@@ -12,6 +12,6 @@
 
   .ex-color-swatch {
     @apply inline-flex shrink-0;
-    @apply rounded-(--ex-radius) size-[var(--ex-size)];
+    @apply rounded-(--ex-radius) size-(--ex-size);
   }
 }

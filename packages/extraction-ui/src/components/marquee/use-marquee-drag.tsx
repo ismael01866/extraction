@@ -3,12 +3,12 @@ import { RefObject, useCallback, useRef } from 'react';
 import { useDragMomentum } from '../../hooks';
 import { prefersReducedMotion } from '../../utils';
 
-function wrapOffset(offset: number, loopSize: number) {
+const wrapOffset = (offset: number, loopSize: number) => {
   if (loopSize <= 0) return 0;
   return -(((-offset % loopSize) + loopSize) % loopSize);
-}
+};
 
-export function useMarqueeDrag(
+export const useMarqueeDrag = (
   trackRef: RefObject<HTMLElement | null>,
   {
     orientation,
@@ -21,7 +21,7 @@ export function useMarqueeDrag(
     friction?: number;
     minVelocity?: number;
   },
-) {
+) => {
   const keyboardOffset = useRef<number | null>(null);
   const getLoopSize = useCallback(
     (el: HTMLElement) => {
@@ -142,4 +142,4 @@ export function useMarqueeDrag(
   });
 
   return { ...handlers, moveBy, finishKeyboardMove };
-}
+};

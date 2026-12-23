@@ -1,8 +1,8 @@
 import React from 'react';
 
-import { render } from '@testing-library/react';
-
 import { ToggleGroupItem, ToggleGroupRoot } from './toggle-group';
+
+import { render } from '@testing-library/react';
 
 describe('ToggleGroupRoot', () => {
   it('renders default div and class', () => {
@@ -11,6 +11,21 @@ describe('ToggleGroupRoot', () => {
     expect(el).toBeInTheDocument();
     expect(el?.tagName).toBe('DIV');
     expect(el).toHaveClass('ex-toggle-group');
+  });
+
+  it('does not submit its value when disabled', () => {
+    const { container } = render(
+      <form>
+        <ToggleGroupRoot type="single" name="choice" defaultValue="one" disabled>
+          <ToggleGroupItem value="one">One</ToggleGroupItem>
+        </ToggleGroupRoot>
+      </form>,
+    );
+    const input = container.querySelector('input[type="hidden"][name="choice"]');
+    const form = container.querySelector('form')!;
+
+    expect(input).toBeDisabled();
+    expect(new FormData(form).get('choice')).toBeNull();
   });
 });
 

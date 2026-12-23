@@ -20,16 +20,16 @@
 
     &:where(:not([data-orientation])),
     &:where([data-orientation='horizontal']) {
-      @apply h-[var(--ex-size)] w-full;
+      @apply h-(--ex-size) w-full;
     }
 
     &:where([data-orientation='vertical']) {
-      @apply flex h-full w-[var(--ex-size)] items-end;
+      @apply w-(--ex-size) flex h-full items-end;
     }
   }
 
   .ex-progress-indicator {
     @apply variant size-full;
-    @apply transition-[width,height] motion-duration;
+    @apply motion-duration transition-[width,height];
   }
 }

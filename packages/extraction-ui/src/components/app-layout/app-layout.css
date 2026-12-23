@@ -17,7 +17,7 @@
 
   .ex-app-layout-header {
     @apply flex items-center;
-    @apply px-(--ex-px) min-h-[var(--ex-min-height)];
+    @apply px-(--ex-px) min-h-(--ex-min-height);
   }
 
   .ex-app-layout-body {
@@ -57,6 +57,6 @@
 
   .ex-app-layout-footer {
     @apply flex items-center;
-    @apply px-(--ex-px) min-h-[var(--ex-min-height)];
+    @apply px-(--ex-px) min-h-(--ex-min-height);
   }
 }

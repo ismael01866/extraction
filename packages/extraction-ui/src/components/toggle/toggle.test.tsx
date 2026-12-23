@@ -130,6 +130,21 @@ describe('ToggleRoot', () => {
     expect(input).toHaveAttribute('value', 'yes');
   });
 
+  it('does not submit its value when disabled', () => {
+    const { container } = render(
+      <form>
+        <ToggleRoot name="agree" value="yes" defaultPressed disabled>
+          Toggle
+        </ToggleRoot>
+      </form>,
+    );
+    const input = container.querySelector('input[type="hidden"][name="agree"]');
+    const form = container.querySelector('form')!;
+
+    expect(input).toBeDisabled();
+    expect(new FormData(form).get('agree')).toBeNull();
+  });
+
   it('mounts and unmounts the hidden input as pressed state toggles', async () => {
     const user = userEvent.setup();
     const { container } = render(<ToggleRoot name="agree">Toggle</ToggleRoot>);

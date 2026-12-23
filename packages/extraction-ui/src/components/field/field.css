@@ -36,7 +36,7 @@
     --ex-font-family: var(--ex-field-error-font-family, var(--font-sans));
     --ex-font-weight: var(--ex-field-error-font-weight, var(--font-weight-medium));
 
-    @apply leading-none text-[var(--ex-color)] [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)] dark:text-[var(--ex-color-dark)];
+    @apply text-(--ex-color) dark:text-(--ex-color-dark) leading-none [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
   }
 
   .ex-field-success {
@@ -45,7 +45,7 @@
     --ex-font-family: var(--ex-field-success-font-family, var(--font-sans));
     --ex-font-weight: var(--ex-field-success-font-weight, var(--font-weight-medium));
 
-    @apply leading-none text-[var(--ex-color)] [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)] dark:text-[var(--ex-color-dark)];
+    @apply text-(--ex-color) dark:text-(--ex-color-dark) leading-none [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
   }
 
   .ex-field-required-indicator {
@@ -57,6 +57,6 @@
     --ex-font-family: var(--ex-field-required-indicator-font-family, var(--font-sans));
     --ex-font-weight: var(--ex-field-required-indicator-font-weight, var(--font-weight-normal));
 
-    @apply leading-none text-[var(--ex-color)] [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)] dark:text-[var(--ex-color-dark)];
+    @apply text-(--ex-color) dark:text-(--ex-color-dark) leading-none [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
   }
 }

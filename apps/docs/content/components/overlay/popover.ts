@@ -10,14 +10,6 @@ export const cfg = {
 
 export const popoverCfg = {
   api: {
-    as: {
-      type: 'ElementType',
-      default: 'div',
-    },
-    asChild: {
-      type: 'boolean',
-      default: 'false',
-    },
     defaultOpen: {
       type: 'boolean',
       default: 'false',
@@ -57,10 +49,6 @@ export const popoverTriggerCfg = {
 
 export const popoverAnchorCfg = {
   api: {
-    as: {
-      type: 'ElementType',
-      default: 'div',
-    },
     asChild: {
       type: 'boolean',
       default: 'false',

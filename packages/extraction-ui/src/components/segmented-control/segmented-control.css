@@ -40,7 +40,7 @@
       @apply pointer-events-none absolute content-[''] [transform:translateZ(0)];
       @apply bg-[var(--border)] dark:bg-[var(--border-dark)];
 
-      @apply transition-opacity motion-duration;
+      @apply motion-duration transition-opacity;
     }
 
     &[data-orientation='horizontal']::before {
@@ -62,7 +62,7 @@
 
   .ex-segmented-control-indicator {
     @apply -z-1 variant-solid tonal-white pointer-events-none absolute left-0 top-0;
-    @apply rounded-(--ex-radius) shadow-[var(--ex-shadow)];
-    @apply transition-[transform,width,height] motion-duration;
+    @apply rounded-(--ex-radius) shadow-(--ex-shadow);
+    @apply motion-duration transition-[transform,width,height];
   }
 }

@@ -35,6 +35,7 @@ export const SegmentedControlRoot = <T extends ElementType = 'div'>(
     asChild = false,
     children,
     defaultValue,
+    disabled,
     items,
     name,
     orientation = 'horizontal',
@@ -126,6 +127,7 @@ export const SegmentedControlRoot = <T extends ElementType = 'div'>(
         value={String(activeValue ?? '')}
         onValueChange={setActiveValue}
         orientation={orientation}
+        disabled={disabled}
         aria-readonly={readOnly || undefined}
         asChild
         {...rest}
@@ -148,7 +150,9 @@ export const SegmentedControlRoot = <T extends ElementType = 'div'>(
           )}
         </Element>
       </RadioGroup.Root>
-      {name ? <input type="hidden" name={name} value={String(activeValue ?? '')} /> : null}
+      {name ? (
+        <input type="hidden" name={name} value={String(activeValue ?? '')} disabled={disabled} />
+      ) : null}
     </SegmentedControlContext.Provider>
   );
 };

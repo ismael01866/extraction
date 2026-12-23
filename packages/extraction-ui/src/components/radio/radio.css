@@ -19,7 +19,7 @@
     --ex-cursor: var(--ex-radio-cursor, default);
 
     @apply flex select-none items-center justify-center rounded-full [transform:translateZ(0)];
-    @apply size-[var(--ex-size)] cursor-[var(--ex-cursor)];
+    @apply size-(--ex-size) cursor-(--ex-cursor);
   }
 
   .ex-radio-indicator {

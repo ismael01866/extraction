@@ -87,6 +87,10 @@
     "category": "data-display",
     "description": "A data display component that presents a solid color block for color previewing or selection."
   },
+  "color-picker": {
+    "category": "forms",
+    "description": "A form component that lets users choose a color and adjust its hue, saturation, brightness, and opacity."
+  },
   "container": {
     "category": "layout",
     "description": "A structural component that constrains content width and applies responsive margins to maintain layout consistency."

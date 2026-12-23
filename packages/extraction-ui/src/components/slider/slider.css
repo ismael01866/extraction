@@ -32,11 +32,11 @@
     @apply rounded-(--ex-radius);
 
     &:where([data-orientation='horizontal']) {
-      @apply h-[var(--ex-size)] w-full;
+      @apply h-(--ex-size) w-full;
     }
 
     &:where([data-orientation='vertical']) {
-      @apply h-full w-[var(--ex-size)];
+      @apply w-(--ex-size) h-full;
     }
   }
 
@@ -59,7 +59,7 @@
 
   .ex-slider-thumb {
     @apply tonal-white variant-surface block border-2;
-    @apply rounded-(--ex-radius) size-[var(--ex-size)] border-[var(--shade-strong)] shadow-[var(--ex-shadow)] dark:border-[var(--shade-strong-dark)];
+    @apply rounded-(--ex-radius) shadow-(--ex-shadow) size-(--ex-size) border-[var(--shade-strong)] dark:border-[var(--shade-strong-dark)];
 
     &:where(:disabled, [disabled], [data-disabled], .disabled) {
       @apply tonal-white variant-surface opacity-[unset];

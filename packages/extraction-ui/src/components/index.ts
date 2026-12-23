@@ -64,6 +64,10 @@ export * from './code/code.types';
 export { Collapsible } from './collapsible';
 export * from './collapsible/collapsible.types';
 
+export { ColorPicker } from './color-picker';
+export * from './color-picker/color-picker.types';
+export type { ColorFormat } from './color-picker/color-picker.utils';
+
 export { ColorSwatch } from './color-swatch';
 export * from './color-swatch/color-swatch.types';
 

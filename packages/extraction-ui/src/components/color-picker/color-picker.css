@@ -1,0 +1,93 @@
+@layer theme, base, components, utilities;
+@reference "../../styles.css";
+
+@layer components {
+  .ex-color-picker-content {
+    @apply color-picker-content-md;
+  }
+
+  .ex-color-picker-content {
+    @apply variant-outline palette-neutral;
+  }
+
+  .ex-color-picker-content {
+    --ex-z-index: var(--ex-popover-z-index, var(--ex-options-z-popover));
+
+    @apply isolate flex flex-1 flex-col will-change-[transform,opacity];
+    @apply rounded-(--ex-radius) z-(--ex-z-index) shadow-(--ex-shadow) max-w-(--ex-max-width);
+
+    &:where(:focus) {
+      @apply outline-none;
+    }
+
+    &:where([data-state='open'][data-side='top']) {
+      @apply animate-in slide-from-top-1 fade-in;
+    }
+
+    &:where([data-state='open'][data-side='right']) {
+      @apply animate-in slide-from-end-1 fade-in;
+    }
+
+    &:where([data-state='open'][data-side='bottom']) {
+      @apply animate-in slide-from-bottom-1 fade-in;
+    }
+
+    &:where([data-state='open'][data-side='left']) {
+      @apply animate-in slide-from-start-1 fade-in;
+    }
+  }
+
+  .ex-color-picker-section {
+    @apply flex flex-col;
+    @apply px-(--ex-px) py-(--ex-py) gap-y-(--ex-gap-y) gap-x-(--ex-gap-x);
+  }
+
+  .ex-color-picker-area {
+    @apply relative aspect-square w-full touch-none select-none;
+    @apply bg-[linear-gradient(to_top,black,transparent),linear-gradient(to_right,white,transparent)];
+    @apply rounded-(--ex-radius);
+  }
+
+  .ex-color-picker-area-thumb {
+    @apply pointer-events-none absolute size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-md;
+  }
+
+  .ex-color-picker-slider {
+    @apply relative w-full cursor-pointer appearance-none;
+    @apply h-(--ex-height) rounded-(--ex-radius);
+  }
+
+  .ex-color-picker-slider {
+    &::-moz-range-thumb,
+    &::-webkit-slider-thumb {
+      @apply appearance-none rounded-full border-2 border-white bg-transparent shadow-md;
+      @apply size-(--ex-height);
+    }
+  }
+
+  .ex-color-picker-hue-slider {
+    @apply bg-[linear-gradient(to_right,red,yellow,lime,cyan,blue,magenta,red)];
+  }
+
+  .ex-color-picker-alpha-slider {
+    @apply bg-[linear-gradient(to_right,transparent,var(--ex-color-picker-color))] bg-[length:100%_100%,0.75rem_0.75rem];
+  }
+
+  .ex-color-picker-input,
+  .ex-color-picker-format {
+    @apply variant-outline palette-neutral;
+  }
+
+  .ex-color-picker-input,
+  .ex-color-picker-format {
+    @apply max-w-(--ex-width);
+    @apply rounded-(--ex-radius) px-(--ex-px) h-(--ex-height) [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
+  }
+}
+
+@layer utilities {
+  .ex-color-picker-content {
+    --background: var(--ex-options-panel-body-color);
+    --background-dark: var(--ex-options-panel-body-color-dark);
+  }
+}

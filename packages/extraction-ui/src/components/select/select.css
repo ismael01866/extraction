@@ -61,7 +61,7 @@
 
   .ex-select-content {
     @apply isolate flex hidden min-w-fit;
-    @apply rounded-(--ex-radius) max-h-[var(--radix-select-content-available-height)] w-[var(--radix-select-trigger-width)] max-w-[var(--ex-max-width)] shadow-[var(--ex-shadow)] [font-size:var(--ex-font-size)];
+    @apply rounded-(--ex-radius) shadow-(--ex-shadow) max-w-(--ex-max-width) max-h-[var(--radix-select-content-available-height)] w-[var(--radix-select-trigger-width)] [font-size:var(--ex-font-size)];
 
     &:has(.ex-select-item-indicator) {
       .ex-select-item {
@@ -140,7 +140,7 @@
   }
 
   [data-radix-popper-content-wrapper] {
-    @apply z-[var(--ex-options-z-select-popper)]!;
+    @apply z-(--ex-options-z-select-popper)!;
   }
 }
 

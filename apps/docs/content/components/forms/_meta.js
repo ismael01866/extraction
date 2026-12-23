@@ -2,6 +2,9 @@ export default {
   checkbox: {
     title: 'Checkbox',
   },
+  'color-picker': {
+    title: 'Color Picker',
+  },
   'checkbox-card': {
     title: 'Checkbox Card',
   },

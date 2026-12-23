@@ -8,13 +8,17 @@ export const cfg = {
 
 export const alertDialogCfg = {
   api: {
-    as: {
-      type: 'ElementType',
-      default: 'div',
-    },
-    asChild: {
+    defaultOpen: {
       type: 'boolean',
       default: 'false',
+    },
+    onOpenChange: {
+      type: 'function',
+      default: '',
+    },
+    open: {
+      type: 'boolean',
+      default: '',
     },
   },
 };

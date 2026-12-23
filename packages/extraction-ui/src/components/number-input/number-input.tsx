@@ -194,7 +194,7 @@ export const NumberInputIncrementButton = <T extends ElementType = 'button'>(
   return (
     <Element
       as={as as ElementType}
-      aria-label="increment"
+      aria-label="increase"
       cssClassName="ex-number-input-increment-button"
       disabled={disabled}
       tabIndex={-1}
@@ -234,7 +234,7 @@ export const NumberInputDecrementButton = <T extends ElementType = 'button'>(
   return (
     <Element
       as={as as ElementType}
-      aria-label="decrement"
+      aria-label="decrease"
       cssClassName="ex-number-input-decrement-button"
       disabled={disabled}
       tabIndex={-1}

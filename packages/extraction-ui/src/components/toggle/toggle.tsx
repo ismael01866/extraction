@@ -13,6 +13,7 @@ export const ToggleRoot = <T extends ElementType = 'div'>(props: ToggleProps<T>)
     asChild = false,
     children,
     defaultPressed,
+    disabled,
     name,
     value = 'on',
     pressed,
@@ -43,13 +44,16 @@ export const ToggleRoot = <T extends ElementType = 'div'>(props: ToggleProps<T>)
         pressed={pressed}
         defaultPressed={defaultPressed}
         onPressedChange={setActiveValue}
+        disabled={disabled}
         {...rest}
       >
         <Element as={as as ElementType} asChild={asChild} cssClassName="ex-toggle">
           {children}
         </Element>
       </Toggle.Root>
-      {name && activePressed ? <input type="hidden" name={name} value={value} /> : null}
+      {name && activePressed ? (
+        <input type="hidden" name={name} value={value} disabled={disabled} />
+      ) : null}
     </>
   );
 };

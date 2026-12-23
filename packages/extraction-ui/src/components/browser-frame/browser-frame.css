@@ -26,7 +26,7 @@
 
   .ex-browser-frame-toolbar {
     @apply flex items-center gap-4 border-0 border-b;
-    @apply px-(--ex-px) min-h-[var(--ex-min-height)];
+    @apply px-(--ex-px) min-h-(--ex-min-height);
   }
 
   .ex-browser-frame-controls {
@@ -66,7 +66,7 @@
 
   .ex-browser-frame-address {
     @apply opacity-muted flex flex-1 items-center;
-    @apply rounded-(--ex-radius) px-(--ex-px) min-h-[var(--ex-min-height)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
+    @apply rounded-(--ex-radius) px-(--ex-px) min-h-(--ex-min-height) [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
   }
 
   .ex-browser-frame-content {
