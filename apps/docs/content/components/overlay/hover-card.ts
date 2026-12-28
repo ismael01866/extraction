@@ -10,14 +10,6 @@ export const cfg = {
 
 export const hoverCardCfg = {
   api: {
-    as: {
-      type: 'ElementType',
-      default: 'div',
-    },
-    asChild: {
-      type: 'boolean',
-      default: 'false',
-    },
     closeDelay: {
       type: 'number',
       default: '300',

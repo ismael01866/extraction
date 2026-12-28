@@ -28,7 +28,7 @@
 
   .ex-pin-input-field {
     @apply variant inline-flex items-center justify-center text-center leading-none;
-    @apply rounded-(--ex-radius) size-[var(--ex-size)] [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
+    @apply rounded-(--ex-radius) size-(--ex-size) [font-family:var(--ex-font-family)] [font-size:var(--ex-font-size)] [font-weight:var(--ex-font-weight)];
 
     &::placeholder {
       @apply opacity-(--ex-opacity) text-inherit [font-size:var(--ex-placeholder-font-size)];

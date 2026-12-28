@@ -10,14 +10,6 @@ export const cfg = {
 
 export const contextMenuCfg = {
   api: {
-    as: {
-      type: 'ElementType',
-      default: 'div',
-    },
-    asChild: {
-      type: 'boolean',
-      default: 'false',
-    },
     modal: {
       type: 'boolean',
       default: 'true',

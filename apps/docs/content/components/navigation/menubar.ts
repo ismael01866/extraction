@@ -44,10 +44,6 @@ export const menubarCfg = {
 
 export const menubarMenuCfg = {
   api: {
-    asChild: {
-      type: 'boolean',
-      default: 'false',
-    },
     value: {
       type: 'string',
       default: '',

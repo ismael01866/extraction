@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
+import { prefersReducedMotion, subscribeToReducedMotionChange } from '../../utils';
 import type { UseInViewProgressOptions } from './use-in-view-progress.types';
 
 const MILLISECONDS_PER_SECOND = 1000;
@@ -32,7 +33,6 @@ export const useInViewProgress = ({
   ref,
   enabled = true,
   end = 'bottom top',
-  reducedMotion = 1,
   smooth = 0,
   start = 'top bottom',
   onEnter,
@@ -68,16 +68,6 @@ export const useInViewProgress = ({
     let last = 0;
     let first = true;
 
-    const isReduced = () => {
-      if (reducedMotion === false) return false;
-
-      const value = getComputedStyle(document.documentElement).getPropertyValue(
-        '--ex-in-view-progress-reduced-motion',
-      );
-
-      return parseFloat(value) > 0;
-    };
-
     const emit = () => {
       const el = ref.current;
       if (el) progressRef.current?.(current, el);
@@ -95,7 +85,7 @@ export const useInViewProgress = ({
 
       raw = from === to ? Number(rect.top <= from) : clamp((from - rect.top) / (from - to));
 
-      target = reduced ? (reducedMotion as number) : raw;
+      target = reduced ? 1 : raw;
 
       const previous = previousRef.current;
       const callbacks = callbacksRef.current;
@@ -132,11 +122,10 @@ export const useInViewProgress = ({
       frame = current === target ? 0 : requestAnimationFrame(tick);
     };
 
-    const update = () => {
-      const reduced = isReduced();
+    const update = (reduced = prefersReducedMotion()) => {
       measure(reduced);
 
-      if (!smooth || first || reduced) {
+      if (!enabled || !smooth || first || reduced) {
         first = false;
         jump();
         return;
@@ -156,13 +145,10 @@ export const useInViewProgress = ({
       });
     };
 
-    if (!enabled) {
-      measure(isReduced());
-      jump();
-      return;
-    }
-
+    const unsubscribeFromMotionChanges = subscribeToReducedMotionChange(update);
     update();
+
+    if (!enabled) return unsubscribeFromMotionChanges;
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);
@@ -175,6 +161,7 @@ export const useInViewProgress = ({
     }
 
     return () => {
+      unsubscribeFromMotionChanges();
       cancelAnimationFrame(frame);
       cancelAnimationFrame(measurementFrame);
       observer?.disconnect();
@@ -182,5 +169,5 @@ export const useInViewProgress = ({
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);
     };
-  }, [ref, enabled, start, end, smooth, reducedMotion]);
+  }, [ref, enabled, start, end, smooth]);
 };

@@ -9,7 +9,6 @@ type ProgressEventCallback = (element: HTMLElement) => void;
 export type UseInViewProgressOptions = {
   enabled?: boolean;
   end?: ScrollPosition;
-  reducedMotion?: number | false;
   ref: RefObject<HTMLElement | null>;
   smooth?: number;
   start?: ScrollPosition;

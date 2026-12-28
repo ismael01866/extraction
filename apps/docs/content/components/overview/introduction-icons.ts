@@ -177,6 +177,7 @@ export const IconMap = {
   'simple-grid': LuGrid3X3,
   skeleton: LuLayoutTemplate,
   slider: LuSlidersHorizontal,
+  'split-text': LuCaseSensitive,
   stack: LuRows2,
   status: LuActivity,
   sticky: LuPin,

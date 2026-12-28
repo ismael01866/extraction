@@ -64,6 +64,10 @@ export * from './code/code.types';
 export { Collapsible } from './collapsible';
 export * from './collapsible/collapsible.types';
 
+export { ColorPicker } from './color-picker';
+export * from './color-picker/color-picker.types';
+export type { ColorFormat } from './color-picker/color-picker.utils';
+
 export { ColorSwatch } from './color-swatch';
 export * from './color-swatch/color-swatch.types';
 
@@ -256,6 +260,9 @@ export * from './slider/slider.types';
 export { Skeleton } from './skeleton';
 export * from './skeleton/skeleton.types';
 
+export { SplitText } from './split-text';
+export * from './split-text/split-text.types';
+
 export { Status } from './status';
 export * from './status/status.types';
 
@@ -282,9 +289,6 @@ export * from './text-slide/text-slide.types';
 
 export { Textarea } from './textarea';
 export * from './textarea/textarea.types';
-
-// export { ThemeProvider } from './theme-provider';
-// export * from './theme-provider/theme-provider.types';
 
 export { Title } from './title';
 export * from './title/title.types';

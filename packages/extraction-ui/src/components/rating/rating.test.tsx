@@ -7,6 +7,14 @@ import * as ratingUtils from './rating.utils';
 
 import { fireEvent, render, screen } from '@testing-library/react';
 
+if (typeof globalThis.ResizeObserver === 'undefined') {
+  globalThis.ResizeObserver = class ResizeObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+}
+
 vi.mock('./rating.utils', async () => {
   const actual = await vi.importActual<typeof import('./rating.utils')>('./rating.utils');
 
@@ -71,6 +79,19 @@ describe('RatingRoot', () => {
     fireEvent.click(screen.getByRole('radio', { name: '4' }));
 
     expect(onValueChange).toHaveBeenCalledWith('4');
+  });
+
+  it('does not submit its value when disabled', () => {
+    const { container } = render(
+      <form>
+        <RatingRoot count={5} defaultValue="3" name="rating" disabled />
+      </form>,
+    );
+    const input = container.querySelector('input[type="hidden"][name="rating"]');
+    const form = container.querySelector('form')!;
+
+    expect(input).toBeDisabled();
+    expect(new FormData(form).get('rating')).toBeNull();
   });
 });
 

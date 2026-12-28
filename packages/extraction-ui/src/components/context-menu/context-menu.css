@@ -15,7 +15,7 @@
   .ex-context-menu-content,
   .ex-context-menu-sub-content {
     @apply isolate flex will-change-[transform,opacity];
-    @apply rounded-(--ex-radius) max-w-[var(--ex-max-width)] shadow-[var(--ex-shadow)];
+    @apply rounded-(--ex-radius) shadow-(--ex-shadow) max-w-(--ex-max-width);
 
     &:where([data-side='top']) {
       @apply animate-in fade-in;
@@ -77,7 +77,7 @@
   }
 
   .ex-context-menu-separator {
-    @apply my-[var(--ex-gap-y)] h-[1px] w-full [transform:translateZ(0)];
+    @apply my-(--ex-gap-y) h-[1px] w-full [transform:translateZ(0)];
   }
 
   .ex-context-menu-radio-group {

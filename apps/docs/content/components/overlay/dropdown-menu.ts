@@ -10,14 +10,6 @@ export const cfg = {
 
 export const dropdownMenuCfg = {
   api: {
-    as: {
-      type: 'ElementType',
-      default: 'div',
-    },
-    asChild: {
-      type: 'boolean',
-      default: 'false',
-    },
     defaultOpen: {
       type: 'boolean',
       default: 'false',

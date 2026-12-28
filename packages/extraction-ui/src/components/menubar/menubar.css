@@ -42,7 +42,7 @@
   .ex-menubar-content,
   .ex-menubar-sub-content {
     @apply isolate flex will-change-[transform,opacity];
-    @apply rounded-(--ex-radius) max-w-[var(--ex-max-width)] shadow-[var(--ex-shadow)];
+    @apply rounded-(--ex-radius) shadow-(--ex-shadow) max-w-(--ex-max-width);
 
     &:where([data-state='open'][data-side='top']) {
       @apply animate-in slide-from-top-1 fade-in;
@@ -92,7 +92,7 @@
 
   .ex-menubar-section {
     @apply flex flex-col;
-    @apply px-(--ex-px) py-(--ex-py) gap-[var(--ex-gap-y)];
+    @apply px-(--ex-px) py-(--ex-py) gap-(--ex-gap-y);
   }
 
   .ex-menubar-arrow {
@@ -108,7 +108,7 @@
   }
 
   .ex-menubar-separator {
-    @apply my-[var(--ex-gap-y)] h-[1px] w-full [transform:translateZ(0)];
+    @apply my-(--ex-gap-y) h-[1px] w-full [transform:translateZ(0)];
   }
 
   .ex-menubar-radio-group {

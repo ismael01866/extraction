@@ -11,15 +11,33 @@ describe('useInViewProgress', () => {
   let top: number;
   let observe: ReturnType<typeof vi.fn>;
   let disconnect: ReturnType<typeof vi.fn>;
+  let motionPreference: boolean;
+  let motionChangeHandler: (() => void) | undefined;
+  let matchMediaMock: ReturnType<typeof vi.fn>;
+  let removeMediaChangeListener: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     element = document.createElement('div');
     top = 768;
     observe = vi.fn();
     disconnect = vi.fn();
+    motionPreference = false;
+    motionChangeHandler = undefined;
     document.documentElement.style.removeProperty(
-      '--ex-in-view-progress-reduced-motion',
+      '--ex-options-enable-reduced-motion',
     );
+
+    const mediaQuery = {
+      get matches() {
+        return motionPreference;
+      },
+      addEventListener: vi.fn((_event: string, handler: () => void) => {
+        motionChangeHandler = handler;
+      }),
+      removeEventListener: (removeMediaChangeListener = vi.fn()),
+    };
+    matchMediaMock = vi.fn(() => mediaQuery);
+    vi.stubGlobal('matchMedia', matchMediaMock);
 
     Object.defineProperty(window, 'innerHeight', {
       configurable: true,
@@ -174,15 +192,25 @@ describe('useInViewProgress', () => {
 
   it('applies reduced-motion progress', () => {
     top = 718;
-    document.documentElement.style.setProperty(
-      '--ex-in-view-progress-reduced-motion',
-      '1',
-    );
+    motionPreference = true;
     const onProgress = vi.fn();
 
-    render({ onProgress, reducedMotion: 0.25 });
+    render({ onProgress });
 
-    expect(onProgress).toHaveBeenCalledWith(0.25, element);
+    expect(onProgress).toHaveBeenCalledWith(1, element);
+  });
+
+  it('updates immediately when the reduced-motion preference changes', () => {
+    top = 718;
+    const onProgress = vi.fn();
+    render({ onProgress, smooth: 0.2 });
+
+    act(() => {
+      motionPreference = true;
+      motionChangeHandler?.();
+    });
+
+    expect(onProgress).toHaveBeenLastCalledWith(1, element);
   });
 
   it('does not move away from the target when the first animation timestamp is earlier', () => {
@@ -216,17 +244,15 @@ describe('useInViewProgress', () => {
     expect(onProgress).toHaveBeenLastCalledWith(expect.closeTo(50 / 868), element);
   });
 
-  it('checks reduced motion once per smoothed update', () => {
-    const getComputedStyle = vi.spyOn(window, 'getComputedStyle');
-
+  it('checks the shared motion preference once per update', () => {
     render({ smooth: 0.2 });
-    getComputedStyle.mockClear();
+    matchMediaMock.mockClear();
 
     act(() => {
       scroll();
     });
 
-    expect(getComputedStyle).toHaveBeenCalledTimes(1);
+    expect(matchMediaMock).toHaveBeenCalledTimes(1);
   });
 
   it('jumps directly when disabled', () => {
@@ -249,5 +275,6 @@ describe('useInViewProgress', () => {
     expect(disconnect).toHaveBeenCalled();
     expect(removeScroll).toHaveBeenCalledWith('scroll', expect.any(Function));
     expect(removeResize).toHaveBeenCalledWith('resize', expect.any(Function));
+    expect(removeMediaChangeListener).toHaveBeenCalledWith('change', expect.any(Function));
   });
 });

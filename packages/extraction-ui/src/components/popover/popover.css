@@ -14,7 +14,7 @@
     --ex-z-index: var(--ex-popover-z-index, var(--ex-options-z-popover));
 
     @apply isolate flex flex-1 flex-col will-change-[transform,opacity];
-    @apply rounded-(--ex-radius) z-[var(--ex-z-index)] max-w-[var(--ex-max-width)] shadow-[var(--ex-shadow)];
+    @apply rounded-(--ex-radius) z-(--ex-z-index) shadow-(--ex-shadow) max-w-(--ex-max-width);
 
     &:where(:focus) {
       @apply outline-none;

@@ -10,7 +10,16 @@ import { ToggleGroupItemProps, ToggleGroupRootProps } from './toggle-group.types
 import * as ToggleGroup from '@radix-ui/react-toggle-group';
 
 export const ToggleGroupRoot = <T extends ElementType = 'div'>(props: ToggleGroupRootProps<T>) => {
-  const { as = 'div', children, defaultValue, name, value, onValueChange, ...rest } = props;
+  const {
+    as = 'div',
+    children,
+    defaultValue,
+    disabled,
+    name,
+    value,
+    onValueChange,
+    ...rest
+  } = props;
 
   const [internalValue, setInternalValue] = React.useState(defaultValue);
 
@@ -34,6 +43,7 @@ export const ToggleGroupRoot = <T extends ElementType = 'div'>(props: ToggleGrou
         asChild
         {...({
           ...rest,
+          disabled,
           value,
           defaultValue,
           onValueChange: setActiveValue,
@@ -49,6 +59,7 @@ export const ToggleGroupRoot = <T extends ElementType = 'div'>(props: ToggleGrou
           type="hidden"
           name={name}
           value={Array.isArray(activeValue) ? activeValue.join(',') : activeValue}
+          disabled={disabled}
         />
       ) : null}
     </>

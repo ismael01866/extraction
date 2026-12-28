@@ -7,10 +7,10 @@ import {
   SegmentedControlProps,
 } from './segmented-control.types';
 
-export function getFirstItemValue(
+export const getFirstItemValue = (
   items: SegmentedControlProps['items'],
   children: React.ReactNode,
-) {
+) => {
   if (items?.length) {
     const first = items[0];
     return typeof first === 'string' ? first : first.value;
@@ -36,4 +36,4 @@ export function getFirstItemValue(
   });
 
   return found;
-}
+};

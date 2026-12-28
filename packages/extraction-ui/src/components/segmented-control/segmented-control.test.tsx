@@ -11,6 +11,14 @@ import {
 
 import { fireEvent, render, screen } from '@testing-library/react';
 
+if (typeof globalThis.ResizeObserver === 'undefined') {
+  globalThis.ResizeObserver = class ResizeObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+}
+
 describe('SegmentedControlRoot', () => {
   it('renders items from the `items` shorthand', () => {
     render(<SegmentedControlRoot items={['day', 'week', 'month']} />);
@@ -171,6 +179,19 @@ describe('SegmentedControlRoot', () => {
     const input = container.querySelector('input[type="hidden"][name="period"]');
 
     expect(input).toHaveValue('week');
+  });
+
+  it('does not submit its value when disabled', () => {
+    const { container } = render(
+      <form>
+        <SegmentedControlRoot items={['day', 'week']} defaultValue="week" name="period" disabled />
+      </form>,
+    );
+    const input = container.querySelector('input[type="hidden"][name="period"]');
+    const form = container.querySelector('form')!;
+
+    expect(input).toBeDisabled();
+    expect(new FormData(form).get('period')).toBeNull();
   });
 
   describe('readOnly', () => {

@@ -84,7 +84,7 @@ describe('NumberInputRoot', () => {
 
     render(<Controlled />);
 
-    await user.click(screen.getByRole('button', { name: 'increment' }));
+    await user.click(screen.getByRole('button', { name: 'increase' }));
 
     expect(handleChange).toHaveBeenCalledWith(2);
     expect(screen.getByRole('spinbutton')).toHaveValue('2');
@@ -341,7 +341,7 @@ describe('NumberInputIncrementButton', () => {
       </NumberInputRoot>,
     );
 
-    const button = screen.getByRole('button', { name: 'increment' });
+    const button = screen.getByRole('button', { name: 'increase' });
     expect(button.tagName).toBe('BUTTON');
     expect(button).toHaveAttribute('type', 'button');
   });
@@ -353,9 +353,19 @@ describe('NumberInputIncrementButton', () => {
       </NumberInputRoot>,
     );
 
-    expect(screen.getByRole('button', { name: 'increment' })).toHaveClass(
+    expect(screen.getByRole('button', { name: 'increase' })).toHaveClass(
       'ex-number-input-increment-button',
     );
+  });
+
+  it('allows overriding the accessible label', () => {
+    render(
+      <NumberInputRoot>
+        <NumberInputIncrementButton aria-label="Add one" />
+      </NumberInputRoot>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Add one' })).toBeInTheDocument();
   });
 
   it('preserves display name for debugging', () => {
@@ -369,7 +379,7 @@ describe('NumberInputIncrementButton', () => {
       </NumberInputRoot>,
     );
 
-    expect(screen.getByRole('button', { name: 'increment' })).toHaveTextContent('+');
+    expect(screen.getByRole('button', { name: 'increase' })).toHaveTextContent('+');
   });
 
   it('increments the value on click and calls the consumer onClick', async () => {
@@ -383,7 +393,7 @@ describe('NumberInputIncrementButton', () => {
       </NumberInputRoot>,
     );
 
-    await user.click(screen.getByRole('button', { name: 'increment' }));
+    await user.click(screen.getByRole('button', { name: 'increase' }));
 
     expect(screen.getByRole('spinbutton')).toHaveValue('1');
     expect(handleClick).toHaveBeenCalled();
@@ -396,7 +406,7 @@ describe('NumberInputIncrementButton', () => {
       </NumberInputRoot>,
     );
 
-    expect(screen.getByRole('button', { name: 'increment' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'increase' })).toBeDisabled();
   });
 
   it('is not disabled when no max is set', () => {
@@ -406,7 +416,7 @@ describe('NumberInputIncrementButton', () => {
       </NumberInputRoot>,
     );
 
-    expect(screen.getByRole('button', { name: 'increment' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'increase' })).toBeEnabled();
   });
 });
 
@@ -418,7 +428,7 @@ describe('NumberInputDecrementButton', () => {
       </NumberInputRoot>,
     );
 
-    const button = screen.getByRole('button', { name: 'decrement' });
+    const button = screen.getByRole('button', { name: 'decrease' });
     expect(button.tagName).toBe('BUTTON');
     expect(button).toHaveAttribute('type', 'button');
   });
@@ -430,9 +440,19 @@ describe('NumberInputDecrementButton', () => {
       </NumberInputRoot>,
     );
 
-    expect(screen.getByRole('button', { name: 'decrement' })).toHaveClass(
+    expect(screen.getByRole('button', { name: 'decrease' })).toHaveClass(
       'ex-number-input-decrement-button',
     );
+  });
+
+  it('allows overriding the accessible label', () => {
+    render(
+      <NumberInputRoot>
+        <NumberInputDecrementButton aria-label="Subtract one" />
+      </NumberInputRoot>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Subtract one' })).toBeInTheDocument();
   });
 
   it('preserves display name for debugging', () => {
@@ -446,7 +466,7 @@ describe('NumberInputDecrementButton', () => {
       </NumberInputRoot>,
     );
 
-    expect(screen.getByRole('button', { name: 'decrement' })).toHaveTextContent('-');
+    expect(screen.getByRole('button', { name: 'decrease' })).toHaveTextContent('-');
   });
 
   it('decrements the value on click and calls the consumer onClick', async () => {
@@ -460,7 +480,7 @@ describe('NumberInputDecrementButton', () => {
       </NumberInputRoot>,
     );
 
-    await user.click(screen.getByRole('button', { name: 'decrement' }));
+    await user.click(screen.getByRole('button', { name: 'decrease' }));
 
     expect(screen.getByRole('spinbutton')).toHaveValue('4');
     expect(handleClick).toHaveBeenCalled();
@@ -473,7 +493,7 @@ describe('NumberInputDecrementButton', () => {
       </NumberInputRoot>,
     );
 
-    expect(screen.getByRole('button', { name: 'decrement' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'decrease' })).toBeDisabled();
   });
 
   it('is not disabled when no min is set', () => {
@@ -483,6 +503,6 @@ describe('NumberInputDecrementButton', () => {
       </NumberInputRoot>,
     );
 
-    expect(screen.getByRole('button', { name: 'decrement' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'decrease' })).toBeEnabled();
   });
 });

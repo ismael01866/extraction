@@ -1,0 +1,44 @@
+@layer theme, base, components, utilities;
+@reference "../../styles.css";
+
+@layer components {
+  .ex-split-text {
+    @apply relative;
+  }
+
+  .ex-split-text-run,
+  .ex-split-text-fragment {
+    @apply relative inline-block;
+  }
+
+  .ex-split-text-run {
+    @apply whitespace-pre;
+  }
+
+  .ex-split-text-word,
+  .ex-split-text-line {
+    @apply inline-block;
+  }
+
+  .ex-split-text-run[data-measured] > .ex-split-text-source {
+    opacity: 0;
+  }
+
+  .ex-split-text-slices {
+    @apply pointer-events-none absolute inset-0 select-none;
+  }
+
+  .ex-split-text-letter {
+    @apply absolute top-0 h-full overflow-hidden;
+  }
+
+  .ex-split-text-glyph {
+    @apply pointer-events-none absolute top-0 whitespace-pre select-none;
+  }
+
+  .ex-split-text[data-by='line'] .ex-split-text-fragment {
+    overflow: clip;
+    overflow-clip-margin: 0.15em;
+  }
+
+}

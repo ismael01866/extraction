@@ -13,7 +13,6 @@ export type InViewProgressEase =
 export type InViewProgressProps<T extends ElementType> = ElementProps<T> & {
   ease?: InViewProgressEase;
   end?: UseInViewProgressOptions['end'];
-  reducedMotion?: number | false;
   rootMargin?: string;
   smooth?: number;
   start?: UseInViewProgressOptions['start'];

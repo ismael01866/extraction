@@ -8,13 +8,21 @@ export const cfg = {
 
 export const drawerCfg = {
   api: {
-    as: {
-      type: 'ElementType',
-      default: 'div',
-    },
-    asChild: {
+    defaultOpen: {
       type: 'boolean',
       default: 'false',
+    },
+    modal: {
+      type: 'boolean',
+      default: 'true',
+    },
+    onOpenChange: {
+      type: 'function',
+      default: '',
+    },
+    open: {
+      type: 'boolean',
+      default: '',
     },
   },
 };

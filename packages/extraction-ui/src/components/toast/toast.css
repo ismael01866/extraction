@@ -12,7 +12,7 @@
 
   .ex-toast {
     @apply flex flex-1 items-start will-change-[transform,opacity];
-    @apply rounded-(--ex-radius) px-(--ex-px) py-(--ex-py) gap-x-(--ex-gap-x) max-w-[var(--ex-max-width)] shadow-[var(--ex-shadow)];
+    @apply rounded-(--ex-radius) px-(--ex-px) py-(--ex-py) gap-x-(--ex-gap-x) shadow-(--ex-shadow) max-w-(--ex-max-width);
 
     &:where(:focus) {
       @apply outline-none;
@@ -98,7 +98,7 @@
 
   .ex-toast-viewport {
     @apply fixed m-0 flex w-auto max-w-full list-none outline-none;
-    @apply px-(--ex-px) py-(--ex-py) z-[var(--ex-z-index)];
+    @apply px-(--ex-px) py-(--ex-py) z-(--ex-z-index);
 
     &:where(:has(.ex-toast:not([data-placement]))) {
       @apply bottom-0 end-0;
@@ -151,7 +151,7 @@
 
   .ex-toast-content {
     &[data-placement='end'] {
-      @apply inset-y-0 right-0 h-dvh w-[var(--ex-size)];
+      @apply w-(--ex-size) inset-y-0 right-0 h-dvh;
 
       &:where([data-state='open']) {
         @apply animate-in slide-from-end;

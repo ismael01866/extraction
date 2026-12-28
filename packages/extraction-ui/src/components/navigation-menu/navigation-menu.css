@@ -30,12 +30,12 @@
       @apply animate-out fade-out;
     }
 
-    @apply transition-[width,height] motion-duration;
+    @apply motion-duration transition-[width,height];
   }
 
   .ex-navigation-menu-sub {
     .ex-navigation-menu-viewport {
-      @apply -mx-[var(--ex-px)];
+      @apply -mx-(--ex-px);
       @apply transition-[width,height] duration-0;
     }
 
@@ -91,7 +91,7 @@
       @apply flex-col;
 
       .ex-navigation-menu-viewport-anchor {
-        @apply mbs-[var(--ex-spacer)] left-0 top-full min-w-full;
+        @apply mbs-(--ex-spacer) left-0 top-full min-w-full;
       }
     }
 
@@ -99,7 +99,7 @@
       @apply flex-row;
 
       .ex-navigation-menu-viewport-anchor {
-        @apply left-full top-0 ms-[var(--ex-spacer)] h-auto min-h-full;
+        @apply ms-(--ex-spacer) left-full top-0 h-auto min-h-full;
       }
     }
   }
@@ -166,7 +166,7 @@
     }
 
     > .ex-navigation-menu-viewport {
-      @apply rounded-(--ex-radius) shadow-[var(--ex-shadow)] [font-size:var(--ex-font-size)];
+      @apply rounded-(--ex-radius) shadow-(--ex-shadow) [font-size:var(--ex-font-size)];
     }
   }
 
@@ -190,7 +190,7 @@
       @apply animate-out fade-out;
     }
 
-    @apply transition-[width,height] motion-duration;
+    @apply motion-duration transition-[width,height];
   }
 }
 

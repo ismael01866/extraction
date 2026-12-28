@@ -69,10 +69,6 @@ export const selectTriggerCfg = {
 
 export const selectValueCfg = {
   api: {
-    as: {
-      type: 'ElementType',
-      default: 'div',
-    },
     asChild: {
       type: 'boolean',
       default: 'false',

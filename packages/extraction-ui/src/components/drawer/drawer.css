@@ -6,7 +6,7 @@
     --ex-z-index: var(--ex-drawer-overlay-z-index, var(--ex-options-z-drawer-overlay));
 
     @apply fixed inset-0 grid place-items-center overflow-y-auto bg-[rgba(0,0,0,var(--ex-options-opacity-overlay))];
-    @apply z-[var(--ex-z-index)];
+    @apply z-(--ex-z-index);
 
     &:where([data-state='open']) {
       @apply animate-in fade-in;
@@ -29,14 +29,14 @@
     --ex-z-index: var(--ex-drawer-z-index, var(--ex-options-z-drawer));
 
     @apply fixed flex flex-1 flex-col border-transparent shadow-lg will-change-[transform,opacity];
-    @apply rounded-(--ex-radius) z-[var(--ex-z-index)] shadow-[var(--ex-shadow)];
+    @apply rounded-(--ex-radius) z-(--ex-z-index) shadow-(--ex-shadow);
 
     &:where(:focus) {
       @apply outline-none;
     }
 
     &[data-placement='end'] {
-      @apply inset-y-0 right-0 h-dvh w-[var(--ex-size)];
+      @apply w-(--ex-size) inset-y-0 right-0 h-dvh;
 
       &:where([data-state='open']) {
         @apply animate-in slide-from-end;
@@ -48,7 +48,7 @@
     }
 
     &[data-placement='start'] {
-      @apply inset-y-0 left-0 h-dvh w-[var(--ex-size)];
+      @apply w-(--ex-size) inset-y-0 left-0 h-dvh;
 
       &:where([data-state='open']) {
         @apply animate-in slide-from-start;

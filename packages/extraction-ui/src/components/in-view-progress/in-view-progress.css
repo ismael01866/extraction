@@ -1,5 +1,0 @@
-@layer components {
-  :root {
-    --ex-in-view-progress-reduced-motion: var(--ex-options-reduced-motion, 0);
-  }
-}
