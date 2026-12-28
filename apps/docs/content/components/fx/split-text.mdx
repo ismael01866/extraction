@@ -1,0 +1,27 @@
+import { SplitText } from 'extraction-ui';
+
+import data from '../data.json';
+import { cfg } from './split-text';
+
+export const Component = (
+  <SplitText splitClassName='animate-in fade-in blur-in'>
+    The quick brown fox jumps over the lazy dog
+  </SplitText>
+);
+
+export const Wrapper = ({ children }) => children;
+
+# Split Text
+
+{data['split-text'].description} 
+
+<Usage
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## API
+
+<Api config={cfg} />

@@ -2,8 +2,6 @@
 
 import React, { ElementType, useMemo, useRef } from 'react';
 
-import './in-view-progress.css';
-
 import { useInView, useInViewProgress } from '../../hooks';
 import { mergeRefs } from '../../utils';
 import { Element } from '../element';
@@ -19,7 +17,6 @@ export const InViewProgress = <T extends ElementType = 'div'>(props: InViewProgr
     start,
     end,
     smooth,
-    reducedMotion,
     rootMargin,
     onProgress,
     onEnter,
@@ -56,7 +53,6 @@ export const InViewProgress = <T extends ElementType = 'div'>(props: InViewProgr
     ref,
     enabled: isInView,
     end,
-    reducedMotion,
     smooth,
     start,
     onEnter,

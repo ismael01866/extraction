@@ -290,9 +290,6 @@ export * from './text-slide/text-slide.types';
 export { Textarea } from './textarea';
 export * from './textarea/textarea.types';
 
-// export { ThemeProvider } from './theme-provider';
-// export * from './theme-provider/theme-provider.types';
-
 export { Title } from './title';
 export * from './title/title.types';
 

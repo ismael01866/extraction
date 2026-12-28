@@ -368,6 +368,10 @@
     "category": "typography",
     "description": "A typography component acting as a primitive wrapper for inline text."
   },
+  "split-text": {
+    "category": "fx",
+    "description": "A text effect component that splits content into accessible letters, words, or line fragments for animation and styling."
+  },
   "textarea": {
     "category": "forms",
     "description": "A form component providing adjustable multi-line bounding inputs for lengthy textual responses."

@@ -1,7 +1,10 @@
-import { ElementType } from 'react';
+import type { ElementType } from 'react';
 
-import { ElementProps } from '../element';
+import type { ElementProps } from '../element';
+
+export type SplitTextMode = 'letter' | 'word' | 'line';
 
 export type SplitTextProps<T extends ElementType> = ElementProps<T> & {
-  by?: 'letter' | 'word' | 'line';
+  by?: SplitTextMode;
+  splitClassName?: string;
 };

@@ -11,14 +11,19 @@ afterEach(() => vi.restoreAllMocks());
 describe('SplitText', () => {
   it('renders a span by default and forwards root props and refs', () => {
     const ref = React.createRef<HTMLSpanElement>();
-    render(<SplitText by="word" ref={ref} id="title" className="fade-in">Hello world</SplitText>);
+    render(
+      <SplitText ref={ref} id="title" className="fade-in" data-source="test">
+        Hello world
+      </SplitText>,
+    );
     const root = document.getElementById('title');
     expect(root?.tagName).toBe('SPAN');
+    expect(root).toHaveAttribute('data-by', 'letter');
+    expect(root).toHaveAttribute('data-source', 'test');
     expect(root).toHaveClass('ex-split-text');
+    expect(root).toHaveClass('fade-in');
     expect(ref.current).toBe(root);
-    expect(root?.querySelectorAll('.ex-split-text-word')).toHaveLength(2);
-    expect(root?.querySelector('.ex-split-text-word')).toHaveClass('fade-in');
-    expect(root?.querySelector('.ex-split-text-word')).toHaveAttribute('data-index', '0');
+    expect(root?.textContent).toBe('Hello world');
   });
 
   it('preserves inline markup, links, breaks and whitespace', () => {
@@ -35,6 +40,42 @@ describe('SplitText', () => {
     expect(root.textContent).toBe('Hello worldagain!');
   });
 
+  it('applies the root class name when rendering as a custom element', () => {
+    render(
+      <SplitText as="h2" by="word" className="custom-heading" data-testid="custom-heading">
+        Hello world
+      </SplitText>,
+    );
+    const root = screen.getByTestId('custom-heading');
+
+    expect(root.tagName).toBe('H2');
+    expect(root).toHaveClass('custom-heading');
+    expect(root.querySelector('.ex-split-text-word')).not.toHaveClass('custom-heading');
+  });
+
+  it('applies split classes and stagger delays to generated parts', () => {
+    render(
+      <SplitText
+        by="word"
+        className="root-class"
+        splitClassName="animate-in fade-in blur-in"
+        data-testid="staggered"
+      >
+        One two
+      </SplitText>,
+    );
+
+    const root = screen.getByTestId('staggered');
+    const parts = root.querySelectorAll('.ex-split-text-part');
+
+    expect(root).toHaveClass('root-class');
+    expect(root).not.toHaveClass('animate-in');
+    expect(parts[0]).toHaveClass('animate-in', 'fade-in', 'blur-in');
+    expect(parts[1]).toHaveStyle({
+      animationDelay: 'calc(var(--tw-transition-delay, 0s) + 35ms)',
+    });
+  });
+
   it('supports asChild with a single semantic element', () => {
     render(<SplitText asChild by="word" className="fade-in"><h3>One two</h3></SplitText>);
     const heading = screen.getByRole('heading', { level: 3 });
@@ -46,9 +87,22 @@ describe('SplitText', () => {
     vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockImplementation(function (this: HTMLElement) {
       return this.textContent === 'three' ? 24 : 0;
     });
-    render(<SplitText by="line" data-testid="lines">one two three</SplitText>);
+    render(
+      <SplitText by="line" splitClassName="animate-in" data-testid="lines">
+        one two three
+      </SplitText>,
+    );
     const parts = screen.getByTestId('lines').querySelectorAll('.ex-split-text-line');
     expect(Array.from(parts, (part) => part.getAttribute('data-index'))).toEqual(['0', '0', '1']);
+    expect(parts[0]).toHaveStyle({
+      animationDelay: 'calc(var(--tw-transition-delay, 0s) + 0ms)',
+    });
+    expect(parts[1]).toHaveStyle({
+      animationDelay: 'calc(var(--tw-transition-delay, 0s) + 0ms)',
+    });
+    expect(parts[2]).toHaveStyle({
+      animationDelay: 'calc(var(--tw-transition-delay, 0s) + 35ms)',
+    });
   });
 
   it('keeps joined scripts as words for letter mode', () => {
@@ -70,14 +124,27 @@ describe('SplitText', () => {
       return range;
     });
 
-    render(<SplitText by="letter" className="fade-in" data-testid="letters">cat</SplitText>);
+    render(
+      <SplitText
+        by="letter"
+        className="root-class"
+        splitClassName="animate-in fade-in blur-in"
+        data-testid="letters"
+      >
+        cat
+      </SplitText>,
+    );
     const root = screen.getByTestId('letters');
+    expect(root).toHaveClass('root-class');
+    expect(root).not.toHaveClass('animate-in');
     expect(root.querySelector('.ex-split-text-source')).toHaveTextContent('cat');
     const slices = root.querySelectorAll('.ex-split-text-letter');
     expect(slices).toHaveLength(3);
     expect(Array.from(slices, (part) => part.getAttribute('data-index'))).toEqual(['0', '1', '2']);
-    expect(slices[1]).toHaveClass('fade-in');
     expect(slices[1]).toHaveStyle({ left: '10px', width: '10px' });
+    expect(slices[2]).toHaveStyle({
+      animationDelay: 'calc(var(--tw-transition-delay, 0s) + 70ms)',
+    });
     expect(root.querySelector('.ex-split-text-slices')).toHaveAttribute('aria-hidden', 'true');
   });
 });
@@ -85,6 +152,29 @@ describe('SplitText', () => {
 describe('text segmentation', () => {
   it('preserves emoji sequences and combining marks', () => {
     expect(splitLetters('👨‍👩‍👧‍👦🇯🇵e\u0301')).toEqual(['👨‍👩‍👧‍👦', '🇯🇵', 'e\u0301']);
+  });
+
+  it('falls back to preserving grapheme clusters and whitespace without Intl.Segmenter', () => {
+    const descriptor = Object.getOwnPropertyDescriptor(Intl, 'Segmenter');
+    Object.defineProperty(Intl, 'Segmenter', { configurable: true, value: undefined });
+
+    try {
+      expect(splitLetters('👨‍👩‍👧‍👦🇯🇵e\u0301\r\n👍🏽1️⃣')).toEqual([
+        '👨‍👩‍👧‍👦',
+        '🇯🇵',
+        'e\u0301',
+        '\r\n',
+        '👍🏽',
+        '1️⃣',
+      ]);
+      expect(splitWords('Hello,  world!')).toEqual(['Hello,', '  ', 'world!']);
+    } finally {
+      if (descriptor) {
+        Object.defineProperty(Intl, 'Segmenter', descriptor);
+      } else {
+        Reflect.deleteProperty(Intl, 'Segmenter');
+      }
+    }
   });
 
   it('preserves the original text across word segmentation', () => {
