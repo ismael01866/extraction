@@ -2,6 +2,7 @@ import { ColorPicker } from 'extraction-ui';
 
 import data from '../data.json';
 import {
+  cfg,
   colorPickerAlphaSliderCfg,
   colorPickerAreaCfg,
   colorPickerCfg,
@@ -36,6 +37,18 @@ export const Component = (
       </ColorPicker.Content>
     </ColorPicker.Portal>
   </ColorPicker>
+);
+
+export const SizeComponent = () => (
+  <ColorPicker.Content>
+    <ColorPicker.Section>
+      <ColorPicker.Area />
+      <ColorPicker.HueSlider />
+      <ColorPicker.AlphaSlider />
+      <ColorPicker.Input aria-label='color' />
+      <ColorPicker.Format aria-label='format' />
+    </ColorPicker.Section>
+  </ColorPicker.Content>
 );
 
 export const ComponentDisabled = (
@@ -179,6 +192,48 @@ Use the `name` prop to include the value in the form submission.
     );
 };`}
 />
+
+## Sizes
+
+<Size
+  config={cfg}
+  components={{
+    usage: SizeComponent,
+    wrapper: ({ children }) => <ColorPicker>{children}</ColorPicker>,
+  }}
+/>
+
+## Customizing
+
+```sass filename="globals.css"
+:root {
+  --ex-color-picker-z-index: 40;
+
+  --ex-color-picker-max-width-sm: var(--container-5xs);
+  --ex-color-picker-max-width-md: var(--container-4xs);
+
+  --ex-color-picker-radius-sm: var(--radius-sm);
+  --ex-color-picker-radius-md: var(--radius-sm);
+
+  --ex-color-picker-shadow-sm: var(--shadow-sm);
+  --ex-color-picker-shadow-md: var(--shadow-sm);
+
+  --ex-color-picker-section-gap-x-sm: calc(var(--spacing) * 2);
+  --ex-color-picker-section-gap-x-md: calc(var(--spacing) * 2.5);
+
+  --ex-color-picker-section-gap-y-sm: calc(var(--spacing) * 2);
+  --ex-color-picker-section-gap-y-md: calc(var(--spacing) * 2.5);
+
+  --ex-color-picker-section-px-sm: calc(var(--spacing) * 4);
+  --ex-color-picker-section-px-md: calc(var(--spacing) * 5);
+
+  --ex-color-picker-section-py-sm: calc(var(--spacing) * 4);
+  --ex-color-picker-section-py-md: calc(var(--spacing) * 5);
+
+  --ex-color-picker-slider-height-sm: calc(var(--spacing) * 2.5);
+  --ex-color-picker-slider-height-md: calc(var(--spacing) * 3);
+}
+```
 
 ## API
 

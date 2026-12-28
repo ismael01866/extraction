@@ -11,10 +11,14 @@
   }
 
   .ex-color-picker-content {
-    --ex-z-index: var(--ex-popover-z-index, var(--ex-options-z-popover));
+    --ex-z-index: var(--ex-color-picker-z-index, var(--ex-options-z-popover));
 
-    @apply isolate flex flex-1 flex-col will-change-[transform,opacity];
-    @apply rounded-(--ex-radius) z-(--ex-z-index) shadow-(--ex-shadow) max-w-(--ex-max-width);
+    @apply flex flex-1 flex-col will-change-[transform,opacity];
+    @apply rounded-(--ex-radius) shadow-(--ex-shadow) max-w-(--ex-max-width);
+
+    &:where([data-state]) {
+      @apply z-(--ex-z-index) isolate;
+    }
 
     &:where(:focus) {
       @apply outline-none;

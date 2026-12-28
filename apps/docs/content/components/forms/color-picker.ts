@@ -1,5 +1,11 @@
+import { colorPaletteValues, sizeValues } from 'extraction-ui';
+
 export const cfg = {
   class: 'color-picker',
+  colorPalette: colorPaletteValues,
+  colorPaletteClass: 'palette',
+  sizes: sizeValues.filter((size) => ['sm', 'md'].includes(size as string)),
+  sizeClass: 'color-picker-content',
 };
 
 export const colorPickerCfg = {

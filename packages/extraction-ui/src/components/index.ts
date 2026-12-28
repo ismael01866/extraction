@@ -260,6 +260,9 @@ export * from './slider/slider.types';
 export { Skeleton } from './skeleton';
 export * from './skeleton/skeleton.types';
 
+export { SplitText } from './split-text';
+export * from './split-text/split-text.types';
+
 export { Status } from './status';
 export * from './status/status.types';
 

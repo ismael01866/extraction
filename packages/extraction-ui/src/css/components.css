@@ -744,12 +744,10 @@
 }
 
 @utility color-picker-content-sm {
-  --ex-max-width: var(--ex-color-picker-max-width-sm, calc(var(--spacing) * 32));
+  --ex-max-width: var(--ex-color-picker-max-width-sm, var(--container-5xs));
 
   --ex-radius: var(--ex-color-picker-radius-sm, var(--radius-sm));
   --ex-shadow: var(--ex-color-picker-shadow-sm, var(--shadow-sm));
-
-  --ex-size: var(--ex-color-picker-slider-height-sm, calc(var(--spacing) * 2.5));
 
   .ex-color-picker-section {
     --ex-px: var(--ex-color-picker-section-px-sm, calc(var(--spacing) * 4));
@@ -765,7 +763,7 @@
 }
 
 @utility color-picker-content-md {
-  --ex-max-width: var(--ex-color-picker-max-width-md, calc(var(--spacing) * 40));
+  --ex-max-width: var(--ex-color-picker-max-width-md, var(--container-4xs));
 
   --ex-radius: var(--ex-color-picker-radius-md, var(--radius-sm));
   --ex-shadow: var(--ex-color-picker-shadow-md, var(--shadow-sm));
