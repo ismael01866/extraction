@@ -3,8 +3,18 @@
 
 @layer components {
   .ex-loader {
+    --ex-delay: var(--ex-loader-delay, 0s);
+    --ex-ease: var(--ex-loader-ease, linear);
     --ex-duration: var(--ex-loader-duration, 500ms);
 
+    --ex-fill: var(--ex-loader-fill, forwards);
+    --ex-direction: var(--ex-loader-direction, normal);
+
+    --ex-play: var(--ex-loader-play, running);
+    --ex-count: var(--ex-loader-count, infinite);
+  }
+
+  .ex-loader {
     @apply loader-md;
   }
 
@@ -12,12 +22,17 @@
     @apply inline-flex size-[1em] shrink-0 animate-spin select-none items-center justify-center self-center font-normal text-inherit;
     @apply [font-size:var(--ex-font-size)];
 
-    animation-duration: calc(var(--ex-duration) * (1 - var(--ex-options-reduced-motion, 0)));
-    animation-fill-mode: none;
-
     :where(svg) {
       @apply relative size-[1em];
     }
+  }
+
+  .ex-loader {
+    animation: spin var(--ex-duration) var(--ex-ease) var(--ex-delay) var(--ex-count)
+      var(--ex-direction) var(--ex-fill);
+
+    animation-play-state: var(--ex-play);
+    animation-duration: calc(var(--ex-duration) * (1 - var(--ex-options-reduced-motion, 0)));
   }
 
   .ex-loader-svg {

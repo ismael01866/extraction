@@ -8,8 +8,14 @@
 
   .ex-hover-preview-content {
     --ex-delay: var(--ex-hover-preview-delay, 0s);
-    --ex-ease: var(--ex-hover-preview-ease, var(--ease-out));
+    --ex-ease: var(--ex-hover-preview-ease, linear);
     --ex-duration: var(--ex-hover-preview-duration, 200ms);
+
+    --ex-fill: var(--ex-hover-preview-fill, both);
+    --ex-direction: var(--ex-hover-preview-direction, normal);
+
+    --ex-play: var(--ex-hover-preview-play, running);
+    --ex-count: var(--ex-hover-preview-count, 1);
 
     --ex-width: var(--ex-hover-preview-width, max-content);
     --ex-z-index: var(--ex-hover-preview-z-index, var(--ex-options-z-hover-preview));
@@ -18,12 +24,33 @@
   }
 
   .ex-hover-preview-content {
-    @apply pointer-events-none absolute shadow-xl;
-    @apply left-(--ex-hover-x,50%) top-(--ex-hover-y,50%) -translate-x-1/2 -translate-y-1/2;
-    @apply isolate opacity-0 transition-[opacity,scale,filter] will-change-[opacity,transform,filter];
+    @apply pointer-events-none invisible absolute shadow-xl;
+    @apply animate-out fade-out isolate will-change-[opacity,transform,filter];
+
+    @apply left-(--ex-hover-x,50%) top-(--ex-hover-y,50%) opacity-(--ex-hover-preview-from-opacity, 1) -translate-x-1/2 -translate-y-1/2;
+
+    --ex-motion-duration: calc(
+      var(--ex-duration) * var(--ex-options-enable-transitions, 1) *
+        (1 - var(--ex-options-reduced-motion, 0))
+    );
+    --ex-motion-delay: calc(var(--ex-delay) * (1 - var(--ex-options-reduced-motion, 0)));
+
+    animation-delay: var(--ex-motion-delay);
+    animation-duration: var(--ex-motion-duration);
+    animation-timing-function: var(--ex-ease);
+    animation-fill-mode: both;
+
+    transition: visibility 0s linear calc(var(--ex-motion-duration) + var(--ex-motion-delay));
   }
 
   .ex-hover-preview:where([data-active]) .ex-hover-preview-content {
-    @apply opacity-100;
+    --tw-enter-opacity: var(--ex-hover-preview-from-opacity, 0);
+
+    @apply fade-in visible opacity-100;
+
+    animation: enter var(--ex-duration) var(--ex-ease) var(--ex-delay) var(--ex-count)
+      var(--ex-direction) var(--ex-fill);
+
+    transition-delay: 0s;
   }
 }

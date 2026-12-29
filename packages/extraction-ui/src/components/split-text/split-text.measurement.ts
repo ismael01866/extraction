@@ -39,7 +39,11 @@ const layoutOffset = (element: HTMLElement, root: HTMLElement) => {
 
 const usesTextGradient = (style: CSSStyleDeclaration): boolean => {
   if (style.backgroundImage === 'none') return false;
-  return style.backgroundClip.includes('text') || style.webkitBackgroundClip === 'text';
+
+  return (
+    style.backgroundClip.includes('text') ||
+    style.getPropertyValue('-webkit-background-clip') === 'text'
+  );
 };
 
 const createLineIndexer = () => {

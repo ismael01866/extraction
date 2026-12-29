@@ -7,6 +7,10 @@ export default {
     type: 'page',
     title: 'Components',
   },
+  motion: {
+    type: 'page',
+    title: 'Motion',
+  },
   theming: {
     type: 'page',
     title: 'Theming',

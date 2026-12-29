@@ -306,9 +306,54 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://extraction-ui.com/components/fx</loc>
+    <loc>https://extraction-ui.com/motion</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://extraction-ui.com/motion/overview</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://extraction-ui.com/motion/components</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://extraction-ui.com/motion/overview/animation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://extraction-ui.com/motion/overview/transitions</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://extraction-ui.com/motion/components/in-view</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://extraction-ui.com/motion/components/split-text</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://extraction-ui.com/motion/components/text-slide</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://extraction-ui.com/motion/components/marquee</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://extraction-ui.com/motion/components/counter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 
   <url>
@@ -360,11 +405,6 @@
     <loc>https://extraction-ui.com/theming/behavior</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://extraction-ui.com/theming/behavior/animation</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://extraction-ui.com/theming/behavior/interaction</loc>
@@ -458,11 +498,6 @@
   </url>
   <url>
     <loc>https://extraction-ui.com/theming/utils/opacity</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://extraction-ui.com/theming/utils/transitions</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

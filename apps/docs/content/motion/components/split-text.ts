@@ -14,6 +14,7 @@ export const cfg = {
     },
     splitClassName: {
       type: 'string',
+      default: '',
       description: 'Classes applied to each generated part, with an automatic 35ms stagger.',
     },
   },

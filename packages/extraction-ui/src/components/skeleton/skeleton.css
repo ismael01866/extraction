@@ -4,7 +4,16 @@
 @layer components {
   .ex-skeleton {
     --ex-radius: var(--ex-skeleton-radius, var(--radius-sm));
-    --ex-duration: var(--ex-skeleton-duration, 1000ms);
+
+    --ex-delay: var(--ex-skeleton-delay, 0s);
+    --ex-ease: var(--ex-skeleton-ease, linear);
+    --ex-duration: var(--ex-skeleton-duration, 1s);
+
+    --ex-fill: var(--ex-skeleton-fill, none);
+    --ex-direction: var(--ex-skeleton-direction, normal);
+
+    --ex-play: var(--ex-skeleton-play, running);
+    --ex-count: var(--ex-skeleton-count, infinite);
   }
 
   .ex-skeleton {
@@ -18,8 +27,11 @@
       @apply pointer-events-none w-full flex-shrink-0 cursor-default select-none border-0;
       @apply rounded-(--ex-radius) animate-pulse;
 
+      animation: pulse var(--ex-duration) var(--ex-ease) var(--ex-delay) var(--ex-count)
+        var(--ex-direction) var(--ex-fill);
+
+      animation-play-state: var(--ex-play);
       animation-duration: calc(var(--ex-duration) * (1 - var(--ex-options-reduced-motion, 0)));
-      animation-fill-mode: none;
 
       *,
       &::after,

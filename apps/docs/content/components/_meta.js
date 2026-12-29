@@ -35,7 +35,4 @@ export default {
   decorative: {
     title: 'Decorative',
   },
-  fx: {
-    title: 'Fx',
-  },
 };

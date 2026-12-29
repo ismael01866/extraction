@@ -3,6 +3,26 @@
 
 @layer components {
   .ex-counter {
+    --ex-delay: var(--ex-counter-delay, 0s);
+    --ex-ease: var(--ex-counter-ease, linear);
+    --ex-duration: var(--ex-counter-duration, 1s);
+
+    --ex-fill: var(--ex-counter-fill, forwards);
+    --ex-direction: var(--ex-counter-direction, normal);
+
+    --ex-play: var(--ex-counter-play, running);
+    --ex-count: var(--ex-counter-count, 1);
+  }
+
+  .ex-counter {
     @apply tabular-nums;
+  }
+
+  .ex-counter-value {
+    animation: counter-progress var(--ex-duration) var(--ex-ease) var(--ex-delay) var(--ex-count)
+      var(--ex-direction) var(--ex-fill);
+
+    animation-play-state: var(--ex-play);
+    animation-duration: calc(var(--ex-duration) * (1 - var(--ex-options-reduced-motion, 0)));
   }
 }

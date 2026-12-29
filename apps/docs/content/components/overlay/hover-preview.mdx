@@ -1,17 +1,32 @@
-import { Center, HoverPreview, Image } from 'extraction-ui';
+import { Box, Center, HoverPreview, Image } from 'extraction-ui';
 
 import data from '../data.json';
 import { hoverPreviewCfg, hoverPreviewContentCfg } from './hover-preview';
 
 export const Component = (
-  <HoverPreview className='h-40 w-full rounded-md border border-dashed'>
-    <Center>
-      <p>Hover mouse over</p>
-    </Center>
-    <HoverPreview.Content className='w-80'>
-      <Image src='/images/assets/espresso.webp' />
-    </HoverPreview.Content>
-  </HoverPreview>
+  <Box className='h-40 w-full rounded-md border border-dashed' asChild>
+    <HoverPreview>
+      <Center>
+        <p>Hover mouse over</p>
+      </Center>
+      <HoverPreview.Content className='w-80'>
+        <Image src='/images/assets/espresso.webp' />
+      </HoverPreview.Content>
+    </HoverPreview>
+  </Box>
+);
+
+export const ComponentCSS = (
+  <Box className='h-40 w-full rounded-md border border-dashed' asChild>
+    <HoverPreview className='[--ex-hover-preview-duration:1s]'>
+      <Center>
+        <p>Hover mouse over</p>
+      </Center>
+      <HoverPreview.Content className='w-80'>
+        <Image src='/images/assets/espresso.webp' />
+      </HoverPreview.Content>
+    </HoverPreview>
+  </Box>
 );
 
 export const Wrapper = ({ children }) => children;
@@ -45,16 +60,33 @@ Prop `smooth` controls how closely the preview follows the cursor. At `0` (the d
 <HoverPreview offset={{ x: 100, y: 100 }} smooth={0.2} />
 ```
 
+## Animation Variables
+
+Set CSS variables to control the animation behavior.
+
+<Usage
+  components={{
+    usage: ComponentCSS,
+    wrapper: Wrapper,
+  }}
+/>
+
 ## Customizing
 
 ```sass filename="globals.css"
 :root {
-  --ex-hover-preview-delay: 0s;
-  --ex-hover-preview-ease: var(--ease-out);
-  --ex-hover-preview-duration: 200ms;
-
   --ex-hover-preview-width: max-content;
   --ex-hover-preview-z-index: var(--ex-options-z-hover-preview);
+
+  --ex-hover-preview-delay: 0s;
+  --ex-hover-preview-ease: linear;
+  --ex-hover-preview-duration: 200ms;
+
+  --ex-hover-preview-fill: both;
+  --ex-hover-preview-direction: normal;
+
+  --ex-hover-preview-play: running;
+  --ex-hover-preview-count: 1;
 }
 ```
 

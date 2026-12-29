@@ -65,8 +65,7 @@ export function HomeSectionMetrics() {
                       <Display className="text-fluid display-sm">
                         <Counter
                           key={isInView ? 'in' : 'out'}
-                          delay={250}
-                          duration={2000}
+                          className="[--ex-counter-delay:250ms] [--ex-counter-duration:2s]"
                           value={metric.number}
                         />
                         {metric.decorator}

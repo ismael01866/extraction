@@ -1,0 +1,96 @@
+import { SplitText } from 'extraction-ui';
+
+import data from '../../components/data.json';
+import { SplitTextReplay } from './examples/split-text-example';
+import { cfg } from './split-text';
+
+export const Component = (
+  <SplitText splitClassName='animate-in fade-in blur-in anim-fill-both'>
+    The quick brown fox jumps over the lazy dog
+  </SplitText>
+);
+
+export const ComponentWord = (
+  <SplitText
+    by='word'
+    // className='[--ex-split-text-stagger:1000ms]'
+    splitClassName='animate-in fade-in blur-in anim-fill-both '
+  >
+    The quick brown fox jumps over the lazy dog
+  </SplitText>
+);
+
+export const ComponentLine = (
+  <SplitText
+    as='div'
+    by='line'
+    className='max-w-64'
+    splitClassName='animate-in fade-in blur-in anim-fill-both'
+  >
+    The quick brown fox jumps over the lazy dog. The fox runs through the quiet forest.
+  </SplitText>
+);
+
+export const Wrapper = ({ children }) => <SplitTextReplay>{children}</SplitTextReplay>;
+
+# Split Text
+
+{data['split-text'].description} 
+
+<Usage
+  codeUsageOnly
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## By Word
+
+Use `by='word'` to animate each word as a unit.
+
+<Usage
+  codeUsageOnly
+  components={{
+    usage: ComponentWord,
+    wrapper: Wrapper,
+  }}
+/>
+
+## By Line
+
+Use `by='line'` to animate words on the same line together. This example limits the width so the text wraps.
+
+<Usage
+  codeUsageOnly
+  components={{
+    usage: ComponentLine,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Customizing Stagger
+
+Set `--ex-split-text-stagger` to change the delay between letters, words, or lines. The default is `35ms`.
+
+```css filename="globals.css"
+:root {
+  --ex-split-text-stagger: 80ms;
+}
+```
+
+To override it for one instance, set the variable on `SplitText`.
+
+```tsx
+<SplitText
+  by='word'
+  className='[--ex-split-text-stagger:80ms]'
+  splitClassName='animate-in fade-in anim-fill-both'
+>
+  The quick brown fox jumps over the lazy dog
+</SplitText>
+```
+
+## API
+
+<Api config={cfg} />

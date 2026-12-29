@@ -5,7 +5,4 @@ export default {
   opacity: {
     title: 'Opacity',
   },
-  transitions: {
-    title: 'Transitions',
-  },
 };

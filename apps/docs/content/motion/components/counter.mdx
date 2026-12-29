@@ -1,0 +1,133 @@
+import { Counter } from 'extraction-ui';
+
+import data from '../../components/data.json';
+import { cfg } from './counter';
+import {
+  CounterControlsExample,
+  CounterFormatterExample,
+  CounterReplay,
+} from './examples/counter-example';
+
+export const Component = <Counter value={100} />;
+export const ComponentDecimals = <Counter value={99.9} decimals={1} />;
+
+export const ComponentCSS = (
+  <Counter
+    value={100}
+    className='h-12 [--ex-counter-duration:2s] [--ex-counter-ease:ease-in-out]'
+  />
+);
+
+export const Wrapper = ({ children }) => <CounterReplay>{children}</CounterReplay>;
+
+# Counter
+
+{data.counter.description} 
+
+<Usage
+  codeUsageOnly
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## With Decimals
+
+Use the `decimals` prop to set a specified number of decimal places.
+
+<Usage
+  codeUsageOnly
+  components={{
+    usage: ComponentDecimals,
+    wrapper: Wrapper,
+  }}
+/>
+
+## With Custom formatter
+
+Use the `formatter` prop to set a function to format the counter value in a custom way.
+
+<Usage
+  components={{
+    usage: <CounterFormatterExample />,
+    wrapper: Wrapper,
+  }}
+  serializedCode={`<Counter
+    value={125000}
+    formatter={(value) => Math.round(value).toLocaleString()}
+  />`}
+/>
+
+## Interactive Counter
+
+<Usage
+  components={{
+    usage: <CounterControlsExample />,
+    wrapper: ({ children }) => children,
+  }}
+  serializedCode={`const Example = () => {
+    const [count, setCount] = useState({ value: 0, step: 0 });
+    const { value, step } = count;
+    const previous = value - step;
+    const changeCount = (amount: number) => {
+      setCount((current) => ({ value: current.value + amount, step: amount }));
+    };
+    return (
+      <HStack className="gap-x-4">
+        <Button onClick={() => changeCount(-1)}>
+          -
+        </Button>
+        <Grid key={value} className="min-w-[2ch] overflow-hidden text-center *:[grid-area:1/1]">
+          <Counter
+            aria-hidden="true"
+            className={'animate-out ' + (step > 0 ? 'slide-to-top' : 'slide-to-bottom')}
+            value={previous}
+            initialValue={previous}
+          />
+          <Counter
+            className={'animate-in ' + (step > 0 ? 'slide-from-bottom' : 'slide-from-top')}
+            value={value}
+            initialValue={value}
+          />
+        </Grid>
+        <Button onClick={() => changeCount(1)}>
+          +
+        </Button>
+      </HStack>
+    );
+};`}
+/>
+
+## Animation Variables
+
+Set CSS variables to control the animation behavior.
+
+<Usage
+  components={{
+    usage: ComponentCSS,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Customizing
+
+```sass filename="globals.css"
+:root {
+  --ex-counter-delay: 0s;
+  --ex-counter-ease: linear;
+  --ex-counter-duration: 1s;
+
+  --ex-counter-fill: both;
+  --ex-counter-direction: normal;
+
+  --ex-counter-play: running;
+  --ex-counter-count: 1;
+}
+```
+
+## API
+
+### Counter
+
+<Api config={cfg} />

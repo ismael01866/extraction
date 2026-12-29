@@ -10,6 +10,12 @@
   --tw-transition-iteration-count: 1;
 }
 
+@property --ex-counter-progress {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
 @utility blur-in {
   --tw-enter-blur: var(--blur-md);
 }
@@ -271,6 +277,15 @@
     }
     to {
       height: 0;
+    }
+  }
+
+  @keyframes counter-progress {
+    from {
+      --ex-counter-progress: 0;
+    }
+    to {
+      --ex-counter-progress: 1;
     }
   }
 

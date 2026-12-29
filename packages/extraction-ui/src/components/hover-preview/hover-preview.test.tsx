@@ -53,6 +53,29 @@ describe('HoverPreviewRoot', () => {
     expect(preview).not.toHaveAttribute('data-active');
   });
 
+  it('starts interrupted fades from the visible opacity', () => {
+    render(
+      <HoverPreviewRoot data-testid="preview">
+        <HoverPreviewContent>Preview</HoverPreviewContent>
+      </HoverPreviewRoot>,
+    );
+
+    const preview = screen.getByTestId('preview');
+    const computed = vi.spyOn(window, 'getComputedStyle').mockReturnValue({
+      opacity: '0.37',
+      visibility: 'visible',
+    } as CSSStyleDeclaration);
+
+    fireEvent.pointerEnter(preview);
+    fireEvent.pointerLeave(preview);
+    expect(preview.style.getPropertyValue('--ex-hover-preview-from-opacity')).toBe('0.37');
+
+    computed.mockReturnValue({ opacity: '0.21', visibility: 'visible' } as CSSStyleDeclaration);
+    fireEvent.pointerEnter(preview);
+    expect(preview.style.getPropertyValue('--ex-hover-preview-from-opacity')).toBe('0.21');
+    computed.mockRestore();
+  });
+
   it('uses x-only and y-only follow modes', () => {
     const { rerender } = render(
       <HoverPreviewRoot follow="x" data-testid="preview">

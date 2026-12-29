@@ -9,90 +9,81 @@ import { Element } from '../element';
 import { CounterProps } from './counter.types';
 
 export const Counter = <T extends ElementType = 'span'>(props: CounterProps<T>) => {
-  const {
-    as = 'span',
-    value,
-    initialValue = 0,
-    duration = 1000,
-    delay = 0,
-    decimals = 0,
-    formatter,
-    ...rest
-  } = props;
+  const { as = 'span', value = 0, initialValue = 0, decimals = 0, formatter, ...rest } = props;
 
-  const frameRef = useRef<ReturnType<typeof requestAnimationFrame> | null>(null);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
+  const progressRef = useRef<HTMLSpanElement>(null);
   const displayValueRef = useRef(initialValue);
   const [displayValue, setDisplayValue] = useState(initialValue);
 
   useEffect(() => {
     const startValue = displayValueRef.current;
-    const endValue = value;
+    let frame: number | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
-    const cleanup = () => {
-      if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
-      if (timeoutRef.current !== null) clearTimeout(timeoutRef.current);
-      frameRef.current = null;
-      timeoutRef.current = null;
+    const cancel = () => {
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      if (timer !== undefined) clearTimeout(timer);
     };
 
-    cleanup();
+    const update = (next: number) => {
+      displayValueRef.current = next;
+      setDisplayValue(next);
+    };
 
     const finish = () => {
-      cleanup();
-      displayValueRef.current = endValue;
-      setDisplayValue(endValue);
+      cancel();
+      update(value);
     };
 
-    const unsubscribeFromMotionChanges = subscribeToReducedMotionChange((reducedMotion) => {
+    const unsubscribe = subscribeToReducedMotionChange((reducedMotion) => {
       if (reducedMotion) finish();
     });
 
-    if (prefersReducedMotion() || duration <= 0) {
+    const element = progressRef.current;
+    const animation = element?.getAnimations?.()[0];
+
+    if (prefersReducedMotion() || !element || !animation || startValue === value) {
       finish();
-      return unsubscribeFromMotionChanges;
-    }
+    } else {
+      animation.currentTime = 0;
 
-    const startAnimation = () => {
-      const startTime = performance.now();
+      const tick = () => {
+        const progress = Number.parseFloat(
+          getComputedStyle(element).getPropertyValue('--ex-counter-progress'),
+        );
 
-      const animate = (now: number) => {
-        const progress = Math.min((now - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 1.5);
-        const current = startValue + (endValue - startValue) * eased;
+        if (!Number.isFinite(progress)) {
+          finish();
+          return;
+        }
 
-        displayValueRef.current = current;
-        setDisplayValue(current);
+        update(startValue + (value - startValue) * progress);
 
-        if (progress < 1) {
-          frameRef.current = requestAnimationFrame(animate);
+        if (animation.playState === 'finished' || animation.playState === 'idle') return;
+
+        if (animation.playState === 'paused') {
+          timer = setTimeout(tick, 100);
         } else {
-          setDisplayValue(endValue);
-          displayValueRef.current = endValue;
+          frame = requestAnimationFrame(tick);
         }
       };
 
-      frameRef.current = requestAnimationFrame(animate);
-    };
-
-    if (delay > 0) {
-      timeoutRef.current = setTimeout(startAnimation, delay);
-    } else {
-      startAnimation();
+      frame = requestAnimationFrame(tick);
     }
 
     return () => {
-      cleanup();
-      unsubscribeFromMotionChanges();
+      cancel();
+      unsubscribe();
     };
-  }, [value, duration, delay]);
+  }, [value]);
 
   const content = formatter ? formatter(displayValue) : displayValue.toFixed(decimals);
 
   return (
     <Element as={as as ElementType} cssClassName="ex-counter" {...rest}>
-      {content}
+      <span ref={progressRef} className="ex-counter-value">
+        {content}
+      </span>
     </Element>
   );
 };

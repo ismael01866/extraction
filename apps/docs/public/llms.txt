@@ -29,7 +29,6 @@
 - [Composition](https://extraction-ui.com/components/overview/composition)
 - [Container](https://extraction-ui.com/components/layout/container)
 - [Context Menu](https://extraction-ui.com/components/overlay/context-menu)
-- [Counter](https://extraction-ui.com/components/data-display/counter)
 - [Customize](https://extraction-ui.com/components/overview/customize)
 - [Description](https://extraction-ui.com/components/typography/description)
 - [DesignGrid](https://extraction-ui.com/components/layout/design-grid)
@@ -50,7 +49,6 @@
 - [Icon Box](https://extraction-ui.com/components/data-display/icon-box)
 - [Icon Button](https://extraction-ui.com/components/buttons/icon-button)
 - [Image](https://extraction-ui.com/components/data-display/image)
-- [InView](https://extraction-ui.com/components/fx/in-view)
 - [Input](https://extraction-ui.com/components/forms/input)
 - [Introduction](https://extraction-ui.com/components/overview/introduction)
 - [Kbd](https://extraction-ui.com/components/content/kbd)
@@ -59,7 +57,6 @@
 - [Loader](https://extraction-ui.com/components/feedback/loader)
 - [Logo](https://extraction-ui.com/components/data-display/logo)
 - [Mark](https://extraction-ui.com/components/content/mark)
-- [Marquee](https://extraction-ui.com/components/data-display/marquee)
 - [Menubar Menu](https://extraction-ui.com/components/navigation/menubar)
 - [Nav Link](https://extraction-ui.com/components/navigation/nav-link)
 - [NavButton](https://extraction-ui.com/components/navigation/nav-button)
@@ -86,7 +83,6 @@
 - [Table](https://extraction-ui.com/components/content/table)
 - [Tabs](https://extraction-ui.com/components/navigation/tabs)
 - [Text](https://extraction-ui.com/components/content/text)
-- [Text Slide](https://extraction-ui.com/components/fx/text-slide)
 - [Textarea](https://extraction-ui.com/components/forms/textarea)
 - [Title](https://extraction-ui.com/components/typography/title)
 - [Toast](https://extraction-ui.com/components/feedback/toast)
@@ -109,7 +105,6 @@
 
 - [Accents](https://extraction-ui.com/theming/decorations/accents)
 - [Adding New](https://extraction-ui.com/theming/colors/adding)
-- [Animation](https://extraction-ui.com/theming/behavior/animation)
 - [App Colors](https://extraction-ui.com/theming/colors/app-colors)
 - [Blur](https://extraction-ui.com/theming/tokens/blur)
 - [Breakpoints](https://extraction-ui.com/theming/tokens/breakpoints)
@@ -131,7 +126,6 @@
 - [Shadows (Text)](https://extraction-ui.com/theming/tokens/text-shadows)
 - [Size & Space](https://extraction-ui.com/theming/tokens/spacing)
 - [Tonal](https://extraction-ui.com/theming/colors/tonal)
-- [Transitions](https://extraction-ui.com/theming/utils/transitions)
 - [Variants](https://extraction-ui.com/theming/colors/variants)
 
 ## Additional Resources

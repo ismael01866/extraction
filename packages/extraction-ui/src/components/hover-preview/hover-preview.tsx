@@ -7,6 +7,16 @@ import './hover-preview.css';
 import { Element } from '../element';
 import { HoverPreviewContentProps, HoverPreviewProps } from './hover-preview.types';
 
+const capturePreviewOpacity = (root: HTMLElement) => {
+  const content = Array.from(root.querySelectorAll<HTMLElement>('.ex-hover-preview-content')).find(
+    (preview) => preview.closest('.ex-hover-preview') === root,
+  );
+  if (!content) return;
+
+  const { opacity, visibility } = getComputedStyle(content);
+  root.style.setProperty('--ex-hover-preview-from-opacity', visibility === 'hidden' ? '0' : opacity);
+};
+
 export const HoverPreviewRoot = <T extends ElementType = 'div'>(props: HoverPreviewProps<T>) => {
   const {
     as = 'div',
@@ -63,6 +73,7 @@ export const HoverPreviewRoot = <T extends ElementType = 'div'>(props: HoverPrev
   const handleEnter = (event: React.PointerEvent<HTMLElement>) => {
     if (disabled) return;
 
+    capturePreviewOpacity(event.currentTarget);
     onPointerEnter?.(event);
 
     element.current = event.currentTarget;
@@ -92,6 +103,7 @@ export const HoverPreviewRoot = <T extends ElementType = 'div'>(props: HoverPrev
       return;
     }
 
+    capturePreviewOpacity(event.currentTarget);
     onPointerLeave?.(event);
     delete event.currentTarget.dataset.active;
   };
@@ -100,7 +112,10 @@ export const HoverPreviewRoot = <T extends ElementType = 'div'>(props: HoverPrev
     if (!disabled) return;
 
     cancelAnimationFrame(frame.current);
-    if (element.current) delete element.current.dataset.active;
+    if (element.current) {
+      capturePreviewOpacity(element.current);
+      delete element.current.dataset.active;
+    }
   }, [disabled]);
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);

@@ -12,8 +12,8 @@
     --ex-fill: var(--ex-noise-fill, none);
     --ex-direction: var(--ex-noise-direction, normal);
 
-    --ex-count: var(--ex-noise-count, infinite);
     --ex-play: var(--ex-noise-play, running);
+    --ex-count: var(--ex-noise-count, infinite);
   }
 
   .ex-noise-overlay {

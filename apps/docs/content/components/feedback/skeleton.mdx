@@ -17,6 +17,8 @@ export const Component = (
   </VStack>
 );
 
+export const ComponentCSS = <Skeleton className='size-12 w-full [--ex-skeleton-duration:200ms]' />;
+
 export const Wrapper = ({ children }) => children;
 
 # Skeleton
@@ -50,12 +52,32 @@ export const Wrapper = ({ children }) => children;
   };`}
 />
 
+## Animation Variables
+
+Set CSS variables to control the animation behavior.
+
+<Usage
+  components={{
+    usage: ComponentCSS,
+    wrapper: Wrapper,
+  }}
+/>
+
 ## Customizing
 
 ```sass filename="globals.css"
 :root {
-  --ex-skeleton-duration: 1000ms;
   --ex-skeleton-radius: var(--radius-sm);
+
+  --ex-skeleton-delay: 0s;
+  --ex-skeleton-ease: linear;
+  --ex-skeleton-duration: 1s;
+
+  --ex-skeleton-fill: none;
+  --ex-skeleton-direction: normal;
+
+  --ex-skeleton-play: running;
+  --ex-skeleton-count: infinite;
 }
 ```
 

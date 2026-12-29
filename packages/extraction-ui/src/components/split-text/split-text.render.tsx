@@ -8,11 +8,9 @@ import type { SplitTextMode } from './split-text.types';
 import { needsWordShaping, splitLetters, splitWords } from './split-text.utils';
 
 const ONLY_WHITESPACE = /^\s+$/u;
-const STAGGER_INTERVAL_MS = 35;
-
 const animationDelayFor = (index: number, splitClassName?: string): string | undefined => {
   if (!splitClassName) return undefined;
-  return `calc(var(--tw-transition-delay, 0s) + ${index * STAGGER_INTERVAL_MS}ms)`;
+  return `calc(var(--ex-split-text-stagger, 35ms) * ${index})`;
 };
 
 const UNSPLITTABLE_TAGS = new Set([
@@ -155,9 +153,15 @@ export const createSplitter = (
       if (typeof child === 'string' || typeof child === 'number') {
         return splitWords(String(child)).map(renderWord);
       }
-      if (!React.isValidElement<ReactElement<{ children?: ReactNode }>['props']>(child))
+
+      if (!React.isValidElement<ReactElement<{ children?: ReactNode }>['props']>(child)) {
         return child;
-      if (typeof child.type === 'string' && UNSPLITTABLE_TAGS.has(child.type)) return child;
+      }
+
+      if (typeof child.type === 'string' && UNSPLITTABLE_TAGS.has(child.type)) {
+        return child;
+      }
+
       return splitChildrenOf(child);
     });
 

@@ -13,13 +13,9 @@ export const cfg = {
       type: 'number',
       default: '0',
     },
-    delay: {
-      type: 'number',
-      default: '0',
-    },
-    duration: {
-      type: 'number',
-      default: '1000',
+    formatter: {
+      type: 'function',
+      default: '',
     },
     initialValue: {
       type: 'number',
@@ -27,11 +23,7 @@ export const cfg = {
     },
     value: {
       type: 'number',
-      default: '',
-    },
-    formatter: {
-      type: 'function',
-      default: '',
+      default: '0',
     },
   },
   selectors: {

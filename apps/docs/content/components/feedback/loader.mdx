@@ -4,6 +4,9 @@ import data from '../data.json';
 import { cfg } from './loader';
 
 export const Component = <Loader />;
+export const ComponentCSS = (
+  <Loader className='h-12 [--ex-loader-direction:reverse] [--ex-loader-duration:2s]' />
+);
 
 export const Wrapper = ({ children }) => children;
 
@@ -39,16 +42,35 @@ export const Wrapper = ({ children }) => children;
   }}
 />
 
+## Animation Variables
+
+Set CSS variables to control the animation behavior.
+
+<Usage
+  components={{
+    usage: ComponentCSS,
+    wrapper: Wrapper,
+  }}
+/>
+
 ## Customizing
 
 ```sass filename="globals.css"
 :root {
-  --ex-loader-duration: 500ms;
-
   --ex-loader-font-size-sm: var(--text-sm);
   --ex-loader-font-size-md: var(--text-base);
   --ex-loader-font-size-lg: var(--text-lg);
   --ex-loader-font-size-xl: var(--text-xl);
+
+  --ex-loader-delay: 0s;
+  --ex-loader-ease: linear;
+  --ex-loader-duration: 500ms;
+
+  --ex-loader-fill: forwards;
+  --ex-loader-direction: normal;
+
+  --ex-loader-play: running;
+  --ex-loader-count: infinite;
 }
 ```
 

@@ -17,9 +17,6 @@ export default {
   'color-swatch': {
     title: 'Color Swatch',
   },
-  counter: {
-    title: 'Counter',
-  },
   'icon-box': {
     title: 'Icon Box',
   },
@@ -28,9 +25,6 @@ export default {
   },
   logo: {
     title: 'Logo',
-  },
-  marquee: {
-    title: 'Marquee',
   },
   progress: {
     title: 'Progress',
