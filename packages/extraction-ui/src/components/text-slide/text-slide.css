@@ -4,8 +4,21 @@
 @layer components {
   .ex-text-slide {
     --ex-delay: var(--ex-text-slide-delay, 0s);
-    --ex-ease: var(--ex-text-slide-ease, var(--ease-out));
+    --ex-ease: var(--ex-text-slide-ease, linear);
     --ex-duration: var(--ex-text-slide-duration, 200ms);
+
+    --ex-fill: var(--ex-text-slide-fill, both);
+    --ex-direction: var(--ex-text-slide-direction, normal);
+
+    --ex-play: var(--ex-text-slide-play, running);
+    --ex-count: var(--ex-text-slide-count, 1);
+
+    --ex-motion-duration: calc(
+      var(--ex-duration) * var(--ex-options-enable-transitions, 1) *
+        (1 - var(--ex-options-reduced-motion, 0))
+    );
+
+    --ex-motion-delay: calc(var(--ex-delay) * (1 - var(--ex-options-reduced-motion, 0)));
   }
 
   .ex-text-slide {
@@ -25,6 +38,20 @@
 
   .ex-text-slide-item {
     @apply flex items-center;
+  }
+
+  .ex-text-slide,
+  .ex-text-slide-track,
+  .ex-text-slide-item {
+    &:where(.animate-in) {
+      --animate-in: enter var(--ex-motion-duration) var(--ex-ease) var(--ex-motion-delay)
+        var(--ex-count) var(--ex-direction) var(--ex-fill) var(--ex-play);
+    }
+
+    &:where(.animate-out) {
+      --animate-out: exit var(--ex-motion-duration) var(--ex-ease) var(--ex-motion-delay)
+        var(--ex-count) var(--ex-direction) var(--ex-fill) var(--ex-play);
+    }
   }
 
   .group\/text-slide:is(:hover, :focus-visible) .ex-text-slide-track {

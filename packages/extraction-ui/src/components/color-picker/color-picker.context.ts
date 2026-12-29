@@ -9,6 +9,9 @@ export const ColorPickerContext = createContext<ColorPickerContextValue | null>(
 export const useColorPicker = () => {
   const context = useContext(ColorPickerContext);
 
-  if (!context) throw new Error('ColorPicker components must be used within ColorPicker');
+  if (!context) {
+    throw new Error('ColorPicker components must be used within ColorPicker');
+  }
+
   return context;
 };

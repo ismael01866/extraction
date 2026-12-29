@@ -1,20 +1,22 @@
 import { InView, ScrollArea } from 'extraction-ui';
 
 import data from '../../components/data.json';
-import { InViewRenderPropExample } from './examples/in-view-example';
+import { InViewRenderPropExample, InViewReplay } from './examples/in-view-example';
 import { cfg } from './in-view';
 
 export const Component = (
-  <InView inactiveClassName='opacity-0'>
-    Alice was beginning to get very tired of sitting by her sister on the bank, and of having
-    nothing to do.
-  </InView>
+  <InView inactiveClassName='opacity-0'>The quick brown fox jumps over the lazy dog.</InView>
 );
 
 export const ComponentBasic = (
   <InView inactiveClassName='opacity-0 blur-xl'>
-    Alice was beginning to get very tired of sitting by her sister on the bank, and of having
-    nothing to do.
+    The quick brown fox jumps over the lazy dog.
+  </InView>
+);
+
+export const ComponentCSS = (
+  <InView className='[--ex-in-view-duration:2s]' inactiveClassName='opacity-0 '>
+    The quick brown fox jumps over the lazy dog.
   </InView>
 );
 
@@ -25,9 +27,10 @@ export const Wrapper = ({ children }) => children;
 {data['in-view'].description}  <br/>Detection of the element's visibility in the viewport is performed using the Intersection Observer API.
 
 <Usage
+  codeUsageOnly
   components={{
     usage: Component,
-    wrapper: Wrapper,
+    wrapper: ({ children }) => <InViewReplay>{children}</InViewReplay>,
   }}
 />
 
@@ -39,11 +42,11 @@ Use the `activeClassName` and `inactiveClassName` props to apply CSS classes whe
   components={{
     usage: ComponentBasic,
     wrapper: ({ children }) => (
-      <ScrollArea className='h-20 max-h-40 w-full' type='always'>
+      <ScrollArea className='h-40 max-h-80 w-full' type='always'>
         <ScrollArea.Viewport>
           <ScrollArea.Content>
             <div>
-              <div className='mb-20'>Scroll to reveal animation</div>
+              <div className='mb-40'>Scroll to reveal animation</div>
               {children}
             </div>
           </ScrollArea.Content>
@@ -65,11 +68,11 @@ Use the `isInView` render prop to access the visibility state directly. <br /> I
     usage: <InViewRenderPropExample />,
     wrapper: Wrapper,
   }}
-  serializedCode={`<ScrollArea className="h-20 max-h-40 w-full" type="always">
+  serializedCode={`<ScrollArea className="h-40 max-h-80 w-full" type="always">
     <ScrollArea.Viewport>
       <ScrollArea.Content>
         <div>
-          <div className="mb-20">Scroll to reveal animation</div>
+          <div className="mb-40">Scroll to reveal animation</div>
           <InView>
             {({ isInView }) => (
               <Counter key={isInView ? 'in' : 'out'} value={1000} />
@@ -84,13 +87,31 @@ Use the `isInView` render prop to access the visibility state directly. <br /> I
   </ScrollArea>`}
 />
 
+## Animation Variables
+
+Set CSS variables to control the animation behavior.
+
+<Usage
+  codeUsageOnly
+  components={{
+    usage: ComponentCSS,
+    wrapper: ({ children }) => <InViewReplay>{children}</InViewReplay>,
+  }}
+/>
+
 ## Customizing
 
 ```sass filename="globals.css"
 :root {
-  --ex-in-view-delay: 0;
-  --ex-in-view-ease: var(--ease-out);
-  --ex-in-view-duration: 500ms
+  --ex-in-view-delay: 0s;
+  --ex-in-view-ease: linear;
+  --ex-in-view-duration: 500ms;
+
+  --ex-in-view-fill: both;
+  --ex-in-view-direction: normal;
+
+  --ex-in-view-play: running;
+  --ex-in-view-count: 1;
 }
 ```
 

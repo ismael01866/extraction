@@ -90,6 +90,13 @@
 - [Toggle Group](https://extraction-ui.com/components/forms/toggle-group)
 - [Tooltip](https://extraction-ui.com/components/overlay/tooltip)
 
+### Motion
+
+- [Crossfade](https://extraction-ui.com/motion/components/crossfade)
+- [Flip](https://extraction-ui.com/motion/components/flip)
+- [Reveal](https://extraction-ui.com/motion/components/reveal)
+- [Slide](https://extraction-ui.com/motion/components/slide)
+
 ### Get Started
 
 - [Installation](https://extraction-ui.com/get-started/overview/installation)

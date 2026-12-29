@@ -72,7 +72,7 @@ describe('SplitText', () => {
     expect(root).not.toHaveClass('animate-in');
     expect(parts[0]).toHaveClass('animate-in', 'fade-in', 'blur-in');
     expect(parts[1]).toHaveStyle({
-      animationDelay: 'calc(var(--tw-transition-delay, 0s) + var(--ex-split-text-stagger, 35ms) * 1)',
+      animationDelay: 'calc(var(--ex-split-text-stagger, 35ms) * 1)',
     });
   });
 
@@ -95,13 +95,13 @@ describe('SplitText', () => {
     const parts = screen.getByTestId('lines').querySelectorAll('.ex-split-text-line');
     expect(Array.from(parts, (part) => part.getAttribute('data-index'))).toEqual(['0', '0', '1']);
     expect(parts[0]).toHaveStyle({
-      animationDelay: 'calc(var(--tw-transition-delay, 0s) + var(--ex-split-text-stagger, 35ms) * 0)',
+      animationDelay: 'calc(var(--ex-split-text-stagger, 35ms) * 0)',
     });
     expect(parts[1]).toHaveStyle({
-      animationDelay: 'calc(var(--tw-transition-delay, 0s) + var(--ex-split-text-stagger, 35ms) * 0)',
+      animationDelay: 'calc(var(--ex-split-text-stagger, 35ms) * 0)',
     });
     expect(parts[2]).toHaveStyle({
-      animationDelay: 'calc(var(--tw-transition-delay, 0s) + var(--ex-split-text-stagger, 35ms) * 1)',
+      animationDelay: 'calc(var(--ex-split-text-stagger, 35ms) * 1)',
     });
   });
 
@@ -143,7 +143,7 @@ describe('SplitText', () => {
     expect(Array.from(slices, (part) => part.getAttribute('data-index'))).toEqual(['0', '1', '2']);
     expect(slices[1]).toHaveStyle({ left: '10px', width: '10px' });
     expect(slices[2]).toHaveStyle({
-      animationDelay: 'calc(var(--tw-transition-delay, 0s) + var(--ex-split-text-stagger, 35ms) * 2)',
+      animationDelay: 'calc(var(--ex-split-text-stagger, 35ms) * 2)',
     });
     expect(root.querySelector('.ex-split-text-slices')).toHaveAttribute('aria-hidden', 'true');
   });

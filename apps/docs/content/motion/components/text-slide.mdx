@@ -19,11 +19,14 @@ export const ComponentWithin = (
     <TextSlide>
       <TextSlide.Track>
         <TextSlide.Item>Hover me</TextSlide.Item>
-        <TextSlide.Item aria-hidden="true">Hover me</TextSlide.Item>
+        <TextSlide.Item aria-hidden='true'>Hover me</TextSlide.Item>
       </TextSlide.Track>
     </TextSlide>
   </Button>
+);
 
+export const ComponentCSS = (
+  <TextSlide className='[--ex-text-slide-direction:reverse]'>Hover me</TextSlide>
 );
 
 export const Wrapper = ({ children }) => children;
@@ -60,13 +63,30 @@ Use the `group/text-slide` class to apply the text slide effect within other com
   }}
 />
 
+## Animation Variables
+
+Set CSS variables to control the animation behavior.
+
+<Usage
+  components={{
+    usage: ComponentCSS,
+    wrapper: Wrapper,
+  }}
+/>
+
 ## Customizing
 
 ```sass filename="globals.css"
 :root {
-  --ex-text-slide-delay: 0;
-  --ex-text-slide-ease: var(--ease-out);
+  --ex-text-slide-delay: 0s;
+  --ex-text-slide-ease: linear;
   --ex-text-slide-duration: 200ms;
+
+  --ex-text-slide-fill: both;
+  --ex-text-slide-direction: normal;
+
+  --ex-text-slide-play: running;
+  --ex-text-slide-count: 1;
 }
 ```
 

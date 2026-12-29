@@ -14,9 +14,7 @@ export const ToastExample = () => {
         <Toast.Indicator />
         <Toast.Content>
           <Toast.Title>{`The quick brown fox`}</Toast.Title>
-          <Toast.Description>
-            {`Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.`}
-          </Toast.Description>
+          <Toast.Description>{`The quick brown fox jumps over the lazy dog.`}</Toast.Description>
           <Toast.Action className="mbs-3" altText="action">
             <Button className="w-full">Confirm</Button>
           </Toast.Action>
@@ -45,7 +43,7 @@ export const ToastPlacementExample = ({ placement }) => {
         <Toast.Indicator />
         <Toast.Content>
           <Toast.Title>{`The quick brown fox`}</Toast.Title>
-          <Toast.Description>{`Alice was beginning to get very tired.`}</Toast.Description>
+          <Toast.Description>{`The quick brown fox jumps over the lazy dog.`}</Toast.Description>
         </Toast.Content>
         <Toast.Close aria-label="Close" />
       </Toast>
@@ -64,7 +62,7 @@ export const ToastSizeExample = ({ size }) => {
         <Toast.Indicator />
         <Toast.Content>
           <Toast.Title>{`The quick brown fox`}</Toast.Title>
-          <Toast.Description>{`Alice was beginning to get very tired.`}</Toast.Description>
+          <Toast.Description>{`The quick brown fox jumps over the lazy dog.`}</Toast.Description>
         </Toast.Content>
         <Toast.Close className={`close-button-${size}`} aria-label="Close" />
       </Toast>
@@ -94,7 +92,7 @@ export const ToastVariantExample = ({ color, variant }) => {
               {`The quick brown fox`}
               <Toast.Close aria-label="Close" />
             </Toast.Title>
-            <Toast.Description>{`Alice was beginning to get very tired.`}</Toast.Description>
+            <Toast.Description>{`The quick brown fox jumps over the lazy dog.`}</Toast.Description>
           </Toast.Content>
         </Toast>
         <Toast.Viewport />
@@ -117,9 +115,7 @@ export const ToastWithAccentExample = () => {
         <Toast.Indicator />
         <Toast.Content>
           <Toast.Title>{`The quick brown fox`}</Toast.Title>
-          <Toast.Description>
-            {`Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.`}
-          </Toast.Description>
+          <Toast.Description>{`The quick brown fox jumps over the lazy dog.`}</Toast.Description>
           <Toast.Action className="mbs-3" altText="action">
             <Button className="w-full">Confirm</Button>
           </Toast.Action>

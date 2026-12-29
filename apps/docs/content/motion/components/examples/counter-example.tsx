@@ -16,7 +16,7 @@ export const CounterReplay = ({ children }: { children: ReactNode }) => {
 };
 
 export const CounterFormatterExample = () => {
-  return <Counter value={125000} formatter={(value) => Math.round(value).toLocaleString()} />;
+  return <Counter value={1000} formatter={(value) => Math.round(value).toLocaleString()} />;
 };
 
 export const CounterControlsExample = () => {
@@ -35,12 +35,12 @@ export const CounterControlsExample = () => {
       <Grid key={value} className="min-w-[2ch] overflow-hidden text-center *:[grid-area:1/1]">
         <Counter
           aria-hidden="true"
-          className={`animate-out ${step > 0 ? 'slide-to-top' : 'slide-to-bottom'}`}
+          className={`animate-out anim-fill-both ${step > 0 ? 'slide-to-top' : 'slide-to-bottom'}`}
           value={previous}
           initialValue={previous}
         />
         <Counter
-          className={`animate-in ${step > 0 ? 'slide-from-bottom' : 'slide-from-top'}`}
+          className={`animate-in anim-fill-both ${step > 0 ? 'slide-from-bottom' : 'slide-from-top'}`}
           value={value}
           initialValue={value}
         />

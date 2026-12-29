@@ -43,7 +43,18 @@ export const MarqueeRoot = <T extends ElementType = 'div'>(props: MarqueeProps<T
 MarqueeRoot.displayName = 'Marquee';
 export const MarqueeTrack = <T extends ElementType = 'div'>(props: MarqueeTrackProps<T>) => {
   const {
-    as = 'div', children, ref: forwardedRef, onKeyDown, onBlur, onFocus, onPointerDown, ...rest
+    as = 'div',
+    children,
+    ref: forwardedRef,
+    onKeyDown,
+    onBlur,
+    onFocus,
+    onPointerDown,
+    onPointerMove,
+    onPointerUp,
+    onPointerCancel,
+    onDragStart,
+    ...rest
   } = props;
 
   const context = useContext(MarqueeContext);
@@ -88,8 +99,13 @@ export const MarqueeTrack = <T extends ElementType = 'div'>(props: MarqueeTrackP
 
     const viewport = event.currentTarget.parentElement?.getBoundingClientRect();
     const target = event.target.getBoundingClientRect();
-    if (viewport && (target.left < viewport.left || target.right > viewport.right ||
-      target.top < viewport.top || target.bottom > viewport.bottom)) {
+    if (
+      viewport &&
+      (target.left < viewport.left ||
+        target.right > viewport.right ||
+        target.top < viewport.top ||
+        target.bottom > viewport.bottom)
+    ) {
       event.target.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
     }
   };
@@ -98,18 +114,39 @@ export const MarqueeTrack = <T extends ElementType = 'div'>(props: MarqueeTrackP
     onPointerDown?.(event);
     if (event.defaultPrevented) return;
     const target = event.target;
-    if (target instanceof globalThis.Element && target.closest(
-      'a[href], button, input, select, textarea, [contenteditable="true"], [role="button"]',
-    )) return;
+    if (
+      target instanceof globalThis.Element &&
+      target.closest(
+        'a[href], button, input, select, textarea, [contenteditable="true"], [role="button"]',
+      )
+    )
+      return;
     dragHandlers.onPointerDown(event);
   };
 
-  const handleDragStart = (e: React.DragEvent) => {
-    const target = e.target;
+  const handleDragStart = (event: React.DragEvent) => {
+    onDragStart?.(event);
+    if (event.defaultPrevented) return;
 
+    const target = event.target;
     if (target instanceof globalThis.Element && target.closest('img, a')) {
-      e.preventDefault();
+      event.preventDefault();
     }
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    onPointerMove?.(event);
+    if (!event.defaultPrevented) dragHandlers.onPointerMove(event);
+  };
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLElement>) => {
+    onPointerUp?.(event);
+    dragHandlers.onPointerUp(event);
+  };
+
+  const handlePointerCancel = (event: React.PointerEvent<HTMLElement>) => {
+    onPointerCancel?.(event);
+    dragHandlers.onPointerCancel(event);
   };
 
   return (
@@ -117,15 +154,18 @@ export const MarqueeTrack = <T extends ElementType = 'div'>(props: MarqueeTrackP
       ref={mergedRef}
       as={as as ElementType}
       cssClassName="ex-marquee-track"
-      data-draggable={draggable || undefined}
       {...(draggable ? { tabIndex: 0, role: 'group', 'aria-label': 'Marquee track' } : {})}
+      data-draggable={draggable || undefined}
       onDragStart={handleDragStart}
       {...(draggable ? dragHandlers : {})}
-      {...rest}
       onKeyDown={handleKeyDown}
       onBlur={handleBlur}
       onFocus={handleFocus}
       onPointerDown={handlePointerDown}
+      onPointerMove={draggable ? handlePointerMove : onPointerMove}
+      onPointerUp={draggable ? handlePointerUp : onPointerUp}
+      onPointerCancel={draggable ? handlePointerCancel : onPointerCancel}
+      {...rest}
     >
       {children}
       <Element cssClassName="ex-marquee-duplicate" inert aria-hidden="true">

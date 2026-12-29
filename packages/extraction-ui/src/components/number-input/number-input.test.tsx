@@ -160,7 +160,7 @@ describe('NumberInputField', () => {
   it('reflects min/max/value as aria attributes', () => {
     render(
       <NumberInputRoot min={0} max={10} defaultValue={4}>
-        <NumberInputField />
+        <NumberInputField aria-valuemin={-5} aria-valuemax={20} aria-valuenow={99} />
       </NumberInputRoot>,
     );
 
@@ -402,7 +402,7 @@ describe('NumberInputIncrementButton', () => {
   it('is disabled when the value reaches max', () => {
     render(
       <NumberInputRoot defaultValue={10} max={10}>
-        <NumberInputIncrementButton />
+        <NumberInputIncrementButton disabled={false} />
       </NumberInputRoot>,
     );
 
@@ -489,7 +489,7 @@ describe('NumberInputDecrementButton', () => {
   it('is disabled when the value reaches min', () => {
     render(
       <NumberInputRoot defaultValue={0} min={0}>
-        <NumberInputDecrementButton />
+        <NumberInputDecrementButton disabled={false} />
       </NumberInputRoot>,
     );
 

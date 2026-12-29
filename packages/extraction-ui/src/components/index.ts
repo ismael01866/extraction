@@ -77,6 +77,9 @@ export * from './container/container.types';
 export { ContextMenu } from './context-menu';
 export * from './context-menu/context-menu.types';
 
+export { Crossfade } from './crossfade';
+export * from './crossfade/crossfade.types';
+
 export { Counter } from './counter';
 export * from './counter/counter.types';
 
@@ -118,6 +121,9 @@ export * from './fit-text/fit-text.types';
 
 export { Flex } from './flex';
 export * from './flex/flex.types';
+
+export { Flip } from './flip';
+export * from './flip/flip.types';
 
 export { Float } from './float';
 export * from './float/float.types';
@@ -239,6 +245,9 @@ export * from './radio-group/radio-group.types';
 export { Rating } from './rating';
 export * from './rating/rating.types';
 
+export { Reveal } from './reveal';
+export * from './reveal/reveal.types';
+
 export { ScrollArea } from './scroll-area';
 export * from './scroll-area/scroll-area.types';
 
@@ -253,6 +262,9 @@ export * from './separator/separator.types';
 
 export { SimpleGrid } from './simple-grid';
 export * from './simple-grid/simple-grid.types';
+
+export { Slide } from './slide';
+export * from './slide/slide.types';
 
 export { Slider } from './slider';
 export * from './slider/slider.types';

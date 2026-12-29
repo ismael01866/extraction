@@ -1,0 +1,58 @@
+import { Box, Crossfade } from 'extraction-ui';
+
+import { MotionEffectControls } from './examples/motion-effects-example';
+
+export const Component = (
+  <Crossfade>
+    <Crossfade.Item>
+      <Box className='bg-primary size-12 rounded-full' />
+    </Crossfade.Item>
+    <Crossfade.Item>
+      <Box className='bg-accent size-12 rounded-md' />
+    </Crossfade.Item>
+  </Crossfade>
+);
+
+export const Wrapper = ({ children }) => children;
+
+# Crossfade
+
+Fades between two overlapping items. Hover or focus to switch items, or control the state with `active`.
+
+<Usage
+  codeUsageOnly
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Controlled
+
+Use the button to change the active state.
+
+<MotionEffectControls effect='crossfade' />
+
+## Behavior
+
+The two items share a grid cell. Inactive content is hidden from assistive technology and made inert. Use a controlled state for interactive content.
+
+## Animation Variables
+
+| Variable                  | Default    |
+| ------------------------- | ---------- |
+| `--ex-crossfade-delay`    | `0s`       |
+| `--ex-crossfade-duration` | `200ms`    |
+| `--ex-crossfade-ease`     | `ease-out` |
+
+```tsx
+<Crossfade className='[--ex-crossfade-duration:400ms]'>{/* Content */}</Crossfade>
+```
+
+Reduced-motion preferences are respected.
+
+## API
+
+| Prop     | Type      | Description                                             |
+| -------- | --------- | ------------------------------------------------------- |
+| `active` | `boolean` | Controls the visible item. Omit to use hover and focus. |

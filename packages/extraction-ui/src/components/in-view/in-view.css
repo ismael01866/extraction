@@ -4,11 +4,36 @@
 @layer components {
   .ex-in-view {
     --ex-delay: var(--ex-in-view-delay, 0s);
-    --ex-ease: var(--ex-in-view-ease, var(--ease-out));
+    --ex-ease: var(--ex-in-view-ease, linear);
     --ex-duration: var(--ex-in-view-duration, 500ms);
+
+    --ex-fill: var(--ex-in-view-fill, both);
+    --ex-direction: var(--ex-in-view-direction, normal);
+
+    --ex-play: var(--ex-in-view-play, running);
+    --ex-count: var(--ex-in-view-count, 1);
   }
 
   .ex-in-view {
-    @apply delay-(--ex-delay) motion-duration ease-(--ex-ease) transition-all;
+    --ex-motion-duration: calc(
+      var(--ex-duration) * var(--ex-options-enable-transitions, 1) *
+        (1 - var(--ex-options-reduced-motion, 0))
+    );
+    --ex-motion-delay: calc(var(--ex-delay) * (1 - var(--ex-options-reduced-motion, 0)));
+
+    &:where(.animate-in) {
+      --animate-in: enter var(--ex-motion-duration) var(--ex-ease) var(--ex-motion-delay)
+        var(--ex-count) var(--ex-direction) var(--ex-fill) var(--ex-play);
+    }
+
+    &:where(.animate-out) {
+      --animate-out: exit var(--ex-motion-duration) var(--ex-ease) var(--ex-motion-delay)
+        var(--ex-count) var(--ex-direction) var(--ex-fill) var(--ex-play);
+    }
+  }
+
+  .ex-in-view {
+    @apply motion-duration transition-all;
+    @apply delay-(--ex-delay) ease-(--ex-ease);
   }
 }

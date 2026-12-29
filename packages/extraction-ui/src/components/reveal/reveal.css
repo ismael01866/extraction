@@ -1,0 +1,24 @@
+@layer theme, base, components, utilities;
+@reference "../../styles.css";
+
+@layer components {
+  .ex-reveal {
+    --ex-delay: var(--ex-reveal-delay, 0s);
+    --ex-duration: var(--ex-reveal-duration, 500ms);
+    --ex-ease: var(--ex-reveal-ease, ease-out);
+    --ex-reveal-amount: calc(100% * (1 - var(--ex-options-reduced-motion, 0)));
+    --ex-reveal-clip: inset(var(--ex-reveal-amount) 0 0 0);
+
+    clip-path: var(--ex-reveal-clip);
+    transition-property: clip-path;
+    transition-duration: calc(var(--ex-duration) * var(--ex-options-enable-transitions, 1) * (1 - var(--ex-options-reduced-motion, 0)));
+    transition-delay: calc(var(--ex-delay) * (1 - var(--ex-options-reduced-motion, 0)));
+    transition-timing-function: var(--ex-ease);
+
+    &:where([data-direction='down']) { --ex-reveal-clip: inset(0 0 var(--ex-reveal-amount) 0); }
+    &:where([data-direction='left']) { --ex-reveal-clip: inset(0 0 0 var(--ex-reveal-amount)); }
+    &:where([data-direction='right']) { --ex-reveal-clip: inset(0 var(--ex-reveal-amount) 0 0); }
+    &:where([data-active]) { clip-path: inset(0); }
+  }
+
+}

@@ -128,8 +128,8 @@ export const SegmentedControlRoot = <T extends ElementType = 'div'>(
         onValueChange={setActiveValue}
         orientation={orientation}
         disabled={disabled}
-        aria-readonly={readOnly || undefined}
         asChild
+        aria-readonly={readOnly || undefined}
         {...rest}
       >
         <Element
@@ -241,9 +241,9 @@ export const SegmentedControlIndicator = <T extends ElementType = 'div'>(
 
   return (
     <Element
-      aria-hidden
       as={as as ElementType}
       asChild={asChild}
+      aria-hidden
       cssClassName="ex-segmented-control-indicator"
       style={{
         ...indicator,

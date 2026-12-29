@@ -1,0 +1,26 @@
+@layer theme, base, components, utilities;
+@reference "../../styles.css";
+
+@layer components {
+  .ex-crossfade {
+    --ex-delay: var(--ex-crossfade-delay, 0s);
+    --ex-duration: var(--ex-crossfade-duration, 200ms);
+    --ex-ease: var(--ex-crossfade-ease, ease-out);
+
+    display: inline-grid;
+    overflow: hidden;
+  }
+
+  .ex-crossfade-item {
+    grid-area: 1 / 1;
+    min-width: 0;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: calc(var(--ex-duration) * var(--ex-options-enable-transitions, 1) * (1 - var(--ex-options-reduced-motion, 0)));
+    transition-delay: calc(var(--ex-delay) * (1 - var(--ex-options-reduced-motion, 0)));
+    transition-timing-function: var(--ex-ease);
+
+    &:where([data-current='true']) { opacity: 1; }
+    &:where([data-current='false']) { pointer-events: none; }
+  }
+}

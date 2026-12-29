@@ -1,0 +1,57 @@
+import { Box, Reveal } from 'extraction-ui';
+
+import { MotionEffectControls } from './examples/motion-effects-example';
+
+export const Component = (
+  <Reveal direction='up'>
+    <Box className='bg-accent size-12 rounded-md' />
+  </Reveal>
+);
+
+export const Wrapper = ({ children }) => children;
+
+# Reveal
+
+Reveals content using a clipping mask when it enters the viewport. Set `active` to control visibility directly.
+
+<Usage
+  codeUsageOnly
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Controlled
+
+Use the button to change the active state.
+
+<MotionEffectControls effect='reveal' />
+
+## Behavior
+
+Viewport observation uses the Intersection Observer API. Set `once={false}` to reveal and hide on each viewport crossing.
+
+## Animation Variables
+
+| Variable               | Default    |
+| ---------------------- | ---------- |
+| `--ex-reveal-delay`    | `0s`       |
+| `--ex-reveal-duration` | `500ms`    |
+| `--ex-reveal-ease`     | `ease-out` |
+
+```tsx
+<Reveal className='[--ex-reveal-duration:400ms]'>{/* Content */}</Reveal>
+```
+
+Reduced-motion preferences are respected.
+
+## API
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `active` | `boolean` | Overrides viewport visibility. |
+| `direction` | `up`, `down`, `left`, `right` | Direction in which the mask opens. Defaults to `up`. |
+| `once` | `boolean` | Reveal only once. Defaults to `true`. |
+| `root`, `rootMargin`, `threshold` | Intersection Observer options | Configure viewport detection. |
+| `initialInView` | `boolean` | Initial observer state. Defaults to `false`. |

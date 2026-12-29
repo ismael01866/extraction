@@ -21,7 +21,7 @@ describe('PinInput', () => {
 
   it('applies disabled state to the root and input', () => {
     render(
-      <PinInput disabled data-testid="pin-input">
+      <PinInput disabled data-disabled="false" data-testid="pin-input">
         <PinInput.Field aria-label="PIN entry" />
       </PinInput>,
     );

@@ -1,0 +1,61 @@
+import { Box, Slide } from 'extraction-ui';
+
+import data from '../../components/data.json';
+import { slideCfg, slideItemCfg } from './slide';
+
+export const Component = (
+  <Slide direction='left'>
+    <Slide.Item>
+      <Box className='bg-primary size-12 rounded-full' />
+    </Slide.Item>
+    <Slide.Item>
+      <Box className='bg-accent size-12 rounded-md' />
+    </Slide.Item>
+  </Slide>
+);
+
+export const ComponentCSS = (
+  <Slide className='[--ex-slide-delay:100ms] [--ex-slide-duration:400ms] [--ex-slide-ease:ease-in-out]'>
+    <Slide.Item>
+      <Box className='bg-primary size-12 rounded-full' />
+    </Slide.Item>
+    <Slide.Item>
+      <Box className='bg-accent size-12 rounded-md' />
+    </Slide.Item>
+  </Slide>
+);
+
+export const Wrapper = ({ children }) => children;
+
+# Slide
+
+{data.slide.description} 
+
+<Usage
+  codeUsageOnly
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Animation Variables
+
+Set CSS variables to control the animation behavior.
+
+<Usage
+  components={{
+    usage: ComponentCSS,
+    wrapper: Wrapper,
+  }}
+/>
+
+## API
+
+### Slide
+
+<Api config={slideCfg} />
+
+### Slide.Item
+
+<Api config={slideItemCfg} />

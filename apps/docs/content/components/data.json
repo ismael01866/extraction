@@ -336,6 +336,10 @@
     "category": "feedback",
     "description": "A feedback component that uses flashing abstract blocks to mask incomplete content during network requests."
   },
+  "slide": {
+    "category": "fx",
+    "description": "A motion component that switches between two items with a directional sliding effect."
+  },
   "slider": {
     "category": "forms",
     "description": "A form component that sets values by scrubbing a dial slider handle along a continuous range track."

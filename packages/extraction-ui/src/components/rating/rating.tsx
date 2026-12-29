@@ -30,6 +30,7 @@ export const RatingRoot = <T extends React.ElementType = 'div'>(props: RatingPro
     single = false,
     value,
     onValueChange,
+    onMouseLeave,
     ...rest
   } = props;
 
@@ -110,7 +111,10 @@ export const RatingRoot = <T extends React.ElementType = 'div'>(props: RatingPro
         value={String(activeValue ?? '')}
         onValueChange={setActiveValue}
         disabled={disabled}
-        onMouseLeave={() => setHoveredValue(null)}
+        onMouseLeave={(event) => {
+          onMouseLeave?.(event);
+          setHoveredValue(null);
+        }}
         asChild
         {...rest}
       >
@@ -135,7 +139,16 @@ RatingRoot.displayName = 'Rating';
 export const RatingControl = <T extends React.ElementType = 'button'>(
   props: RatingControlProps<T>,
 ) => {
-  const { asChild = false, children, style, value, ...rest } = props;
+  const {
+    as: asProp,
+    asChild = false,
+    children,
+    style,
+    value,
+    onClick,
+    onMouseMove,
+    ...rest
+  } = props;
 
   const context = useContext(RatingContext);
 
@@ -157,7 +170,7 @@ export const RatingControl = <T extends React.ElementType = 'button'>(
     setActiveValue,
   } = context;
 
-  const as = props.as ?? (readOnly ? 'span' : 'button');
+  const as = asProp ?? (readOnly ? 'span' : 'button');
 
   const displayValue = hoveredValue ?? activeValue ?? '0';
   const numericValue = Number(value);
@@ -198,26 +211,28 @@ export const RatingControl = <T extends React.ElementType = 'button'>(
     setActiveValue(String(itemStart + fraction));
   };
 
-  const controlProps = {
-    ...rest,
-    asChild: true,
-    value: String(value),
-    ...(readOnly
-      ? {}
-      : {
-          onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
-            handleClick(event);
-            rest.onClick?.(event);
-          },
-          onMouseMove: (event: React.MouseEvent<HTMLButtonElement>) => {
-            handleMouseMove(event);
-            rest.onMouseMove?.(event);
-          },
-        }),
-  };
-
   return (
-    <RadioGroup.Item {...controlProps}>
+    <RadioGroup.Item
+      asChild
+      value={String(value)}
+      onClick={
+        readOnly
+          ? onClick
+          : (event: React.MouseEvent<HTMLButtonElement>) => {
+              handleClick(event);
+              onClick?.(event);
+            }
+      }
+      onMouseMove={
+        readOnly
+          ? onMouseMove
+          : (event: React.MouseEvent<HTMLButtonElement>) => {
+              handleMouseMove(event);
+              onMouseMove?.(event);
+            }
+      }
+      {...rest}
+    >
       <Element
         as={as as React.ElementType<any>}
         asChild={asChild}

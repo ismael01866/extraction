@@ -1,0 +1,60 @@
+import { Box, Flip } from 'extraction-ui';
+
+import { MotionEffectControls } from './examples/motion-effects-example';
+
+export const Component = (
+  <Flip axis='y'>
+    <Flip.Front>
+      <Box className='bg-primary size-12 rounded-full' />
+    </Flip.Front>
+    <Flip.Back>
+      <Box className='bg-accent size-12 rounded-md' />
+    </Flip.Back>
+  </Flip>
+);
+
+export const Wrapper = ({ children }) => children;
+
+# Flip
+
+Rotates between front and back faces. Hover or focus to flip, or control the state with `active`.
+
+<Usage
+  codeUsageOnly
+  components={{
+    usage: Component,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Controlled
+
+Use the button to change the active state.
+
+<MotionEffectControls effect='flip' />
+
+## Behavior
+
+The two items share a grid cell. Inactive content is hidden from assistive technology and made inert. Use a controlled state for interactive content.
+
+## Animation Variables
+
+| Variable                | Default       |
+| ----------------------- | ------------- |
+| `--ex-flip-delay`       | `0s`          |
+| `--ex-flip-duration`    | `400ms`       |
+| `--ex-flip-ease`        | `ease-in-out` |
+| `--ex-flip-perspective` | `800px`       |
+
+```tsx
+<Flip className='[--ex-flip-duration:400ms]'>{/* Content */}</Flip>
+```
+
+Reduced-motion preferences are respected.
+
+## API
+
+| Prop     | Type       | Description                                             |
+| -------- | ---------- | ------------------------------------------------------- |
+| `active` | `boolean`  | Controls the visible item. Omit to use hover and focus. |
+| `axis`   | `x` or `y` | Rotation axis. Defaults to `y`.                         |

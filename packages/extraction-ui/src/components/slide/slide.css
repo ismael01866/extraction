@@ -1,0 +1,61 @@
+@layer theme, base, components, utilities;
+@reference "../../styles.css";
+
+@layer components {
+  .ex-slide {
+    --ex-delay: var(--ex-slide-delay, 0s);
+    --ex-ease: var(--ex-slide-ease, linear);
+    --ex-duration: var(--ex-slide-duration, 200ms);
+  }
+
+  .ex-slide {
+    @apply inline-grid overflow-hidden;
+
+    &:where([data-direction='up']) {
+      --ex-slide-x: 0%;
+      --ex-slide-y: -100%;
+    }
+
+    &:where([data-direction='down']) {
+      --ex-slide-x: 0%;
+      --ex-slide-y: 100%;
+    }
+
+    &:where([data-direction='left']) {
+      --ex-slide-x: -100%;
+      --ex-slide-y: 0%;
+    }
+
+    &:where([data-direction='right']) {
+      --ex-slide-x: 100%;
+      --ex-slide-y: 0%;
+    }
+  }
+
+  .ex-slide-item {
+    @apply col-start-1 row-start-1 min-w-0 transition-[translate];
+    @apply ease-(--ex-ease);
+
+    transition-duration: calc(
+      var(--ex-duration) * var(--ex-options-enable-transitions, 1) *
+        (1 - var(--ex-options-reduced-motion, 0))
+    );
+    transition-delay: calc(var(--ex-delay) * (1 - var(--ex-options-reduced-motion, 0)));
+
+    &:where([data-side='first'][data-current='false']) {
+      @apply translate-x-(--ex-slide-x) translate-y-(--ex-slide-y);
+    }
+
+    &:where([data-side='second'][data-current='false']) {
+      @apply -translate-x-(--ex-slide-x) -translate-y-(--ex-slide-y);
+    }
+
+    &:where([data-current='true']) {
+      @apply translate-0;
+    }
+
+    &:where([data-current='false']) {
+      @apply pointer-events-none;
+    }
+  }
+}

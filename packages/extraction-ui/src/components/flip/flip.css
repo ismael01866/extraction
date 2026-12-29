@@ -1,0 +1,41 @@
+@layer theme, base, components, utilities;
+@reference "../../styles.css";
+
+@layer components {
+  .ex-flip {
+    --ex-delay: var(--ex-flip-delay, 0s);
+    --ex-duration: var(--ex-flip-duration, 400ms);
+    --ex-ease: var(--ex-flip-ease, ease-in-out);
+    --ex-perspective: var(--ex-flip-perspective, 800px);
+    --ex-flip-front: rotateY(0deg);
+    --ex-flip-back: rotateY(180deg);
+    --ex-flip-front-active: rotateY(-180deg);
+    --ex-flip-back-active: rotateY(0deg);
+
+    display: inline-grid;
+    perspective: var(--ex-perspective);
+
+    &:where([data-axis='x']) {
+      --ex-flip-front: rotateX(0deg);
+      --ex-flip-back: rotateX(180deg);
+      --ex-flip-front-active: rotateX(-180deg);
+      --ex-flip-back-active: rotateX(0deg);
+    }
+  }
+
+  .ex-flip-item {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    transition-property: transform;
+    transition-duration: calc(var(--ex-duration) * var(--ex-options-enable-transitions, 1) * (1 - var(--ex-options-reduced-motion, 0)));
+    transition-delay: calc(var(--ex-delay) * (1 - var(--ex-options-reduced-motion, 0)));
+    transition-timing-function: var(--ex-ease);
+
+    &:where([data-side='first']) { transform: var(--ex-flip-front); }
+    &:where([data-side='second']) { transform: var(--ex-flip-back); }
+    &:where([data-current='true'][data-side='first']) { transform: var(--ex-flip-front); }
+    &:where([data-current='true'][data-side='second']) { transform: var(--ex-flip-back-active); }
+    &:where([data-current='false'][data-side='first']) { transform: var(--ex-flip-front-active); }
+    &:where([data-current='false']) { pointer-events: none; }
+  }
+}

@@ -93,7 +93,13 @@ NumberInputRoot.displayName = 'NumberInput';
 export const NumberInputField = <T extends ElementType = 'input'>(
   props: NumberInputFieldProps<T>,
 ) => {
-  const { as = 'input', onKeyDown, onBlur, onChange, ...rest } = props;
+  const { as = 'input', onKeyDown, onBlur, onChange, ...others } = props;
+
+  // these always reflect the real state, so callers can't override them
+  const rest: Record<string, any> = { ...others };
+  delete rest['aria-valuemin'];
+  delete rest['aria-valuemax'];
+  delete rest['aria-valuenow'];
 
   const context = useContext(NumberInputContext);
 
@@ -144,13 +150,13 @@ export const NumberInputField = <T extends ElementType = 'input'>(
 
   return (
     <Element
-      aria-valuemin={min}
-      aria-valuemax={max}
-      aria-valuenow={value}
       as={as as ElementType}
       cssClassName="ex-number-input-field"
       inputMode="decimal"
       role="spinbutton"
+      aria-valuemin={min}
+      aria-valuemax={max}
+      aria-valuenow={value}
       value={displayValue}
       onBlur={handleBlur}
       onChange={handleChange}
@@ -179,7 +185,7 @@ NumberInputControl.displayName = 'NumberInput.Control';
 export const NumberInputIncrementButton = <T extends ElementType = 'button'>(
   props: NumberInputButtonProps<T>,
 ) => {
-  const { as = 'button', children, onClick, ...rest } = props as any;
+  const { as = 'button', children, disabled: disabledProp, onClick, ...rest } = props as any;
 
   const context = useContext(NumberInputContext);
 
@@ -189,7 +195,7 @@ export const NumberInputIncrementButton = <T extends ElementType = 'button'>(
 
   const { increment, max, value } = context;
 
-  const disabled = max !== undefined && value !== undefined && value >= max;
+  const disabled = disabledProp || (max !== undefined && value !== undefined && value >= max);
 
   return (
     <Element
@@ -219,7 +225,7 @@ NumberInputIncrementButton.displayName = 'NumberInput.IncrementButton';
 export const NumberInputDecrementButton = <T extends ElementType = 'button'>(
   props: NumberInputButtonProps<T>,
 ) => {
-  const { as = 'button', children, onClick, ...rest } = props as any;
+  const { as = 'button', children, disabled: disabledProp, onClick, ...rest } = props as any;
 
   const context = useContext(NumberInputContext);
 
@@ -229,7 +235,7 @@ export const NumberInputDecrementButton = <T extends ElementType = 'button'>(
 
   const { decrement, min, value } = context;
 
-  const disabled = min !== undefined && value !== undefined && value <= min;
+  const disabled = disabledProp || (min !== undefined && value !== undefined && value <= min);
 
   return (
     <Element

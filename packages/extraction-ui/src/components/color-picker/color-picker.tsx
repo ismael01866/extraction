@@ -106,7 +106,7 @@ export const ColorPickerTrigger = <T extends ElementType = 'button'>(
   const { disabled } = useColorPicker();
 
   return (
-    <Popover.Trigger {...rest} asChild>
+    <Popover.Trigger asChild {...rest}>
       <Element
         as={as as ElementType}
         asChild={asChild}
@@ -168,8 +168,8 @@ export const ColorPickerContent = <T extends ElementType = 'div'>(
         as={as as ElementType}
         asChild={asChild}
         cssClassName="ex-color-picker-content"
-        {...rest}
         data-disabled={disabled || undefined}
+        {...rest}
       >
         {children}
       </Element>
@@ -177,7 +177,7 @@ export const ColorPickerContent = <T extends ElementType = 'div'>(
   }
 
   return (
-    <Popover.Content asChild {...rest} data-disabled={disabled || undefined}>
+    <Popover.Content asChild data-disabled={disabled || undefined} {...rest}>
       <Element as={as as ElementType} asChild={asChild} cssClassName="ex-color-picker-content">
         {children}
       </Element>
@@ -264,7 +264,7 @@ ColorPickerArea.displayName = 'ColorPicker.Area';
 const ColorPickerSlider = <T extends ElementType = 'input'>(
   props: ColorPickerSliderProps<T> & { channel: 'h' | 'a' },
 ) => {
-  const { as = 'input', channel, onChange, ...rest } = props;
+  const { as = 'input', channel, onChange, style, ...rest } = props;
 
   const { color, disabled, setColor } = useColorPicker();
   const hue = channel === 'h';
@@ -276,7 +276,6 @@ const ColorPickerSlider = <T extends ElementType = 'input'>(
         'ex-color-picker-slider',
         hue ? 'ex-color-picker-hue-slider' : 'ex-color-picker-alpha-slider',
       )}
-      {...rest}
       disabled={disabled}
       min={0}
       max={hue ? 360 : 100}
@@ -284,9 +283,9 @@ const ColorPickerSlider = <T extends ElementType = 'input'>(
       type="range"
       style={
         hue
-          ? rest.style
+          ? style
           : ({
-              ...rest.style,
+              ...style,
               '--ex-color-picker-color': formatColor({ ...color, a: 1 }, 'rgb'),
             } as React.CSSProperties)
       }
@@ -298,6 +297,7 @@ const ColorPickerSlider = <T extends ElementType = 'input'>(
         });
         onChange?.(event);
       }}
+      {...rest}
     />
   );
 };
@@ -368,7 +368,6 @@ export const ColorPickerInput = <T extends ElementType = 'input'>(
   return (
     <Input className="input-sm">
       <Input.Field
-        {...rest}
         as={as as ElementType}
         className={cn('ex-color-picker-input', className)}
         disabled={disabled}
@@ -377,6 +376,7 @@ export const ColorPickerInput = <T extends ElementType = 'input'>(
         onChange={handleChange}
         onBlur={handleBlur}
         onKeyDown={handleKeyDown}
+        {...rest}
       />
     </Input>
   );
@@ -413,12 +413,12 @@ export const ColorPickerFormat = <T extends ElementType = 'select'>(
   return (
     <NativeSelect className="native-select-sm">
       <NativeSelect.Field
-        {...rest}
         as={as as ElementType}
         className={cn('ex-color-picker-format', className)}
         disabled={disabled}
         value={format}
         onChange={createChangeHandler(onChange)}
+        {...rest}
       >
         <option value="hex">HEX</option>
         <option value="rgb">RGB</option>

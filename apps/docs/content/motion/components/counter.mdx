@@ -12,10 +12,7 @@ export const Component = <Counter value={100} />;
 export const ComponentDecimals = <Counter value={99.9} decimals={1} />;
 
 export const ComponentCSS = (
-  <Counter
-    value={100}
-    className='h-12 [--ex-counter-duration:2s] [--ex-counter-ease:ease-in-out]'
-  />
+  <Counter value={100} className='[--ex-counter-duration:2s] [--ex-counter-ease:ease-in-out]' />
 );
 
 export const Wrapper = ({ children }) => <CounterReplay>{children}</CounterReplay>;
@@ -81,12 +78,12 @@ Use the `formatter` prop to set a function to format the counter value in a cust
         <Grid key={value} className="min-w-[2ch] overflow-hidden text-center *:[grid-area:1/1]">
           <Counter
             aria-hidden="true"
-            className={'animate-out ' + (step > 0 ? 'slide-to-top' : 'slide-to-bottom')}
+            className={'animate-out anim-fill-both' + (step > 0 ? 'slide-to-top' : 'slide-to-bottom')}
             value={previous}
             initialValue={previous}
           />
           <Counter
-            className={'animate-in ' + (step > 0 ? 'slide-from-bottom' : 'slide-from-top')}
+            className={'animate-in anim-fill-both' + (step > 0 ? 'slide-from-bottom' : 'slide-from-top')}
             value={value}
             initialValue={value}
           />
@@ -118,7 +115,7 @@ Set CSS variables to control the animation behavior.
   --ex-counter-ease: linear;
   --ex-counter-duration: 1s;
 
-  --ex-counter-fill: both;
+  --ex-counter-fill: forwards;
   --ex-counter-direction: normal;
 
   --ex-counter-play: running;

@@ -128,6 +128,32 @@ describe('MarqueeTrack', () => {
     expect(keyboard.finishKeyboardMove).toHaveBeenCalled();
   });
 
+  it('composes pointer callbacks without replacing drag handlers', () => {
+    const dragPointerMove = vi.fn();
+    const onPointerMove = vi.fn();
+    mockedUseMarqueeDrag.mockReturnValueOnce({
+      onPointerDown: vi.fn(),
+      onPointerMove: dragPointerMove,
+      onPointerUp: vi.fn(),
+      onPointerCancel: vi.fn(),
+      moveBy: keyboard.moveBy,
+      finishKeyboardMove: keyboard.finishKeyboardMove,
+    });
+
+    render(
+      <MarqueeRoot draggable>
+        <MarqueeTrack onPointerMove={onPointerMove} data-testid="track">
+          Content
+        </MarqueeTrack>
+      </MarqueeRoot>,
+    );
+
+    fireEvent.pointerMove(screen.getByTestId('track'));
+
+    expect(onPointerMove).toHaveBeenCalledOnce();
+    expect(dragPointerMove).toHaveBeenCalledOnce();
+  });
+
   it('renders a div by default', () => {
     render(
       <MarqueeRoot>

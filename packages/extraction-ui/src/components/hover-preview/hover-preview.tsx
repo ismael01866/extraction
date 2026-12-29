@@ -14,7 +14,10 @@ const capturePreviewOpacity = (root: HTMLElement) => {
   if (!content) return;
 
   const { opacity, visibility } = getComputedStyle(content);
-  root.style.setProperty('--ex-hover-preview-from-opacity', visibility === 'hidden' ? '0' : opacity);
+  root.style.setProperty(
+    '--ex-hover-preview-from-opacity',
+    visibility === 'hidden' ? '0' : opacity,
+  );
 };
 
 export const HoverPreviewRoot = <T extends ElementType = 'div'>(props: HoverPreviewProps<T>) => {

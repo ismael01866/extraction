@@ -30,7 +30,10 @@ describe('Counter reduced motion', () => {
 
   it('shows the final value without scheduling a delay or animation', () => {
     const media = Object.assign(new EventTarget(), { matches: true });
-    vi.stubGlobal('matchMedia', vi.fn(() => media));
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => media),
+    );
     const frame = vi.fn();
     vi.stubGlobal('requestAnimationFrame', frame);
 
@@ -43,8 +46,14 @@ describe('Counter reduced motion', () => {
   it('finishes an active animation when the preference changes', () => {
     mockAnimation();
     const media = Object.assign(new EventTarget(), { matches: false });
-    vi.stubGlobal('matchMedia', vi.fn(() => media));
-    vi.stubGlobal('requestAnimationFrame', vi.fn(() => 1));
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => media),
+    );
+    vi.stubGlobal(
+      'requestAnimationFrame',
+      vi.fn(() => 1),
+    );
     const cancel = vi.fn();
     vi.stubGlobal('cancelAnimationFrame', cancel);
 
@@ -61,7 +70,10 @@ describe('Counter reduced motion', () => {
   it('keeps animating when reduced motion is explicitly disabled', () => {
     mockAnimation();
     const media = Object.assign(new EventTarget(), { matches: true });
-    vi.stubGlobal('matchMedia', vi.fn(() => media));
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => media),
+    );
     const frame = vi.fn(() => 1);
     vi.stubGlobal('requestAnimationFrame', frame);
     document.documentElement.style.setProperty('--ex-options-enable-reduced-motion', '0');
@@ -75,8 +87,8 @@ describe('Counter reduced motion', () => {
 
   it('uses CSS animation progress and starts value changes from the displayed value', () => {
     const animation = mockAnimation();
-    let tick: FrameRequestCallback = () => {};
-    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+    let tick: (timestamp: number) => void = () => {};
+    vi.stubGlobal('requestAnimationFrame', (callback: (timestamp: number) => void) => {
       tick = callback;
       return 1;
     });
