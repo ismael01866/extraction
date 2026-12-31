@@ -1,2 +1,2 @@
 export { Reveal } from './reveal';
-export type { RevealProps } from './reveal.types';
+export type { RevealDirection, RevealProps } from './reveal.types';

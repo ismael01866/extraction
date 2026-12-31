@@ -1,14 +1,31 @@
-import { Box, Crossfade } from 'extraction-ui';
+import React from 'react';
 
-import { MotionEffectControls } from './examples/motion-effects-example';
+import { DecorativeBox } from '@/app/components';
+
+import { Crossfade } from 'extraction-ui';
+
+import data from '../../components/data.json';
+import { crossfadeCfg, crossfadeItemCfg } from './crossfade';
+import { CrossfadeControlledExample } from './examples/crossfade-example';
 
 export const Component = (
   <Crossfade>
     <Crossfade.Item>
-      <Box className='bg-primary size-12 rounded-full' />
+      <DecorativeBox />
     </Crossfade.Item>
     <Crossfade.Item>
-      <Box className='bg-accent size-12 rounded-md' />
+      <DecorativeBox className='rounded-full' />
+    </Crossfade.Item>
+  </Crossfade>
+);
+
+export const ComponentCSS = (
+  <Crossfade className='[--ex-crossfade-duration:1s]'>
+    <Crossfade.Item>
+      <DecorativeBox />
+    </Crossfade.Item>
+    <Crossfade.Item>
+      <DecorativeBox className='rounded-full' />
     </Crossfade.Item>
   </Crossfade>
 );
@@ -17,42 +34,68 @@ export const Wrapper = ({ children }) => children;
 
 # Crossfade
 
-Fades between two overlapping items. Hover or focus to switch items, or control the state with `active`.
+{data.crossfade.description} 
 
 <Usage
-  codeUsageOnly
   components={{
     usage: Component,
     wrapper: Wrapper,
   }}
+  codeUsageOnly
 />
 
 ## Controlled
 
-Use the button to change the active state.
+Pass the `active` prop to control the animation state.
 
-<MotionEffectControls effect='crossfade' />
-
-## Behavior
-
-The two items share a grid cell. Inactive content is hidden from assistive technology and made inert. Use a controlled state for interactive content.
+<Usage
+  components={{
+    usage: <CrossfadeControlledExample />,
+    wrapper: Wrapper,
+  }}
+  serializedCode={`const Example = () => {
+  const [active, setActive] = useState(false);
+  return (
+    <Stack className="items-start">
+      <Crossfade active={active}>
+        <Crossfade.Item>
+          <DecorativeBox />
+        </Crossfade.Item>
+        <Crossfade.Item>
+          <DecorativeBox className="rounded-full" />
+        </Crossfade.Item>
+      </Crossfade>
+      <Button onClick={() => setActive((current) => !current)}>Toggle</Button>
+    </Stack>
+  );
+};`}
+/>
 
 ## Animation Variables
 
-| Variable                  | Default    |
-| ------------------------- | ---------- |
-| `--ex-crossfade-delay`    | `0s`       |
-| `--ex-crossfade-duration` | `200ms`    |
-| `--ex-crossfade-ease`     | `ease-out` |
+Set CSS variables to control the animation behavior.
 
-```tsx
-<Crossfade className='[--ex-crossfade-duration:400ms]'>{/* Content */}</Crossfade>
+<Usage
+  components={{
+    usage: ComponentCSS,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Customizing
+
+```sass filename='globals.css'
+:root {
+  --ex-crossfade-delay: 0s;
+  --ex-crossfade-ease: linear;
+  --ex-crossfade-duration: 200ms;
+}
 ```
-
-Reduced-motion preferences are respected.
 
 ## API
 
-| Prop     | Type      | Description                                             |
-| -------- | --------- | ------------------------------------------------------- |
-| `active` | `boolean` | Controls the visible item. Omit to use hover and focus. |
+<Api config={crossfadeCfg} />
+
+### Crossfade.Item
+
+<Api config={crossfadeItemCfg} />

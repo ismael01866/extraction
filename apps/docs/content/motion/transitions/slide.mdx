@@ -1,29 +1,35 @@
-import { Box, Slide } from 'extraction-ui';
+import React from 'react';
+
+import { DecorativeBox } from '@/app/components';
+
+import { Button, Slide } from 'extraction-ui';
 
 import data from '../../components/data.json';
+import { SlideControlledExample } from './examples/slide-example';
 import { slideCfg, slideItemCfg } from './slide';
 
-export const Component = (
-  <Slide direction='left'>
+export const Component = <Slide>Hover me</Slide>;
+
+export const ComponentCompound = (
+  <Slide>
     <Slide.Item>
-      <Box className='bg-primary size-12 rounded-full' />
+      <DecorativeBox />
     </Slide.Item>
     <Slide.Item>
-      <Box className='bg-accent size-12 rounded-md' />
+      <DecorativeBox className='rounded-full' />
     </Slide.Item>
   </Slide>
 );
 
-export const ComponentCSS = (
-  <Slide className='[--ex-slide-delay:100ms] [--ex-slide-duration:400ms] [--ex-slide-ease:ease-in-out]'>
-    <Slide.Item>
-      <Box className='bg-primary size-12 rounded-full' />
-    </Slide.Item>
-    <Slide.Item>
-      <Box className='bg-accent size-12 rounded-md' />
-    </Slide.Item>
-  </Slide>
+export const DirectionComponent = ({ direction }) => <Slide direction={direction}>Hover me</Slide>;
+
+export const GroupComponent = (
+  <Button className='group/slide'>
+    <Slide>Hover me</Slide>
+  </Button>
 );
+
+export const ComponentCSS = <Slide className='[--ex-slide-duration:1s]'>Hover me</Slide>;
 
 export const Wrapper = ({ children }) => children;
 
@@ -39,6 +45,72 @@ export const Wrapper = ({ children }) => children;
   }}
 />
 
+## Direction
+
+Use the `direction` prop to set the direction of the animation. Values can include `up`, `down`, `left`, `right`.
+
+{['up', 'down', 'left', 'right'].map((direction, index) => (
+
+  <div key={direction}>
+    { index > 0 ? <hr className='x:my-8 nextra-border' /> : <br /> }
+    <Usage
+      key={direction}
+      components={{
+        usage: React.cloneElement(DirectionComponent({ direction: direction })),
+        wrapper: Wrapper,
+      }}
+    />
+  </div>
+))}
+
+## Compound Version
+
+<Usage
+  components={{
+    usage: ComponentCompound,
+    wrapper: Wrapper,
+  }}
+  compound
+/>
+
+## Within Components
+
+Use the `group/slide` class to apply the effect within a parent component.
+
+<Usage
+  components={{
+    usage: GroupComponent,
+    wrapper: Wrapper,
+  }}
+/>
+
+## Controlled
+
+Pass the `active` prop to control the animation state.
+
+<Usage
+  components={{
+    usage: <SlideControlledExample />,
+    wrapper: Wrapper,
+  }}
+  serializedCode={`const Example = () => {
+  const [active, setActive] = useState(false);
+  return (
+    <Stack className="items-start">
+      <Slide active={active} direction="left">
+        <Slide.Item>
+          <DecorativeBox />
+        </Slide.Item>
+        <Slide.Item>
+          <DecorativeBox className="rounded-full" />
+        </Slide.Item>
+      </Slide>
+      <Button onClick={() => setActive((current) => !current)}>Toggle</Button>
+    </Stack>
+  );
+};`}
+/>
+
 ## Animation Variables
 
 Set CSS variables to control the animation behavior.
@@ -49,6 +121,18 @@ Set CSS variables to control the animation behavior.
     wrapper: Wrapper,
   }}
 />
+
+## Customizing
+
+```sass filename="globals.css"
+:root {
+  --ex-slide-gap: 0px;
+
+  --ex-slide-delay: 0s;
+  --ex-slide-ease: linear;
+  --ex-slide-duration: 200ms;
+}
+```
 
 ## API
 

@@ -1,10 +1,18 @@
-import { Box, Reveal } from 'extraction-ui';
+import { DecorativeBox } from '@/app/components';
 
-import { MotionEffectControls } from './examples/motion-effects-example';
+import { Reveal } from 'extraction-ui';
+
+import data from '../../components/data.json';
+import {
+  RevealControlledExample,
+  RevealInViewExample,
+  RevealReplay,
+} from './examples/reveal-example';
+import { revealCfg } from './reveal';
 
 export const Component = (
-  <Reveal direction='up'>
-    <Box className='bg-accent size-12 rounded-md' />
+  <Reveal active>
+    <DecorativeBox />
   </Reveal>
 );
 
@@ -12,46 +20,106 @@ export const Wrapper = ({ children }) => children;
 
 # Reveal
 
-Reveals content using a clipping mask when it enters the viewport. Set `active` to control visibility directly.
+{data.reveal.description} 
 
 <Usage
-  codeUsageOnly
   components={{
     usage: Component,
-    wrapper: Wrapper,
+    wrapper: ({ children }) => <RevealReplay>{children}</RevealReplay>,
   }}
+  codeUsageOnly
 />
+
+## Direction
+
+Use the `direction` prop to choose which edge the reveal opens from. Values can include `up`, `down`, `left`, and `right`.
+
+{['up', 'down', 'left', 'right'].map((direction, index) => (
+
+  <div key={direction}>
+    {index > 0 ? <hr className='x:my-8 nextra-border' /> : <br />}
+    <Usage
+      components={{
+        usage: (
+          <Reveal direction={direction} active>
+            <DecorativeBox />
+          </Reveal>
+        ),
+        wrapper: ({ children }) => <RevealReplay>{children}</RevealReplay>,
+      }}
+      codeUsageOnly
+    />
+  </div>
+))}
 
 ## Controlled
 
-Use the button to change the active state.
+Pass the `active` prop to control the animation state.
 
-<MotionEffectControls effect='reveal' />
+<Usage
+  components={{
+    usage: <RevealControlledExample />,
+    wrapper: Wrapper,
+  }}
+  serializedCode={`const Example = () => {
+    const [active, setActive] = useState(true);
+    return (
+      <Stack>
+        <Reveal active={active}>
+          <DecorativeBox />
+        </Reveal>
+        <Button onClick={() => setActive((current) => !current)}>Toggle</Button>
+      </Stack>
+    );
+  };`}
+/>
 
-## Behavior
+## InView Integration
 
-Viewport observation uses the Intersection Observer API. Set `once={false}` to reveal and hide on each viewport crossing.
+Compose `Reveal` with `InView` when the reveal should follow viewport visibility.
+
+<Usage
+  components={{
+    usage: <RevealInViewExample />,
+    wrapper: Wrapper,
+  }}
+  serializedCode={`<InView>
+  {({ isInView }) => (
+    <Reveal active={isInView}>
+      <DecorativeBox />
+    </Reveal>
+  )}
+</InView>`}
+/>
 
 ## Animation Variables
 
-| Variable               | Default    |
-| ---------------------- | ---------- |
-| `--ex-reveal-delay`    | `0s`       |
-| `--ex-reveal-duration` | `500ms`    |
-| `--ex-reveal-ease`     | `ease-out` |
+Set CSS variables to control the animation behavior.
 
-```tsx
-<Reveal className='[--ex-reveal-duration:400ms]'>{/* Content */}</Reveal>
+<Usage
+  components={{
+    usage: (
+      <Reveal className='[--ex-reveal-duration:1s]' active>
+        <DecorativeBox />
+      </Reveal>
+    ),
+    wrapper: ({ children }) => <RevealReplay>{children}</RevealReplay>,
+  }}
+  codeUsageOnly
+/>
+
+## Customizing
+
+```sass filename='globals.css'
+:root {
+  --ex-reveal-delay: 0s;
+  --ex-reveal-ease: linear;
+  --ex-reveal-duration: 200ms;
+}
 ```
-
-Reduced-motion preferences are respected.
 
 ## API
 
-| Prop | Type | Description |
-| --- | --- | --- |
-| `active` | `boolean` | Overrides viewport visibility. |
-| `direction` | `up`, `down`, `left`, `right` | Direction in which the mask opens. Defaults to `up`. |
-| `once` | `boolean` | Reveal only once. Defaults to `true`. |
-| `root`, `rootMargin`, `threshold` | Intersection Observer options | Configure viewport detection. |
-| `initialInView` | `boolean` | Initial observer state. Defaults to `false`. |
+### Reveal
+
+<Api config={revealCfg} />

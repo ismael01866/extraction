@@ -1,12 +1,13 @@
 import React from 'react';
 
-import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Slide } from './index';
 
+import { fireEvent, render, screen } from '@testing-library/react';
+
 describe('Slide', () => {
-  it('renders the default root and item state', () => {
+  it('renders the default root and items', () => {
     render(
       <Slide data-testid="slide">
         <Slide.Item data-testid="first">First</Slide.Item>
@@ -18,10 +19,10 @@ describe('Slide', () => {
     expect(root.tagName).toBe('DIV');
     expect(root).toHaveClass('ex-slide');
     expect(root).toHaveAttribute('data-direction', 'up');
-    expect(root).toHaveAttribute('tabindex', '0');
-    expect(screen.getByTestId('first')).toHaveAttribute('data-current', 'true');
-    expect(screen.getByTestId('second')).toHaveAttribute('aria-hidden', 'true');
-    expect(screen.getByTestId('second')).toHaveAttribute('inert');
+    expect(root).not.toHaveAttribute('data-active');
+    expect(root).not.toHaveAttribute('tabindex');
+    expect(screen.getByTestId('first')).toHaveClass('ex-slide-item');
+    expect(screen.getByTestId('second')).toHaveClass('ex-slide-item');
   });
 
   it('supports polymorphic elements, class names, and forwarded props', () => {
@@ -59,37 +60,41 @@ describe('Slide', () => {
     expect(item).toHaveClass('ex-slide-item', 'child-item');
   });
 
-  it('switches on focus and pointer enter, then returns to the first item', () => {
+  it('reflects the active and direction props', () => {
+    const { rerender } = render(
+      <Slide active data-testid="slide">
+        <Slide.Item>First</Slide.Item>
+        <Slide.Item>Second</Slide.Item>
+      </Slide>,
+    );
+
+    const root = screen.getByTestId('slide');
+    expect(root).toHaveAttribute('data-active', 'true');
+
+    rerender(
+      <Slide active={false} direction="right" data-testid="slide">
+        <Slide.Item>First</Slide.Item>
+        <Slide.Item>Second</Slide.Item>
+      </Slide>,
+    );
+    expect(root).toHaveAttribute('data-active', 'false');
+    expect(root).toHaveAttribute('data-direction', 'right');
+  });
+
+  it('forwards event handlers to the root', () => {
     const onFocus = vi.fn();
     const onPointerEnter = vi.fn();
-    const { rerender } = render(
+    render(
       <Slide data-testid="slide" onFocus={onFocus} onPointerEnter={onPointerEnter}>
-        <Slide.Item data-testid="first">First</Slide.Item>
-        <Slide.Item data-testid="second">Second</Slide.Item>
+        <Slide.Item>First</Slide.Item>
+        <Slide.Item>Second</Slide.Item>
       </Slide>,
     );
 
     const root = screen.getByTestId('slide');
     fireEvent.focus(root);
+    fireEvent.pointerEnter(root);
     expect(onFocus).toHaveBeenCalledOnce();
-    expect(screen.getByTestId('second')).toHaveAttribute('data-current', 'true');
-    fireEvent.blur(root);
-    expect(screen.getByTestId('first')).toHaveAttribute('data-current', 'true');
-
-    fireEvent.pointerEnter(root, { pointerType: 'mouse' });
     expect(onPointerEnter).toHaveBeenCalledOnce();
-    expect(screen.getByTestId('second')).toHaveAttribute('data-current', 'true');
-    fireEvent.pointerLeave(root);
-    expect(screen.getByTestId('first')).toHaveAttribute('data-current', 'true');
-
-    rerender(
-      <Slide active direction="right" data-testid="slide">
-        <Slide.Item data-testid="first">First</Slide.Item>
-        <Slide.Item data-testid="second">Second</Slide.Item>
-      </Slide>,
-    );
-    expect(root).toHaveAttribute('data-direction', 'right');
-    expect(screen.getByTestId('second')).toHaveAttribute('data-current', 'true');
   });
-
 });

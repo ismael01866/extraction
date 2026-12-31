@@ -103,6 +103,10 @@
     "category": "data-display",
     "description": "An effect component that displays numerical values with animated transitions during value changes."
   },
+  "crossfade": {
+    "category": "fx",
+    "description": "A motion component that fades between two overlapping items."
+  },
   "decorations": {
     "category": "decorative",
     "description": "A decorative component that positions visual markers around a container."
@@ -151,6 +155,10 @@
   "flex": {
     "category": "layout",
     "description": "A layout primitive based on CSS Flexbox for distributing space and aligning item rows or columns."
+  },
+  "flip": {
+    "category": "fx",
+    "description": "A motion component that switches between front and back faces with a three-dimensional rotation."
   },
   "float": {
     "category": "layout",
@@ -307,6 +315,10 @@
   "rating": {
     "category": "forms",
     "description": "A feedback component that allows users to provide ratings from a visual scale."
+  },
+  "reveal": {
+    "category": "fx",
+    "description": "A motion component that reveals content with a directional clipping transition."
   },
   "scroll-area": {
     "category": "layout",

@@ -3,59 +3,67 @@
 
 @layer components {
   .ex-slide {
+    --ex-gap: var(--ex-slide-gap, 0px);
+
     --ex-delay: var(--ex-slide-delay, 0s);
     --ex-ease: var(--ex-slide-ease, linear);
     --ex-duration: var(--ex-slide-duration, 200ms);
   }
 
   .ex-slide {
+    --ex-slide-active: 0;
+
     @apply inline-grid overflow-hidden;
 
     &:where([data-direction='up']) {
-      --ex-slide-x: 0%;
-      --ex-slide-y: -100%;
+      --ex-slide-x: 0;
+      --ex-slide-y: -1;
     }
 
     &:where([data-direction='down']) {
-      --ex-slide-x: 0%;
-      --ex-slide-y: 100%;
+      --ex-slide-x: 0;
+      --ex-slide-y: 1;
     }
 
     &:where([data-direction='left']) {
-      --ex-slide-x: -100%;
-      --ex-slide-y: 0%;
+      --ex-slide-x: -1;
+      --ex-slide-y: 0;
     }
 
     &:where([data-direction='right']) {
-      --ex-slide-x: 100%;
-      --ex-slide-y: 0%;
+      --ex-slide-x: 1;
+      --ex-slide-y: 0;
     }
   }
 
   .ex-slide-item {
+    --ex-offset: var(--ex-slide-active);
+    --ex-distance: calc(100% + var(--ex-gap));
+
     @apply col-start-1 row-start-1 min-w-0 transition-[translate];
     @apply ease-(--ex-ease);
 
+    translate: calc(var(--ex-distance) * var(--ex-slide-x) * var(--ex-offset))
+      calc(var(--ex-distance) * var(--ex-slide-y) * var(--ex-offset));
     transition-duration: calc(
       var(--ex-duration) * var(--ex-options-enable-transitions, 1) *
         (1 - var(--ex-options-reduced-motion, 0))
     );
     transition-delay: calc(var(--ex-delay) * (1 - var(--ex-options-reduced-motion, 0)));
 
-    &:where([data-side='first'][data-current='false']) {
-      @apply translate-x-(--ex-slide-x) translate-y-(--ex-slide-y);
+    & + & {
+      --ex-offset: calc(var(--ex-slide-active) - 1);
     }
+  }
 
-    &:where([data-side='second'][data-current='false']) {
-      @apply -translate-x-(--ex-slide-x) -translate-y-(--ex-slide-y);
+  .ex-slide {
+    &:where([data-active='true']),
+    &:not([data-active]):where(:hover, :focus-visible) {
+      --ex-slide-active: 1;
     }
+  }
 
-    &:where([data-current='true']) {
-      @apply translate-0;
-    }
-
-    &:where([data-current='false']) {
-      @apply pointer-events-none;
-    }
+  .group\/slide:is(:hover, :focus-visible) .ex-slide:not([data-active]) {
+    --ex-slide-active: 1;
   }
 }

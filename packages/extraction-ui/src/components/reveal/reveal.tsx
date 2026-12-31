@@ -1,32 +1,31 @@
 'use client';
 
-import React, { type ElementType, useMemo } from 'react';
+import React, { ElementType, useEffect, useState } from 'react';
 
 import './reveal.css';
 
-import { useInView } from '../../hooks';
-import { mergeRefs } from '../../utils';
 import { Element } from '../element';
-import type { RevealProps } from './reveal.types';
+import { RevealProps } from './reveal.types';
 
 export const Reveal = <T extends ElementType = 'div'>(props: RevealProps<T>) => {
-  const {
-    as = 'div', active, direction = 'up', root, rootMargin, threshold,
-    once = true, initialInView = false, ref: forwardedRef, ...rest
-  } = props;
+  const { as = 'div', active, direction = 'up', ...rest } = props;
+  const [mounted, setMounted] = useState(false);
 
-  const { ref, isInView } = useInView({ root, rootMargin, threshold, once, initialInView });
-  const mergedRef = useMemo(() => mergeRefs(ref, forwardedRef), [ref, forwardedRef]);
-  const visible = active ?? isInView;
+  useEffect(() => {
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setMounted(true));
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <Element
       as={as as ElementType}
-      cssClassName='ex-reveal'
-      {...rest}
-      ref={mergedRef}
+      cssClassName="ex-reveal"
+      data-active={mounted && active ? 'true' : undefined}
       data-direction={direction}
-      data-active={visible ? '' : undefined}
+      {...rest}
     />
   );
 };

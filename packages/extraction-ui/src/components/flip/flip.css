@@ -3,39 +3,70 @@
 
 @layer components {
   .ex-flip {
-    --ex-delay: var(--ex-flip-delay, 0s);
-    --ex-duration: var(--ex-flip-duration, 400ms);
-    --ex-ease: var(--ex-flip-ease, ease-in-out);
     --ex-perspective: var(--ex-flip-perspective, 800px);
-    --ex-flip-front: rotateY(0deg);
-    --ex-flip-back: rotateY(180deg);
-    --ex-flip-front-active: rotateY(-180deg);
-    --ex-flip-back-active: rotateY(0deg);
 
-    display: inline-grid;
-    perspective: var(--ex-perspective);
+    --ex-delay: var(--ex-flip-delay, 0s);
+    --ex-ease: var(--ex-flip-ease, linear);
+    --ex-duration: var(--ex-flip-duration, 200ms);
+  }
 
-    &:where([data-axis='x']) {
-      --ex-flip-front: rotateX(0deg);
-      --ex-flip-back: rotateX(180deg);
-      --ex-flip-front-active: rotateX(-180deg);
-      --ex-flip-back-active: rotateX(0deg);
+  .ex-flip {
+    @apply perspective-(--ex-perspective) inline-grid;
+
+    &[data-direction='horizontal'] {
+      --ex-first: rotateY(0deg);
+      --ex-second: rotateY(180deg);
+      --ex-first-active: rotateY(-180deg);
+      --ex-second-active: rotateY(0deg);
+    }
+
+    &[data-direction='vertical'] {
+      --ex-first: rotateX(0deg);
+      --ex-second: rotateX(180deg);
+      --ex-first-active: rotateX(-180deg);
+      --ex-second-active: rotateX(0deg);
     }
   }
 
   .ex-flip-item {
-    grid-area: 1 / 1;
-    backface-visibility: hidden;
-    transition-property: transform;
-    transition-duration: calc(var(--ex-duration) * var(--ex-options-enable-transitions, 1) * (1 - var(--ex-options-reduced-motion, 0)));
+    @apply backface-hidden col-start-1 row-start-1 transition-[transform];
+
+    transition-duration: calc(
+      var(--ex-duration) * var(--ex-options-enable-transitions, 1) *
+        (1 - var(--ex-options-reduced-motion, 0))
+    );
     transition-delay: calc(var(--ex-delay) * (1 - var(--ex-options-reduced-motion, 0)));
     transition-timing-function: var(--ex-ease);
 
-    &:where([data-side='first']) { transform: var(--ex-flip-front); }
-    &:where([data-side='second']) { transform: var(--ex-flip-back); }
-    &:where([data-current='true'][data-side='first']) { transform: var(--ex-flip-front); }
-    &:where([data-current='true'][data-side='second']) { transform: var(--ex-flip-back-active); }
-    &:where([data-current='false'][data-side='first']) { transform: var(--ex-flip-front-active); }
-    &:where([data-current='false']) { pointer-events: none; }
+    &[data-side='first'] {
+      transform: var(--ex-first);
+    }
+
+    &[data-side='second'] {
+      transform: var(--ex-second);
+    }
+  }
+
+  .ex-flip {
+    &:where([data-active='true']),
+    &:not([data-active]):where(:hover, :focus-visible) {
+      .ex-flip-item[data-side='first'] {
+        transform: var(--ex-first-active);
+      }
+
+      .ex-flip-item[data-side='second'] {
+        transform: var(--ex-second-active);
+      }
+    }
+  }
+
+  .group\/flip:is(:hover, :focus-visible) .ex-flip:not([data-active]) {
+    .ex-flip-item[data-side='first'] {
+      transform: var(--ex-first-active);
+    }
+
+    .ex-flip-item[data-side='second'] {
+      transform: var(--ex-second-active);
+    }
   }
 }

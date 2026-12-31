@@ -30,10 +30,6 @@ export const slideItemCfg = {
       type: 'boolean',
       default: 'false',
     },
-    side: {
-      type: 'enum of [0, 1]',
-      default: '',
-    },
   },
   selectors: {
     'Slide.Item': {

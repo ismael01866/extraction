@@ -96,7 +96,6 @@ export function useDrillDownContext(consumer: string) {
   const context = useContext(DrillDownContext);
 
   if (!context) throw new Error(`${consumer} must be used within <DrillDown>`);
-
   return context;
 }
 
@@ -104,7 +103,6 @@ export function useDrillDownItemContext(consumer: string) {
   const context = useContext(DrillDownItemContext);
 
   if (!context) throw new Error(`${consumer} must be used within <DrillDown.Item>`);
-
   return context;
 }
 
